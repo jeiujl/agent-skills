@@ -188,6 +188,7 @@ git-workflow	library	workflow	affaan-m/ecc	90606c8315ee09cafc303515c5f33024db6b9
 git-workflow-and-versioning	library	workflow	addyosmani/agent-skills	aeac41d4d005999432bb7312f7ff06383a91d59d	skills/git-workflow-and-versioning
 github-ops	library	workflow	affaan-m/ecc	90606c8315ee09cafc303515c5f33024db6b9882	skills/github-ops
 github-triage	library	security	trailofbits/skills	196a9073ab10d35bacf111f945e02c00b2c6883a	plugins/github-triage/skills/github-triage
+godseye	library	research	VrushankPatel/godseye	eb4b8db218cba9cc4aa1ac700676e8d5bff7b3ef	library/godseye
 google-workspace-ops	library	workflow	affaan-m/ecc	90606c8315ee09cafc303515c5f33024db6b9882	skills/google-workspace-ops
 graphify	library	tokens	Graphify-Labs/graphify	6c8002eca4acad58db6160eabcb466e61fc35afb	graphify
 grill-me	library	workflow	mattpocock/skills	5beb35b040e3de97e54fa9e386d7e42d15c295c2	skills/productivity/grill-me

@@ -102,6 +102,10 @@ The Agent Reach instructions (English entry point and three upstream reference f
 
 This review covers the bundled instructions, not a full audit or live validation of the separate CLI and its dependencies. Setup and channel additions download and run tools; browser channels may copy a site's existing session into a dedicated browser. Queries can send URLs, search terms and platform requests to external services. Platform login and optional keys remain separate setup steps. The skill restricts use to reading and forbids asking for passwords or printing credentials. See [setup](../tools/SETUP.md#agent-reach).
 
+## Godseye addition
+
+`library/godseye` was written for this library: Markdown only, no scripts, binaries or credentials. It links to the hosted app and, on request, clones [VrushankPatel/godseye](https://github.com/VrushankPatel/godseye) at commit `eb4b8db218cba9cc4aa1ac700676e8d5bff7b3ef` (Apache-2.0). That commit was read before adding: `package.json` has no install hooks; the app reads public feeds (OpenSky and ADS-B, CelesTrak, USGS, NASA, NOAA, public camera hosts) and routes some through public CORS proxies; no `eval`; two maintainer-only scripts use `child_process`; the optional `server/index.mjs` proxy listens on all interfaces. This is a read of the source, not a full audit of its npm dependencies. The skill forbids using it to follow or identify people and never asks for keys in chat. See [setup](../tools/SETUP.md#godseye-live-3d-world-globe).
+
 ## Before you trust a new skill
 
 Skills can tell Claude to run commands, so treat a skill like any code you download. Read its `SKILL.md`, look at any `scripts/` folder, and be wary of skills that ask for API keys, install things globally, or contact services unrelated to what they do.

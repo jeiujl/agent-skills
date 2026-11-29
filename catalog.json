@@ -2674,6 +2674,20 @@
   "core": false
  },
  {
+  "name": "godseye",
+  "kind": "library",
+  "category": "research",
+  "source": "VrushankPatel/godseye",
+  "license": "Apache-2.0",
+  "commit": "eb4b8db218cba9cc4aa1ac700676e8d5bff7b3ef",
+  "path": "library/godseye",
+  "original": "godseye",
+  "desc": "Open Godseye, a live 3D God's eye view globe of public data: aircraft, satellites, public cameras, earthquakes, storms, fires and weather.",
+  "needs": "Nothing for the hosted app; git + Node.js 22 to run it locally (optional keys; see tools/SETUP.md)",
+  "scripts": false,
+  "core": false
+ },
+ {
   "name": "google-workspace-ops",
   "kind": "library",
   "category": "workflow",

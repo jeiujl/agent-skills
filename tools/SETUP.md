@@ -113,6 +113,26 @@ Check what's missing for a task: `npx rea-agents@6.8.0 doctor --json`. Remove RE
 
 **Updating to a newer REA:** run `npx rea-agents@latest setup` yourself. That also installs REA's newer skill, so remove this library's copy first (`./install.sh --remove reverse-engineer-anything`) so the two don't overwrite each other.
 
+## Godseye: live 3D world globe
+
+[Godseye](https://github.com/VrushankPatel/godseye) (Apache-2.0) is a live 3D globe of public data: aircraft, satellites, public traffic and city cameras, earthquakes, storms, wildfires, weather and airspace. Add the skill with `./install.sh --add godseye` (Windows: `.\install.ps1 -Add godseye`). The skill opens the hosted app at https://godseye-x.web.app/, so nothing else needs installing.
+
+To run it on your own computer instead (Node.js 22 and git):
+
+```bash
+git clone https://github.com/VrushankPatel/godseye.git
+cd godseye
+git checkout eb4b8db218cba9cc4aa1ac700676e8d5bff7b3ef
+npm ci
+npm run dev        # http://localhost:5173
+```
+
+- **Keys are optional.** Google 3D tiles, Mapbox, YouTube, Guardian and AISstream (ships) light up extra layers. Copy `scripts/local-secrets.example.sh` to `scripts/local-secrets.sh`, fill in your own keys, and run `./scripts/with-local-secrets.sh npm run dev`. That file is gitignored.
+- **What was checked** at that commit: no install scripts (no `preinstall` or `postinstall`), no `eval`, and the app only reads public feeds. Two maintainer scripts (`feed-smoke`, `shared-cache:publish`) run commands; you never need them.
+- **Privacy:** some feeds go through public CORS proxies (allorigins, r.jina.ai), which can see which feeds you load.
+- **`npm run serve`** starts an optional Node proxy that listens on every network interface. Use `npm run dev` unless you need it, and only on a network you trust.
+- Use it for public awareness only: never to follow or identify a person.
+
 ## Free open-source apps that replace paid ones
 
 Nine apps from an Instagram list (@chiefagent.ai, Nov 2026), each checked on GitHub on Nov 9, 2026 (the commit is the one checked). They are full apps, not skills, so nothing is copied here. "Free" means no subscription for the software: you still host it yourself or bring your own API keys. Get them **only from the repos below**: several have copycat forks (OpenSEO alone has at least three).

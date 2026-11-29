@@ -1,6 +1,6 @@
 # Catalog
 
-503 skills in `library/`, plus 27 installed from their source repo. **61** are in the core set (★), installed by default. The 306 agents are listed [at the end](#agents); 23 of them are installed by default. The core skill `library-router` picks anything else from this catalog when a task needs it.
+504 skills in `library/`, plus 27 installed from their source repo. **61** are in the core set (★), installed by default. The 306 agents are listed [at the end](#agents); 23 of them are installed by default. The core skill `library-router` picks anything else from this catalog when a task needs it.
 
 Install any of them by name or by category, e.g. `./install.sh --add gsap-timeline` or `./install.sh --add motion` (Windows: `.\install.ps1 -Add motion`).
 
@@ -527,7 +527,7 @@ The [Closer](https://github.com/Jakeschincariol/closer-skill) suite: 11 skills t
 | `ads-youtube` | Audit YouTube Ads campaign setup, video inventory, Shorts, in-stream, CTV, creative, audiences, brand safety, bidding, and measurement. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
 | `claude-ads-ads` | Operate professional paid advertising across Google, Meta, YouTube, LinkedIn, TikTok, Microsoft, Apple, Amazon, Reddit, Pinterest, Snapchat, and X. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) | optional ad-platform API tokens |
 
-## Research (`research`, 10)
+## Research (`research`, 11)
 
 | Skill | What it does | Source | Needs |
 |---|---|---|---|
@@ -539,6 +539,7 @@ The [Closer](https://github.com/Jakeschincariol/closer-skill) suite: 11 skills t
 | `competitors` | When the user wants to create competitor comparison or alternative pages for SEO and buyer-facing use. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `customer-research` | When the user wants to conduct, analyze, or synthesize customer research. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `documentation-lookup` | Use up-to-date library and framework docs via Context7 MCP instead of training data. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
+| `godseye` | Open Godseye, a live 3D God's eye view globe of public data: aircraft, satellites, public cameras, earthquakes, storms, fires and weather. | [VrushankPatel/godseye](https://github.com/VrushankPatel/godseye) | Nothing for the hosted app; git + Node.js 22 to run it locally; [setup](tools/SETUP.md#godseye-live-3d-world-globe) |
 | `market-research` | Conduct market research, competitive analysis, investor due diligence, and industry intelligence with source attribution and decision-oriented summaries. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
 | `research` | Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. | [mattpocock/skills](https://github.com/mattpocock/skills) |  |
 

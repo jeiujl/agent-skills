@@ -23,6 +23,8 @@ The 11 `sales` skills (`contract-writer`, `follow-up`, `forecaster`, `pipeline`,
 
 `reverse-engineer-anything` was also added by hand, from the npm package `rea-agents` (it ships in `package/skills/`). To update it, download the new version's tarball, check its hash against `npm view rea-agents@<version> dist.integrity`, copy `package/skills/reverse-engineer-anything` over `library/`, and change `REA_VERSION` in `install.sh` and `$ReaVersion` in `install.ps1` to the same version, so the skill and the server always match.
 
+`godseye` was written by hand for this library (Markdown only) and points at [VrushankPatel/godseye](https://github.com/VrushankPatel/godseye) commit `eb4b8db218cba9cc4aa1ac700676e8d5bff7b3ef`. Keep it and its rows in `index.tsv`, `catalog.json`, `CATALOG.md` and `NOTICE.md` after a rebuild. To move to a newer Godseye, read the new commit (install hooks, scripts, network hosts) and update the commit in the skill, `tools/SETUP.md`, `docs/security-review.md`, `index.tsv`, `catalog.json` and `NOTICE.md`.
+
 ## Agents
 
 `agents/` is built by `build_agents.py` from [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents), plus the ads worker agents of [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) with `--ads`. Always pass `--ads`, or the `ads` division is dropped. To refresh:
