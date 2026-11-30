@@ -113,24 +113,33 @@ Check what's missing for a task: `npx rea-agents@6.8.0 doctor --json`. Remove RE
 
 **Updating to a newer REA:** run `npx rea-agents@latest setup` yourself. That also installs REA's newer skill, so remove this library's copy first (`./install.sh --remove reverse-engineer-anything`) so the two don't overwrite each other.
 
-## Godseye: live 3D world globe
+## God's Eye View: live 3D world globe for your agents
 
-[Godseye](https://github.com/VrushankPatel/godseye) (Apache-2.0) is a live 3D globe of public data: aircraft, satellites, public traffic and city cameras, earthquakes, storms, wildfires, weather and airspace. Add the skill with `./install.sh --add godseye` (Windows: `.\install.ps1 -Add godseye`). The skill opens the hosted app at https://godseye-x.web.app/, so nothing else needs installing.
+[God's Eye View](https://github.com/bilawalsidhu/gods-eye-view) (MIT, by Bilawal Sidhu, [godseyeview.ai](https://godseyeview.ai)) is a live 3D globe of public signals: flights and military traffic, ships, satellites, public cameras, earthquakes, fires, weather, radio and launches. It runs on your computer and is also an MCP server, so Claude Code, Codex and Claude Desktop can fly it and query it. Add the skill with `./install.sh --add gods-eye-view` (Windows: `.\install.ps1 -Add gods-eye-view`); the skill walks Claude through the steps below.
 
-To run it on your own computer instead (Node.js 22 and git):
+**Install** (no account or key needed for the core layers): either Pinokio 8.2+ ([one click](https://pinokio.co/apps/github-com-bilawalsidhu-gods-eye-view)), or Node.js 24.14+ (or 26.x) and git:
 
 ```bash
-git clone https://github.com/VrushankPatel/godseye.git
-cd godseye
-git checkout eb4b8db218cba9cc4aa1ac700676e8d5bff7b3ef
+git clone https://github.com/bilawalsidhu/gods-eye-view.git
+cd gods-eye-view
+git checkout 6d4230ff04d8e0c28d47a152dcdbf09d16268f84
 npm ci
-npm run dev        # http://localhost:5173
+npm run doctor
+npm run dev        # http://localhost:4173
 ```
 
-- **Keys are optional.** Google 3D tiles, Mapbox, YouTube, Guardian and AISstream (ships) light up extra layers. Copy `scripts/local-secrets.example.sh` to `scripts/local-secrets.sh`, fill in your own keys, and run `./scripts/with-local-secrets.sh npm run dev`. That file is gitignored.
-- **What was checked** at that commit: no install scripts (no `preinstall` or `postinstall`), no `eval`, and the app only reads public feeds. Two maintainer scripts (`feed-smoke`, `shared-cache:publish`) run commands; you never need them.
-- **Privacy:** some feeds go through public CORS proxies (allorigins, r.jina.ai), which can see which feeds you load.
-- **`npm run serve`** starts an optional Node proxy that listens on every network interface. Use `npm run dev` unless you need it, and only on a network you trust.
+**Connect it to Claude Code** (app running, from the checkout):
+
+```bash
+npm run build:panel
+claude mcp add gods-eye-view -- node "$(pwd)/server/mcp/stdio.js" --api-base http://localhost:4173
+```
+
+Restart Claude Code and ask: "Show San Diego in God's Eye View with military flights on." Codex and Claude Desktop setup: `docs/MCP_SETUP.md` in the checkout.
+
+- **What was checked** at that commit: no install hooks (no `preinstall`, `postinstall` or `prepare`), 18 runtime dependencies, a dev server that binds to `localhost` with restricted allowed hosts, and an `/mcp` endpoint that accepts only direct local requests. Its own [SECURITY.md](https://github.com/bilawalsidhu/gods-eye-view/blob/main/SECURITY.md) explains the threat model.
+- **Keys are optional** (Cesium ion or Google Maps for photorealistic 3D, OpenAI or Gemini for voice and chat). Add them in the app's POWER UP and Provider Settings panels, and set spend limits with each provider: the dev server spends your keys for anyone who can reach it.
+- **Keep it local.** `HOST=0.0.0.0` or publishing the Docker port beyond `127.0.0.1` lets every device on your network spend your keys.
 - Use it for public awareness only: never to follow or identify a person.
 
 ## Free open-source apps that replace paid ones
