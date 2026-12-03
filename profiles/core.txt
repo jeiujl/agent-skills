@@ -60,3 +60,4 @@ win-back
 writing-plans
 ai-ads-strategist
 agent-system-blueprints
+scrapling

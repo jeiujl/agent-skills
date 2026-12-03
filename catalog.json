@@ -5474,6 +5474,20 @@
   "core": false
  },
  {
+  "name": "scrapling",
+  "kind": "library",
+  "category": "automation",
+  "source": "D4Vinci/Scrapling",
+  "license": "BSD-3-Clause",
+  "commit": "e00416f065f4793e2f2f01a48b2c8787560fbdda",
+  "path": "library/scrapling",
+  "original": "scrapling",
+  "desc": "Scrape public web pages politely with Scrapling: HTTP fetcher, adaptive selectors that survive redesigns, a CLI that saves pages as Markdown, spiders that obey robots.txt, and an MCP server. No logins, no anti-bot bypass.",
+  "needs": "Python 3.10+ and scrapling[fetchers]==0.5.2 (pip); optional browser and MCP server (see tools/SETUP.md)",
+  "scripts": false,
+  "core": true
+ },
+ {
   "name": "search-first",
   "kind": "library",
   "category": "tokens",

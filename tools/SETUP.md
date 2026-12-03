@@ -113,6 +113,35 @@ Check what's missing for a task: `npx rea-agents@6.8.0 doctor --json`. Remove RE
 
 **Updating to a newer REA:** run `npx rea-agents@latest setup` yourself. That also installs REA's newer skill, so remove this library's copy first (`./install.sh --remove reverse-engineer-anything`) so the two don't overwrite each other.
 
+## Scrapling: polite web scraping for your agents
+
+[Scrapling](https://github.com/D4Vinci/Scrapling) (BSD-3-Clause, by Karim Shoair) is a Python scraping library: an HTTP fetcher, CSS/XPath selectors that can find an element again after a redesign, a CLI that saves a page as Markdown, spiders, and an MCP server. The `scrapling` skill is in the core set, so a plain `./install.sh` adds it; it carries the rules for using it (public pages only, robots.txt first, one request at a time per site, no logins or cookies, business contact details only, stop at the first block). The Python package is installed separately, pinned to the reviewed release, 0.5.2 (commit `e00416f065f4793e2f2f01a48b2c8787560fbdda`).
+
+**Install** (Python 3.10+):
+
+```bash
+python3 -m venv ~/.venvs/scrapling
+~/.venvs/scrapling/bin/pip install "scrapling[ai]==0.5.2"     # fetchers, CLI and MCP server, about 430 MB
+```
+
+Windows: `py -m venv $env:USERPROFILE\.venvs\scrapling`, then `$env:USERPROFILE\.venvs\scrapling\Scripts\pip install "scrapling[ai]==0.5.2"`. Use `scrapling[fetchers]==0.5.2` instead if you don't want the MCP server. Plain `pip install scrapling` installs only the parser.
+
+**Browser (optional).** Most business sites work over plain HTTP. For pages that need JavaScript, `scrapling install` downloads Chrome for Testing, a headless shell and ffmpeg from cdn.playwright.dev (about 330 MB) and, on Linux, installs system libraries with apt (needs sudo). If Chromium is already on the computer, skip the download and set `SCRAPLING_EXECUTABLE_PATH` to its full path.
+
+**Connect the MCP server** (local, stdio, no key):
+
+```bash
+claude mcp add -s user scrapling -- ~/.venvs/scrapling/bin/scrapling-mcp
+codex mcp add scrapling -- ~/.venvs/scrapling/bin/scrapling-mcp
+```
+
+On Windows the command is `"$env:USERPROFILE\.venvs\scrapling\Scripts\scrapling-mcp.exe"`. Restart Claude Code or Codex; `claude mcp list` should show `scrapling` connected.
+
+- **What was checked** at 0.5.2: the PyPI wheel matches the git tag and was published by the repo's own release workflow; no install-time code and no telemetry; `scrapling install` is the only command that runs other programs. Details in [docs/security-review.md](../docs/security-review.md#scrapling-addition).
+- **Version 0.5 removed `DynamicFetcher`.** The only browser left is `StealthyFetcher`, which runs with anti-detection patches. It is available, not a default: never use it, `solve_cloudflare`, proxies or rotating user agents on a site that blocks bots, since getting around a site's bot protection breaks its terms.
+- **Keep the MCP server local.** Don't run it with `--http --no-auth` or `--host 0.0.0.0`: anyone who reaches it could fetch any URL from your computer.
+- **Updating:** pin the new version in the skill, this section, `docs/security-review.md`, `index.tsv`, `catalog.json` and `NOTICE.md` after reading its changelog; releases often change the API.
+
 ## Free open-source apps that replace paid ones
 
 Nine apps from an Instagram list (@chiefagent.ai, Nov 2026), each checked on GitHub on Nov 9, 2026 (the commit is the one checked). They are full apps, not skills, so nothing is copied here. "Free" means no subscription for the software: you still host it yourself or bring your own API keys. Get them **only from the repos below**: several have copycat forks (OpenSEO alone has at least three).

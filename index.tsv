@@ -388,6 +388,7 @@ sarif-parsing	library	security	trailofbits/skills	196a9073ab10d35bacf111f945e02c
 scaffold-exercises	library	workflow	mattpocock/skills	5beb35b040e3de97e54fa9e386d7e42d15c295c2	skills/misc/scaffold-exercises
 scheduler	library	sales	Jakeschincariol/closer-skill	0b0107690e202010710a59eb7d0b47d331255e59	scheduler
 schema	library	seo	coreyhaines31/marketingskills	e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b	skills/schema
+scrapling	library	automation	D4Vinci/Scrapling	e00416f065f4793e2f2f01a48b2c8787560fbdda	library/scrapling
 search-first	library	tokens	affaan-m/ecc	90606c8315ee09cafc303515c5f33024db6b9882	skills/search-first
 second-opinion	library	testing	trailofbits/skills	196a9073ab10d35bacf111f945e02c00b2c6883a	plugins/second-opinion/skills/second-opinion
 secure-workflow-guide	library	security	trailofbits/skills	196a9073ab10d35bacf111f945e02c00b2c6883a	plugins/building-secure-contracts/skills/secure-workflow-guide
