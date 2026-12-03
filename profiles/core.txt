@@ -61,3 +61,7 @@ writing-plans
 ai-ads-strategist
 agent-system-blueprints
 agent-desktop
+brain-save
+brain-query
+brain-ingest
+brain-lint

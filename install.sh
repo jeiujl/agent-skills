@@ -38,6 +38,10 @@ NO_AGENTS=0
 SETUP_REA=0
 SETUP_GRAPHIFY=0
 SETUP_AGENT_DESKTOP=0
+SETUP_CENTRALBRAIN=0
+BRAIN_REPO="https://github.com/jeiujl/centralbrain.git"
+BRAIN_DIR=""
+NO_AUTOSAVE=0
 WANT=()
 DROP=()
 AGENT_WANT=()
@@ -82,6 +86,15 @@ agent-desktop (operate desktop apps)
   --setup-agent-desktop  Also install the agent-desktop CLI with npm (pinned version)
                          and connect it to Claude Code as an MCP server. Needs Node.js 18+.
 
+Central brain (your Obsidian vault as every agent's memory)
+  --setup-centralbrain   Clone or update the vault, add the Claude Code hooks that load it
+                         at the start of a session and save the session at the end, and
+                         add the brain rules to ~/.claude/CLAUDE.md and ~/.codex/AGENTS.md.
+                         Needs git and Python 3.
+  --brain-repo URL       The vault's git repo (default: https://github.com/jeiujl/centralbrain.git)
+  --brain-dir DIR        Where the vault lives (default: ~/Documents/centralbrain)
+  --no-autosave          Don't save sessions as notes in the background (still commits and pushes)
+
   --reset                Remove every skill and agent this script installed
   --target claude|codex|both
                          Where to install (default: both)
@@ -89,7 +102,7 @@ agent-desktop (operate desktop apps)
   -h, --help             Show this help
 
 Skill categories: design motion html frontend backend tokens workflow testing
-                  security marketing sales seo ads research learning automation desktop writing agents
+                  security marketing sales seo ads research learning automation desktop brain writing agents
 Agent divisions:  academic design engineering finance game-development gis healthcare
                   marketing paid-media product project-management research sales
                   security spatial-computing specialized support testing ads
@@ -116,6 +129,10 @@ while [ $# -gt 0 ]; do
     --setup-rea) SETUP_REA=1; shift ;;
     --setup-graphify) SETUP_GRAPHIFY=1; shift ;;
     --setup-agent-desktop) SETUP_AGENT_DESKTOP=1; shift ;;
+    --setup-centralbrain) SETUP_CENTRALBRAIN=1; shift ;;
+    --brain-repo) BRAIN_REPO="$2"; shift 2 ;;
+    --brain-dir) BRAIN_DIR="$2"; shift 2 ;;
+    --no-autosave) NO_AUTOSAVE=1; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Unknown option: $1" >&2; usage >&2; exit 1 ;;
@@ -414,7 +431,59 @@ setup_agent_desktop() {
 AGENT_DESKTOP_FAILED=0
 if [ "$SETUP_AGENT_DESKTOP" = 1 ]; then setup_agent_desktop || AGENT_DESKTOP_FAILED=1; fi
 
+setup_centralbrain() {
+  echo
+  echo "Central brain setup: your Obsidian vault as the shared memory of Claude Code and Codex"
+  local dir="${BRAIN_DIR:-${CENTRALBRAIN_DIR:-$HOME/Documents/centralbrain}}"
+  if [ "$DRY_RUN" = 1 ]; then echo "  dry run: would clone or update $dir and set up the hooks"; return 0; fi
+  if ! command -v git >/dev/null; then
+    echo "  ! The central brain needs git. Install it, then run ./install.sh --setup-centralbrain again." >&2
+    return 1
+  fi
+  if ! command -v python3 >/dev/null; then
+    echo "  ! The central brain hooks need Python 3. Install it, then run ./install.sh --setup-centralbrain again." >&2
+    return 1
+  fi
+  if [ -d "$dir/.git" ]; then
+    echo "  vault: updating $dir"
+    git -C "$dir" pull --ff-only -q || echo "  ! git pull failed in $dir; sort it out there (git status). Carrying on with the local copy." >&2
+  elif [ -d "$dir" ] && [ -n "$(ls -A "$dir" 2>/dev/null)" ]; then
+    echo "  ! $dir exists but isn't a git clone, so it won't sync. Carrying on with it." >&2
+  else
+    echo "  vault: cloning $BRAIN_REPO into $dir"
+    mkdir -p "$(dirname "$dir")"
+    if ! git clone -q "$BRAIN_REPO" "$dir"; then
+      echo "  ! Couldn't clone $BRAIN_REPO. Check the address and your GitHub access, then run ./install.sh --setup-centralbrain again." >&2
+      return 1
+    fi
+  fi
+  [ -f "$dir/AGENTS.md" ] || echo "  ! $dir has no AGENTS.md (the vault rules). The hooks stay quiet until it does." >&2
+  local args=(install --vault "$dir" --target "$TARGET")
+  [ "$NO_AUTOSAVE" = 1 ] && args+=(--no-autosave)
+  python3 -I "$ROOT/tools/centralbrain/brain_hook.py" "${args[@]}" || return 1
+  if ! python3 -c 'import yaml' 2>/dev/null; then
+    echo "  installing PyYAML for the vault scripts (python3 -m pip install --user pyyaml)"
+    python3 -m pip install --user -q pyyaml || echo "  ! Couldn't install PyYAML; the vault's maps and checks need it (try: pipx, brew or your package manager)." >&2
+  fi
+  command -v claude >/dev/null || echo "  Claude Code is not on PATH, so sessions are committed and pushed but not auto-saved as notes."
+  git -C "$dir" config user.email >/dev/null || echo "  ! git has no user.email, so the hooks can't commit. Set it: git config --global user.name \"Your Name\"; git config --global user.email you@example.com" >&2
+  if [ "$TARGET" != codex ] && [ -f "$dir/AGENTS.md" ]; then
+    local out
+    out="$(python3 -I "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/centralbrain/brain_hook.py" start 2>/dev/null)"
+    case "$out" in
+      *"Central brain"*) echo "  test: the start hook loads the brain (${#out} characters of context)" ;;
+      *) echo "  ! test: the start hook printed nothing useful; see ~/.claude/centralbrain/hook.log" >&2 ;;
+    esac
+  fi
+  echo
+  echo "  Next, in Obsidian: Open folder as vault > $dir. Then Settings > Community plugins > turn them on >"
+  echo "  Browse > install and enable \"Git\" (by Vinzent): Auto pull on startup on, Auto commit-and-sync interval 10."
+  echo "  Full guide: 60 Guides/Central brain setup.md in the vault."
+}
+CENTRALBRAIN_FAILED=0
+if [ "$SETUP_CENTRALBRAIN" = 1 ]; then setup_centralbrain || CENTRALBRAIN_FAILED=1; fi
+
 echo
 echo "Done. Restart Claude Code / Codex to pick up the changes."
 echo "Every installed skill and agent adds its description to each session, so keep the active set lean."
-[ "$REA_FAILED" = 0 ] && [ "$GRAPHIFY_FAILED" = 0 ] && [ "$AGENT_DESKTOP_FAILED" = 0 ] || exit 1
+[ "$REA_FAILED" = 0 ] && [ "$GRAPHIFY_FAILED" = 0 ] && [ "$AGENT_DESKTOP_FAILED" = 0 ] && [ "$CENTRALBRAIN_FAILED" = 0 ] || exit 1

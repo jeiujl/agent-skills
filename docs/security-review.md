@@ -117,3 +117,14 @@ The tools these skills drive run code on your computer:
 - **agent-desktop** (`npm install -g agent-desktop`, pinned to 1.4.0 by `-SetupAgentDesktop`): its npm `postinstall` downloads the matching native binary from the project's GitHub release and checks its SHA-256 against the release's checksum file before using it. The Rust code has no HTTP client and no telemetry. It acts headless by default (accessibility APIs, no mouse or keyboard) and refuses physical input unless run with `--headed`. It can operate any app at your privilege level, including sending messages or buying things, so keep tool approvals on.
 - **Desktop Commander** gives full file access and a terminal. Its own docs say `allowedDirectories` and `blockedCommands` can be bypassed (terminal commands ignore `allowedDirectories`), so treat them as guard rails. It sends pseudonymous usage telemetry (no file contents, paths or command arguments) to Google Analytics by default; turn it off with `set_config_value telemetryEnabled false`.
 
+
+## Central brain skills and hooks (added 2026-12-03)
+
+`brain-save`, `brain-query`, `brain-ingest` and `brain-lint` were written for this library. They are instructions only: they find the vault (`CENTRALBRAIN_DIR`, then `~/.claude/centralbrain/config.json`, then `~/Documents/centralbrain`), follow the vault's own `AGENTS.md`, and run `git` and the vault's two Python scripts (`.tools/build_maps.py`, `.tools/check_vault.py`, standard library plus PyYAML, no network).
+
+`-SetupCentralBrain` / `--setup-centralbrain` installs `tools/centralbrain/brain-hook.ps1` (Windows) or `brain_hook.py` (Mac/Linux, standard library only) as Claude Code SessionStart and SessionEnd hooks. What they do and don't do:
+- Network: only `git pull` / `git push` to the vault's own remote (with `GIT_TERMINAL_PROMPT=0` and timeouts), and a headless `claude -p` on the user's own Claude account. Nothing else is contacted and nothing is sent to third parties.
+- The headless run is limited to `Read, Write, Edit, Glob, Grep, Bash(git *), Bash(python *)` with `--permission-mode acceptEdits`, works inside the vault folder, and gets the transcript as a plain-text file (tool output and `<system-reminder>` blocks stripped, capped at about 150,000 characters). Its prompt tells it to write no secrets.
+- It sets `CENTRALBRAIN_SAVER=1`, and both hooks exit at once when they see it, so a save can't start another save.
+- On Windows the worker is started through `Win32_Process.Create` (CIM) so it outlives Claude Code; it runs as the same user with no extra rights. On Mac/Linux it's a detached `python3` process.
+- Files written: `~/.claude/centralbrain/` (script, `config.json`, `queue/`, `work/`, `hook.log`), the `hooks` entries in `~/.claude/settings.json` (backed up first; other entries kept), and a marked block in `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`.

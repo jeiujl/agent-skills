@@ -539,3 +539,7 @@ computer-health-check	library	desktop	wonderwhy-er/DesktopCommanderMCP	d8a8b1198
 knowledge-base	library	desktop	wonderwhy-er/DesktopCommanderMCP	d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b	skills/knowledge-base
 ai-tools-setup	library	desktop	wonderwhy-er/DesktopCommanderMCP	d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b	skills/ai-tools-setup
 obsidian-vault	library	desktop	wonderwhy-er/DesktopCommanderMCP	d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b	skills/obsidian-vault
+brain-save	library	brain	jeiujl (written for this library)		library/brain-save
+brain-query	library	brain	jeiujl (written for this library)		library/brain-query
+brain-ingest	library	brain	jeiujl (written for this library)		library/brain-ingest
+brain-lint	library	brain	jeiujl (written for this library)		library/brain-lint

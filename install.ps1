@@ -26,13 +26,15 @@
   .\install.ps1 -SetupRea              # also run REA's own setup (needs Node.js 22.23.4+)
   .\install.ps1 -SetupGraphify         # also install the graphifyy Python package for the graphify skill
   .\install.ps1 -SetupAgentDesktop     # also install the agent-desktop CLI and connect it to Claude Code
+  .\install.ps1 -SetupCentralBrain     # also set up your Obsidian central brain (clone, hooks, global rules)
+  .\install.ps1 -SetupCentralBrain -BrainRepo https://github.com/you/brain.git -BrainDir D:\brain -NoAutoSave
   .\install.ps1 -Reset                 # remove every skill and agent this script installed
 
   If Windows blocks the script, run it with:
   powershell -ExecutionPolicy Bypass -File .\install.ps1
 
   Skill categories: design motion html frontend backend tokens workflow testing
-                    security marketing sales seo ads research learning automation desktop writing agents
+                    security marketing sales seo ads research learning automation desktop brain writing agents
   Agent divisions:  academic design engineering finance game-development gis healthcare
                     marketing paid-media product project-management research sales
                     security spatial-computing specialized support testing ads
@@ -50,6 +52,11 @@ param(
   [switch]$SetupRea,
   [switch]$SetupGraphify,
   [switch]$SetupAgentDesktop,
+  [switch]$SetupCentralBrain,
+  # The vault's git repo and folder for -SetupCentralBrain; -NoAutoSave turns off the background session saves
+  [string]$BrainRepo = 'https://github.com/jeiujl/centralbrain.git',
+  [string]$BrainDir = '',
+  [switch]$NoAutoSave,
   [switch]$Reset,
   [ValidateSet('claude', 'codex', 'both')][string]$Target = 'both',
   [switch]$List,
@@ -359,6 +366,173 @@ if ($SetupAgentDesktop) {
       }
       Write-Host '  Claude desktop app: Settings > Developer > Edit Config; Codex: ~/.codex/config.toml.'
       Write-Host '  See tools/SETUP.md (PC control) for the exact lines.'
+    }
+  }
+}
+
+if ($SetupCentralBrain) {
+  # Windows PowerShell 5.1 turns a native command's stderr into a terminating error under 'Stop'
+  # when it's redirected (the python, git and hook checks below), so keep going on errors here
+  $ErrorActionPreference = 'Continue'
+  Write-Host ''
+  Write-Host 'Central brain setup: your Obsidian vault as the shared memory of Claude Code and Codex'
+  $onWindows = ($env:OS -eq 'Windows_NT')
+  $brainDir = if ($BrainDir) { $BrainDir } elseif ($env:CENTRALBRAIN_DIR) { $env:CENTRALBRAIN_DIR } else { Join-Path (Join-Path $HOME 'Documents') 'centralbrain' }
+  $brainDir = [System.IO.Path]::GetFullPath($brainDir)
+  $brainHome = Join-Path $claudeHome 'centralbrain'
+  $utf8 = New-Object System.Text.UTF8Encoding $false   # no BOM: Claude Code can't read JSON that starts with one
+  $markStart = '<!-- centralbrain:start -->'
+  $markEnd = '<!-- centralbrain:end -->'
+  $vaultFwd = $brainDir -replace '\\', '/'
+  $brainBlock = @"
+$markStart
+## Central brain
+My central brain is the Obsidian vault at ``$vaultFwd`` (a git repo). It holds my projects, repos, past AI sessions, clients, tools and knowledge, so you don't need old chats.
+- Before you answer about my past work, projects, clients, tools or decisions, read ``70 Maps/Now.md`` there, then the notes you need (search file names and ``aliases``). Don't ask me to re-explain what the brain already says.
+- When you write to the brain, follow the vault's ``AGENTS.md``.
+- When a session has real work or decisions, save it to the brain before you finish (brain-save skill, or AGENTS.md "Save a session") and tell me in one line what you saved.
+$markEnd
+
+"@ -replace "`r`n", "`n"
+  function Set-BrainBlock([string]$Path) {
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $Path) | Out-Null
+    $old = if (Test-Path $Path) { [System.IO.File]::ReadAllText($Path) } else { '' }
+    $pattern = [regex]::Escape($markStart) + '(?s).*?' + [regex]::Escape($markEnd) + '\r?\n?'
+    if ([regex]::IsMatch($old, $pattern)) { $new = [regex]::Replace($old, $pattern, { param($m) $brainBlock }) }
+    elseif ($old.Trim()) { $new = $old.TrimEnd("`r", "`n") + "`n`n" + $brainBlock }
+    else { $new = $brainBlock }
+    if ($new -ne $old) { [System.IO.File]::WriteAllText($Path, $new, $utf8) }
+  }
+
+  if ($DryRun) {
+    Write-Host "  dry run: would clone or update $brainDir and set up the hooks in $brainHome"
+  } elseif (-not (Get-Command git -ErrorAction SilentlyContinue)) {
+    Write-Warning 'The central brain needs Git (https://git-scm.com/download/win). Install it, then run .\install.ps1 -SetupCentralBrain again.'
+  } else {
+    # 1. The vault: clone it, or update the clone you have
+    $vaultOk = $true
+    if (Test-Path (Join-Path $brainDir '.git')) {
+      Write-Host "  vault: updating $brainDir"
+      & git -C $brainDir pull --ff-only -q
+      if ($LASTEXITCODE -ne 0) { Write-Warning "git pull failed in $brainDir; sort it out there (git status). Carrying on with the local copy." }
+    } elseif ((Test-Path $brainDir) -and (Get-ChildItem -Force $brainDir | Select-Object -First 1)) {
+      Write-Warning "$brainDir exists but isn't a git clone, so it won't sync. Carrying on with it."
+    } else {
+      Write-Host "  vault: cloning $BrainRepo into $brainDir (a GitHub sign-in window may open)"
+      & git clone -q $BrainRepo $brainDir
+      if ($LASTEXITCODE -ne 0) {
+        $vaultOk = $false
+        Write-Warning "Couldn't clone $BrainRepo. Check the address and that you can open it on GitHub, then run .\install.ps1 -SetupCentralBrain again."
+      }
+    }
+    if ($vaultOk -and -not (Test-Path (Join-Path $brainDir 'AGENTS.md'))) {
+      Write-Warning "$brainDir has no AGENTS.md (the vault rules). The hooks stay quiet until it does."
+    }
+
+    if ($vaultOk) {
+      # 2. Hook script and its settings
+      New-Item -ItemType Directory -Force -Path $brainHome | Out-Null
+      $hookScript = Join-Path $brainHome 'brain-hook.ps1'
+      Copy-Item (Join-Path $Root 'tools/centralbrain/brain-hook.ps1') $hookScript -Force
+      $cfgPath = Join-Path $brainHome 'config.json'
+      $cfg = [ordered]@{ vault = $brainDir; autosave = (-not $NoAutoSave); model = 'sonnet'; min_prompts = 3; codex = $true }
+      if (Test-Path $cfgPath) {
+        try {
+          $oldCfg = [System.IO.File]::ReadAllText($cfgPath) | ConvertFrom-Json
+          foreach ($k in 'model', 'min_prompts', 'codex') { if ($null -ne $oldCfg.$k) { $cfg[$k] = $oldCfg.$k } }
+        } catch {}
+      }
+      [System.IO.File]::WriteAllText($cfgPath, (ConvertTo-Json -InputObject $cfg), $utf8)
+      Write-Host ("  config: {0} (auto-save {1})" -f $cfgPath, $(if ($cfg.autosave) { 'on' } else { 'off' }))
+
+      # 3. Claude Code hooks in settings.json (SessionStart loads the brain, SessionEnd saves it)
+      if ($Target -ne 'codex') {
+        $settingsPath = Join-Path $claudeHome 'settings.json'
+        $settings = $null
+        try {
+          if (Test-Path $settingsPath) {
+            $raw = [System.IO.File]::ReadAllText($settingsPath)
+            if ($raw.Trim()) { $settings = $raw | ConvertFrom-Json }
+            Copy-Item $settingsPath "$settingsPath.bak-centralbrain" -Force
+          }
+          if ($null -eq $settings) { $settings = New-Object PSObject }
+          if (-not $settings.PSObject.Properties['hooks']) { $settings | Add-Member -NotePropertyName hooks -NotePropertyValue (New-Object PSObject) }
+          $exe = if ($onWindows) { 'powershell.exe' } else { 'pwsh' }
+          $hookCmd = $exe + ' -NoProfile -ExecutionPolicy Bypass -File "' + ($hookScript -replace '\\', '/') + '"'
+          $events = @(
+            @{ Name = 'SessionStart'; Arg = 'start'; Matcher = 'startup|resume|clear|compact'; Timeout = 30 },
+            @{ Name = 'SessionEnd'; Arg = 'end'; Matcher = ''; Timeout = 60 })
+          foreach ($ev in $events) {
+            $hookGroups = New-Object System.Collections.ArrayList
+            if ($settings.hooks.PSObject.Properties[$ev.Name]) {
+              foreach ($g in @($settings.hooks.($ev.Name))) {
+                if ((ConvertTo-Json -InputObject $g -Depth 20 -Compress) -notmatch 'centralbrain/brain') { [void]$hookGroups.Add($g) }
+              }
+            }
+            $group = [ordered]@{}
+            if ($ev.Matcher) { $group.matcher = $ev.Matcher }
+            $group.hooks = @([pscustomobject][ordered]@{ type = 'command'; command = "$hookCmd -Event $($ev.Arg)"; timeout = $ev.Timeout })
+            [void]$hookGroups.Add([pscustomobject]$group)
+            $settings.hooks | Add-Member -NotePropertyName $ev.Name -NotePropertyValue $hookGroups.ToArray() -Force
+          }
+          # Windows PowerShell 5.1 would write some arrays as {"value":[...],"Count":n} without this
+          if ($PSVersionTable.PSVersion.Major -lt 6) { Remove-TypeData System.Array -ErrorAction SilentlyContinue }
+          [System.IO.File]::WriteAllText($settingsPath, (ConvertTo-Json -InputObject $settings -Depth 32), $utf8)
+          Write-Host "  Claude Code: SessionStart and SessionEnd hooks added to $settingsPath"
+        } catch {
+          Write-Warning "Couldn't update $settingsPath ($_). Add the hooks by hand: see tools/SETUP.md (Central brain)."
+        }
+        Set-BrainBlock (Join-Path $claudeHome 'CLAUDE.md')
+        Write-Host "  Claude Code: brain block in $(Join-Path $claudeHome 'CLAUDE.md')"
+      }
+      if ($Target -ne 'claude') {
+        Set-BrainBlock (Join-Path $codexHome 'AGENTS.md')
+        Write-Host "  Codex: brain block in $(Join-Path $codexHome 'AGENTS.md')"
+      }
+      if ($onWindows) {
+        [Environment]::SetEnvironmentVariable('CENTRALBRAIN_DIR', $brainDir, 'User')
+        $env:CENTRALBRAIN_DIR = $brainDir
+        Write-Host "  CENTRALBRAIN_DIR = $brainDir (user environment variable, for skills and other tools)"
+      }
+
+      # 4. What the vault scripts and the auto-save need
+      $py = $null
+      foreach ($c in 'py', 'python', 'python3') {
+        if (Get-Command $c -ErrorAction SilentlyContinue) {
+          & $c -c "import sys; sys.exit(0 if sys.version_info >= (3, 8) else 1)" 2>$null
+          if ($LASTEXITCODE -eq 0) { $py = $c; break }
+        }
+      }
+      if (-not $py) {
+        Write-Warning 'Python 3 not found. Agents can still use the brain, but the maps and checks in .tools need it: https://www.python.org/downloads/ (tick "Add python.exe to PATH").'
+      } else {
+        & $py -c "import yaml" 2>$null
+        if ($LASTEXITCODE -ne 0) {
+          Write-Host "  installing PyYAML for the vault scripts ($py -m pip install --user pyyaml)"
+          & $py -m pip install --user -q pyyaml
+        }
+        Write-Host "  Python: $py (vault maps and checks)"
+      }
+      $gitEmail = (& git -C $brainDir config user.email) 2>$null
+      if (-not $gitEmail) {
+        Write-Warning 'git has no user.email, so the hooks and the Obsidian Git plugin can''t commit. Set it: git config --global user.name "Your Name"; git config --global user.email you@example.com'
+      }
+      if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
+        Write-Host '  Claude Code is not on PATH, so sessions are committed and pushed but not auto-saved as notes. Install Claude Code to turn that on.'
+      }
+
+      # 5. Quick test of the start hook
+      if ($Target -ne 'codex' -and (Test-Path (Join-Path $brainDir 'AGENTS.md'))) {
+        $exe = if ($onWindows) { 'powershell.exe' } else { 'pwsh' }
+        $out = & $exe -NoProfile -ExecutionPolicy Bypass -File $hookScript -Event start 2>$null | Out-String
+        if ($out -match 'Central brain') { Write-Host ("  test: the start hook loads the brain ({0} characters of context)" -f $out.Length) }
+        else { Write-Warning "test: the start hook printed nothing useful; see $(Join-Path $brainHome 'hook.log')" }
+      }
+
+      Write-Host ''
+      Write-Host '  Next, in Obsidian: Open folder as vault > choose the folder above. Then Settings > Community plugins >'
+      Write-Host '  turn on community plugins > Browse > install and enable "Git" (by Vinzent). In its settings: Auto pull'
+      Write-Host '  on startup on, Auto commit-and-sync interval 10. Full guide: 60 Guides/Central brain setup.md in the vault.'
     }
   }
 }

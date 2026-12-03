@@ -1,6 +1,6 @@
 # Catalog
 
-513 skills in `library/`, plus 27 installed from their source repo. **62** are in the core set (★), installed by default. The 306 agents are listed [at the end](#agents); 23 of them are installed by default. The core skill `library-router` picks anything else from this catalog when a task needs it.
+517 skills in `library/`, plus 27 installed from their source repo. **66** are in the core set (★), installed by default. The 306 agents are listed [at the end](#agents); 23 of them are installed by default. The core skill `library-router` picks anything else from this catalog when a task needs it.
 
 Install any of them by name or by category, e.g. `./install.sh --add gsap-timeline` or `./install.sh --add motion` (Windows: `.\install.ps1 -Add motion`).
 
@@ -591,6 +591,17 @@ Let the agent use your computer. `agent-desktop` operates any app through its ac
 | `knowledge-base` | Create and maintain a Markdown knowledge base that any AI agent can read, search, and update. | [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) | Desktop Commander MCP server |
 | `ai-tools-setup` | Set up, connect, validate, and repair Claude Desktop and MCP servers using Desktop Commander — inspecting and fixing mcp.json / claude_desktop_config.json, getting MCP servers to c | [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) | Desktop Commander MCP server |
 | `obsidian-vault` | Organize Obsidian vaults with MOCs, wikilinks, frontmatter/properties, dashboards, orphan-note checks, and cleanup workflows. | [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) | Desktop Commander MCP server, Obsidian |
+
+## Central brain (`brain`, 4)
+
+Your Obsidian vault as the shared memory of every AI agent you use (Karpathy's "LLM wiki" pattern): agents read it instead of re-reading old chats and file what they learn back into it. Set up the vault, the hooks that load and auto-save it, and the global instructions with `.\install.ps1 -SetupCentralBrain` or `./install.sh --setup-centralbrain`. See [tools/SETUP.md](tools/SETUP.md#central-brain-obsidian).
+
+| Skill | What it does | Source | Needs |
+|---|---|---|---|
+| ★ `brain-save` | Save the current session into your central brain (Obsidian vault): session note, updated project, repo, client and tool notes, log, maps, commit and push. | jeiujl (written for this library) | central brain vault (`-SetupCentralBrain`) |
+| ★ `brain-query` | Answer from your central brain instead of re-reading old chats, citing the notes used; keeps answers worth reusing as knowledge notes. | jeiujl (written for this library) | central brain vault (`-SetupCentralBrain`) |
+| ★ `brain-ingest` | File new sources from the vault's raw inbox (web clippings, claude.ai or ChatGPT exports, Codex logs, files) into session, knowledge and project notes. | jeiujl (written for this library) | central brain vault (`-SetupCentralBrain`) |
+| ★ `brain-lint` | Health-check the central brain: broken links and properties, contradictions, stale statuses, duplicates, orphan notes and inbox items. | jeiujl (written for this library) | central brain vault (`-SetupCentralBrain`) |
 
 ## Writing, docs & decks (`writing`, 27)
 

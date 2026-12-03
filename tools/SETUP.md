@@ -45,6 +45,45 @@ Notes: an app running as administrator can only be controlled from an agent runn
 ### Remote Control (cloud sessions using a folder on your PC)
 In the Claude desktop app: Settings → Claude Code → **Remote Control**, then share specific folders (not your whole user folder). A Claude Code session in the cloud can then ask to work in that folder, and you approve each request. It only works while the desktop app is running, and may not be available on every account.
 
+## Central brain (Obsidian)
+
+One Obsidian vault, kept in a private git repo, that every agent reads from and writes to: Claude Code, Codex, the Claude desktop app, cloud sessions, any other model. It follows Karpathy's ["LLM wiki"](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) pattern: raw sources go in `05 Raw/` and are never edited, agents keep the linked notes (projects, repos, sessions, clients, tools, knowledge) current, and the vault's own `AGENTS.md` holds the rules. You read it in Obsidian (graph view, canvas, dashboards).
+
+**Set it up** (needs [Git](https://git-scm.com/download/win), and [Python](https://www.python.org/downloads/) for the vault's map scripts):
+
+```
+.\install.ps1 -SetupCentralBrain                 # Mac / Linux: ./install.sh --setup-centralbrain
+.\install.ps1 -SetupCentralBrain -BrainRepo https://github.com/you/brain.git -BrainDir D:\brain
+.\install.ps1 -SetupCentralBrain -NoAutoSave     # commit and push only, no background saves
+```
+
+What it does:
+
+1. Clones the vault to `Documents\centralbrain` (or `-BrainDir`), or pulls it if it's already there. A GitHub sign-in window can open the first time.
+2. Copies the hook script to `~/.claude/centralbrain/` (`brain-hook.ps1` on Windows, `brain_hook.py` on Mac and Linux) with `config.json` next to it: `vault`, `autosave`, `model` (default `sonnet`), `min_prompts` (default 3), `codex` (default on).
+3. Adds two hooks to `~/.claude/settings.json` (a backup goes to `settings.json.bak-centralbrain`; other hooks are kept):
+   - **SessionStart**: `git pull`, then prints `70 Maps/Now.md` (active projects, open items, latest log) into the session, so Claude starts knowing where things stand. Stays under Claude Code's 10,000-character limit.
+   - **SessionEnd**: queues the session and starts a background worker, then returns at once. The worker commits and pushes vault changes. If the session had at least `min_prompts` real prompts and no note was saved for it yet, it turns the transcript into plain text and runs `claude -p` (headless, `acceptEdits`, only file tools plus `git` and `python`) in the vault to follow `AGENTS.md` "Save a session", then pushes.
+   - Finished **Codex** sessions (`~/.codex/sessions/**/rollout-*.jsonl`) are picked up at the next Claude Code start and saved the same way. The first run only starts the clock; it doesn't backfill old sessions.
+4. Adds a marked block (`<!-- centralbrain:start -->`) to `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`: where the vault is, read `Now.md` first, follow the vault's `AGENTS.md`, save real work before finishing. Re-running replaces the block instead of adding another.
+5. Sets `CENTRALBRAIN_DIR` (Windows user variable), installs PyYAML if it's missing, and test-runs the start hook.
+
+The four core skills do the work on request: `brain-save` ("save this to my brain"), `brain-query` ("what does my brain say about..."), `brain-ingest` (file new things from `05 Raw/`), `brain-lint` (clean-up pass).
+
+**Obsidian:** Open folder as vault, pick the vault folder. Settings, Community plugins, turn them on, Browse, install and enable **Git** (by Vinzent). In its settings turn on *Auto pull on startup* and set *Auto commit-and-sync interval* to 10 minutes, so notes written by agents on other machines or in the cloud show up. Optional: the [Obsidian Web Clipper](https://obsidian.md/clipper) saving into `05 Raw/clippings`.
+
+**Other places:**
+- **Cloud sessions (claude.ai/code, phone):** add the vault repo to the session; Claude reads `AGENTS.md` and pushes to `main`.
+- **Claude desktop app / claude.ai chat:** connect GitHub (or Desktop Commander on your PC) so it can read the vault; ask it to save a summary, or export the chat into `05 Raw/chats/` and run `brain-ingest` later.
+- **ChatGPT and other models:** export chats into `05 Raw/chats/`; any agent that can read files can follow `AGENTS.md`.
+
+**Good to know:**
+- The background save uses your own Claude Code account (one short Sonnet run per session with real work). Turn it off with `-NoAutoSave` or `"autosave": false` in `config.json`; raise `min_prompts` to save fewer sessions.
+- The saver's own Claude run sets `CENTRALBRAIN_SAVER=1`, so its hooks don't trigger another save.
+- A save whose worker died is retried at a later session start (after 20 minutes). Everything is logged to `~/.claude/centralbrain/hook.log`.
+- Notes never hold secrets: `AGENTS.md` tells agents to write "a credential appears in ... - rotate it" instead of a value, and the vault's `check_vault.py` flags key-like strings. Keep the repo private.
+- **Turn it off:** delete the two `centralbrain` entries under `hooks` in `~/.claude/settings.json` (or restore the backup), the marked blocks in `CLAUDE.md` and `AGENTS.md`, and the folder `~/.claude/centralbrain`. The vault itself stays.
+
 ## Agent Reach
 
 [Agent Reach](https://github.com/Panniantong/Agent-Reach) provides read-only platform search and reading. The library contains its instructions and references, not its Python program, browser or channel tools. Add the skill first:
