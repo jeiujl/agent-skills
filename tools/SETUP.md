@@ -2,7 +2,48 @@
 
 These came up alongside the skills, but they're apps, plugins or background services that run code on your computer. They aren't copied into this repo. Install the ones you want yourself, with the commands below (taken from each project's README). Commands that start with `/plugin` are typed inside Claude Code.
 
-> **Don't double up.** Several projects offer both a plugin and plain skills. If you install the plugin version of superpowers, caveman, ponytail, UI UX Pro Max or impeccable, remove the copy this repo installed (for example `./install.sh --remove caveman`), so Claude doesn't see the same skill twice.
+> **Don't double up.** Several projects offer both a plugin and plain skills. If you install the plugin version of superpowers, caveman, ponytail, UI UX Pro Max, impeccable or Desktop Commander, remove the copy this repo installed (for example `./install.sh --remove caveman`), so Claude doesn't see the same skill twice.
+
+## PC control: Desktop Commander and agent-desktop
+
+Two tools that let Claude use your own computer. They run on your computer, under your user account, so they can do anything you can do. Keep Claude's tool approvals on, don't leave them running unattended with email or banking open, and never paste passwords into the chat.
+
+### Desktop Commander (files, search, terminal)
+[wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) (MIT). Needs [Node.js](https://nodejs.org).
+
+- **Easiest:** add the **Desktop Commander** plugin in Claude → Settings → Plugins. It includes the MCP server and its six skills (`desktop-commander:terminal` and so on). If you use the plugin, don't also install this library's copies of those skills.
+- **Claude desktop app, without the plugin:** in a terminal, `npx @wonderwhy-er/desktop-commander@latest setup`, then fully quit and reopen Claude. Remove with `npx @wonderwhy-er/desktop-commander@latest remove`.
+- **Claude Code:** `claude mcp add --scope user desktop-commander -- npx -y @wonderwhy-er/desktop-commander@latest` (on Windows put `cmd /c` before `npx`).
+- **Check it runs on your PC:** ask Claude to "use Desktop Commander's get_config". `systemInfo.platform` should be `win32` on Windows. (In a Claude Code cloud session it runs in the cloud container instead, and can't see your PC.)
+- **Recommended settings** (ask Claude in a separate chat): `defaultShell` = `powershell.exe` on Windows; `allowedDirectories` = the folders you work in (empty means every folder); `telemetryEnabled` = `false` (usage stats go to its developers by default); `fileWriteLineLimit` = 300.
+- Its folder and command limits can be bypassed (terminal commands ignore `allowedDirectories`), so treat them as guard rails, not security. For real isolation use its Docker install.
+
+### agent-desktop (operate apps)
+[vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) (Apache-2.0). Reads each app's accessibility tree and clicks, types, scrolls and picks menu items, without screenshots and by default without moving your mouse. Windows 10 1809+ / 11, macOS, Linux. Needs Node.js 18+.
+
+1. **Install the CLI** (pinned version, and connects it to Claude Code):
+   ```powershell
+   .\install.ps1 -SetupAgentDesktop          # Mac / Linux: ./install.sh --setup-agent-desktop
+   ```
+   or by hand: `npm install -g agent-desktop`, then `agent-desktop status` (macOS: `agent-desktop permissions --guide` to grant Accessibility).
+2. **Claude desktop app:** Settings → Developer → Edit Config, and add inside `"mcpServers"`:
+   ```json
+   "agent-desktop": { "command": "cmd", "args": ["/c", "agent-desktop", "mcp"] }
+   ```
+   (Mac / Linux: `"command": "agent-desktop", "args": ["mcp"]`.) Fully quit and reopen Claude.
+3. **Claude Code by hand:** `claude mcp add --scope user agent-desktop -- cmd /c agent-desktop mcp` (Mac / Linux: drop `cmd /c`).
+4. **Codex:** add to `~/.codex/config.toml`:
+   ```toml
+   [mcp_servers.agent-desktop]
+   command = "agent-desktop"
+   args = ["mcp"]
+   ```
+5. The `agent-desktop` skill (core set) teaches the agent the observe → act → verify loop. The binary also carries guides that match its version: `agent-desktop skills get desktop` and `agent-desktop skills get platform`.
+
+Notes: an app running as administrator can only be controlled from an agent running as administrator too (Windows UIPI). Snapshots and screenshots can contain private content; keep them out of public logs. Remove with `npm uninstall -g agent-desktop` and `claude mcp remove agent-desktop`.
+
+### Remote Control (cloud sessions using a folder on your PC)
+In the Claude desktop app: Settings → Claude Code → **Remote Control**, then share specific folders (not your whole user folder). A Claude Code session in the cloud can then ask to work in that folder, and you approve each request. It only works while the desktop app is running, and may not be available on every account.
 
 ## Agent Reach
 

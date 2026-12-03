@@ -105,3 +105,15 @@ This review covers the bundled instructions, not a full audit or live validation
 ## Before you trust a new skill
 
 Skills can tell Claude to run commands, so treat a skill like any code you download. Read its `SKILL.md`, look at any `scripts/` folder, and be wary of skills that ask for API keys, install things globally, or contact services unrelated to what they do.
+
+## Desktop control skills (added 2026-12-03)
+
+The 10 `desktop` skills were read in full and run through the same scan as the rest of the library (`maintenance/scan.py`). None contains scripts or binaries. Three scan hits, all expected:
+- `ai-tools-setup/references/hermes.md`: shows the official Hermes Agent install commands (`curl … | bash`, `iex (irm …)`) as documentation for the user to run; the skill doesn't run them itself.
+- `computer-health-check/references/macos.md`: lists `~/Library/LaunchAgents` read-only to report startup items, and only suggests removing one after the user confirms.
+- `terminal/SKILL.md`: warns *against* piping downloaded scripts into a shell.
+
+The tools these skills drive run code on your computer:
+- **agent-desktop** (`npm install -g agent-desktop`, pinned to 1.4.0 by `-SetupAgentDesktop`): its npm `postinstall` downloads the matching native binary from the project's GitHub release and checks its SHA-256 against the release's checksum file before using it. The Rust code has no HTTP client and no telemetry. It acts headless by default (accessibility APIs, no mouse or keyboard) and refuses physical input unless run with `--headed`. It can operate any app at your privilege level, including sending messages or buying things, so keep tool approvals on.
+- **Desktop Commander** gives full file access and a terminal. Its own docs say `allowedDirectories` and `blockedCommands` can be bypassed (terminal commands ignore `allowedDirectories`), so treat them as guard rails. It sends pseudonymous usage telemetry (no file contents, paths or command arguments) to Google Analytics by default; turn it off with `set_config_value telemetryEnabled false`.
+

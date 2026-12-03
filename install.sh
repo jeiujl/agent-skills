@@ -18,6 +18,9 @@ CODEX_DIR="$HOME/.agents/skills"
 CLAUDE_AGENTS="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/agents"
 CODEX_AGENTS="${CODEX_HOME:-$HOME/.codex}/agents"
 MANIFEST=".agent-skills-managed"
+# agent-desktop version that --setup-agent-desktop installs; it matches library/agent-desktop.
+# Official package: npm agent-desktop (github.com/vercel-labs/agent-desktop).
+AGENT_DESKTOP_VERSION="1.4.0"
 # REA (Reverse Engineer Anything) version that --setup-rea runs; it matches
 # library/reverse-engineer-anything. Official package: npm rea-agents (github.com/morluto/rea).
 REA_VERSION="6.8.0"
@@ -34,6 +37,7 @@ PROFILE_NAME=""
 NO_AGENTS=0
 SETUP_REA=0
 SETUP_GRAPHIFY=0
+SETUP_AGENT_DESKTOP=0
 WANT=()
 DROP=()
 AGENT_WANT=()
@@ -74,6 +78,10 @@ Graphify
   --setup-graphify       Also install the graphifyy Python package that the graphify
                          skill uses (via uv, pipx or pip). Needs Python 3.10+.
 
+agent-desktop (operate desktop apps)
+  --setup-agent-desktop  Also install the agent-desktop CLI with npm (pinned version)
+                         and connect it to Claude Code as an MCP server. Needs Node.js 18+.
+
   --reset                Remove every skill and agent this script installed
   --target claude|codex|both
                          Where to install (default: both)
@@ -81,7 +89,7 @@ Graphify
   -h, --help             Show this help
 
 Skill categories: design motion html frontend backend tokens workflow testing
-                  security marketing sales seo ads research learning automation writing agents
+                  security marketing sales seo ads research learning automation desktop writing agents
 Agent divisions:  academic design engineering finance game-development gis healthcare
                   marketing paid-media product project-management research sales
                   security spatial-computing specialized support testing ads
@@ -107,6 +115,7 @@ while [ $# -gt 0 ]; do
     --list-agents) DO_LIST_AGENTS=1; if has_value "$@"; then LIST_AGENTS="$2"; shift; fi; shift ;;
     --setup-rea) SETUP_REA=1; shift ;;
     --setup-graphify) SETUP_GRAPHIFY=1; shift ;;
+    --setup-agent-desktop) SETUP_AGENT_DESKTOP=1; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Unknown option: $1" >&2; usage >&2; exit 1 ;;
@@ -372,7 +381,40 @@ setup_graphify() {
 GRAPHIFY_FAILED=0
 if [ "$SETUP_GRAPHIFY" = 1 ]; then setup_graphify || GRAPHIFY_FAILED=1; fi
 
+setup_agent_desktop() {
+  echo
+  echo "agent-desktop setup: npm install -g agent-desktop@$AGENT_DESKTOP_VERSION"
+  echo "  (the CLI and MCP server the agent-desktop skill drives)"
+  if [ "$DRY_RUN" = 1 ]; then echo "  dry run: not installing"; return 0; fi
+  if ! command -v npm >/dev/null; then
+    echo "  ! agent-desktop needs Node.js 18+ (https://nodejs.org). Install it, then run ./install.sh --setup-agent-desktop again." >&2
+    return 1
+  fi
+  if ! npm install -g "agent-desktop@$AGENT_DESKTOP_VERSION"; then
+    echo "  ! npm install failed. If it was a permissions error, set an npm prefix you own (npm config set prefix ~/.npm-global) or use a Node version manager, then try again." >&2
+    return 1
+  fi
+  agent-desktop status || true
+  [ "$(uname -s)" = Darwin ] && echo "  macOS: run 'agent-desktop permissions --guide' once to grant Accessibility."
+  if [ "$TARGET" != codex ]; then
+    if command -v claude >/dev/null; then
+      if claude mcp get agent-desktop >/dev/null 2>&1; then
+        echo "  Claude Code: agent-desktop is already connected"
+      elif claude mcp add --scope user agent-desktop -- agent-desktop mcp; then
+        echo "  Claude Code: connected agent-desktop as an MCP server"
+      else
+        echo "  ! Couldn't connect it to Claude Code. Run: claude mcp add --scope user agent-desktop -- agent-desktop mcp" >&2
+      fi
+    else
+      echo "  Claude Code isn't on PATH. When it is, run: claude mcp add --scope user agent-desktop -- agent-desktop mcp"
+    fi
+  fi
+  echo "  Claude desktop app and Codex: see tools/SETUP.md (PC control) for the config lines."
+}
+AGENT_DESKTOP_FAILED=0
+if [ "$SETUP_AGENT_DESKTOP" = 1 ]; then setup_agent_desktop || AGENT_DESKTOP_FAILED=1; fi
+
 echo
 echo "Done. Restart Claude Code / Codex to pick up the changes."
 echo "Every installed skill and agent adds its description to each session, so keep the active set lean."
-[ "$REA_FAILED" = 0 ] && [ "$GRAPHIFY_FAILED" = 0 ] || exit 1
+[ "$REA_FAILED" = 0 ] && [ "$GRAPHIFY_FAILED" = 0 ] && [ "$AGENT_DESKTOP_FAILED" = 0 ] || exit 1

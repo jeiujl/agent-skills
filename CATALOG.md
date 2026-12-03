@@ -1,6 +1,6 @@
 # Catalog
 
-503 skills in `library/`, plus 27 installed from their source repo. **61** are in the core set (★), installed by default. The 306 agents are listed [at the end](#agents); 23 of them are installed by default. The core skill `library-router` picks anything else from this catalog when a task needs it.
+513 skills in `library/`, plus 27 installed from their source repo. **62** are in the core set (★), installed by default. The 306 agents are listed [at the end](#agents); 23 of them are installed by default. The core skill `library-router` picks anything else from this catalog when a task needs it.
 
 Install any of them by name or by category, e.g. `./install.sh --add gsap-timeline` or `./install.sh --add motion` (Windows: `.\install.ps1 -Add motion`).
 
@@ -574,6 +574,23 @@ The [Closer](https://github.com/Jakeschincariol/closer-skill) suite: 11 skills t
 | `n8n-validation-expert` | Interpret validation errors and guide fixing them. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | n8n-mcp server (N8N_API_KEY) |
 | `qa` | QA-test a website or web app and return a 1-5 quality score (5 = flawless, 1 = broken) with evidence. | [browser-use/browser-use](https://github.com/browser-use/browser-use) | uv + browser-use (it offers to install uv) |
 | `using-n8n-mcp-skills` | Use when building, editing, validating, testing, or debugging an n8n workflow through the n8n-mcp MCP server — designing a flow, configuring a node, writing an expression or Code n | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | n8n-mcp server (N8N_API_KEY) |
+
+## Desktop control (`desktop`, 10)
+
+Let the agent use your computer. `agent-desktop` operates any app through its accessibility tree (click, type, menus) and needs its CLI: run `.\install.ps1 -SetupAgentDesktop` or `./install.sh --setup-agent-desktop`. The six Desktop Commander skills need its MCP server; if you added the Desktop Commander plugin in Claude, you already have them as `desktop-commander:*` and don't need these copies. See [tools/SETUP.md](tools/SETUP.md#pc-control-desktop-commander-and-agent-desktop).
+
+| Skill | What it does | Source | Needs |
+|---|---|---|---|
+| ★ `agent-desktop` | Operate desktop apps on macOS, Windows, and Linux through native accessibility trees with agent-desktop. | [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | agent-desktop CLI (`-SetupAgentDesktop`) |
+| `agent-desktop-windows` | Windows setup and troubleshooting for agent-desktop: PowerShell refs, interactive sessions, UIPI, foreground-safe routes, and verification. | [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | agent-desktop CLI (`-SetupAgentDesktop`) |
+| `agent-desktop-macos` | macOS setup and troubleshooting for agent-desktop: accessibility permissions, native element identity, application-owned surfaces, and headless refusals. | [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | agent-desktop CLI (`-SetupAgentDesktop`) |
+| `agent-desktop-linux` | Linux setup and troubleshooting for agent-desktop: the AT-SPI bus, toolkit identity, X11 versus Wayland, capture consent, and headless refusals. | [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | agent-desktop CLI (`-SetupAgentDesktop`) |
+| `desktop-commander-overview` | Use for Desktop Commander MCP capabilities — persistent shells and REPLs, long-running processes, filesystem beyond the workspace, structured files (.xlsx, .docx, .pdf, images) and | [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) | Desktop Commander MCP server |
+| `terminal` | Use Desktop Commander for terminal and command-line work, especially anything that needs a shell whose state persists across turns: Python/Node REPLs, database shells, dev servers  | [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) | Desktop Commander MCP server |
+| `computer-health-check` | Run a comprehensive, read-only health check on the user's computer and return a scored chat summary with prioritized, plain-English recommendations and safe cleanup suggestions. | [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) | Desktop Commander MCP server |
+| `knowledge-base` | Create and maintain a Markdown knowledge base that any AI agent can read, search, and update. | [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) | Desktop Commander MCP server |
+| `ai-tools-setup` | Set up, connect, validate, and repair Claude Desktop and MCP servers using Desktop Commander — inspecting and fixing mcp.json / claude_desktop_config.json, getting MCP servers to c | [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) | Desktop Commander MCP server |
+| `obsidian-vault` | Organize Obsidian vaults with MOCs, wikilinks, frontmatter/properties, dashboards, orphan-note checks, and cleanup workflows. | [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) | Desktop Commander MCP server, Obsidian |
 
 ## Writing, docs & decks (`writing`, 27)
 

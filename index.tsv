@@ -529,3 +529,13 @@ writing-skills	library	writing	obra/superpowers	2ce8aa15d05bd57213e6f746f953aafb
 xlsx	remote	writing	anthropics/skills	dbd4588f9e1033efb41dad4bef2f7947c8993d44	skills/xlsx
 ai-ads-strategist	library	ads	zubair-trabzada/ai-ads-claude	d1df3f544249191cbc600c8301e2b9d5ddd121c8	.
 agent-system-blueprints	library	automation	jeiujl (written for this library)		library/agent-system-blueprints
+agent-desktop	library	desktop	vercel-labs/agent-desktop	ae0ebde7055adf08990b02e92cbd47dddf2c56ef	skills/agent-desktop
+agent-desktop-windows	library	desktop	vercel-labs/agent-desktop	ae0ebde7055adf08990b02e92cbd47dddf2c56ef	skills/agent-desktop-windows
+agent-desktop-macos	library	desktop	vercel-labs/agent-desktop	ae0ebde7055adf08990b02e92cbd47dddf2c56ef	skills/agent-desktop-macos
+agent-desktop-linux	library	desktop	vercel-labs/agent-desktop	ae0ebde7055adf08990b02e92cbd47dddf2c56ef	skills/agent-desktop-linux
+desktop-commander-overview	library	desktop	wonderwhy-er/DesktopCommanderMCP	d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b	skills/desktop-commander-overview
+terminal	library	desktop	wonderwhy-er/DesktopCommanderMCP	d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b	skills/terminal
+computer-health-check	library	desktop	wonderwhy-er/DesktopCommanderMCP	d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b	skills/computer-health-check
+knowledge-base	library	desktop	wonderwhy-er/DesktopCommanderMCP	d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b	skills/knowledge-base
+ai-tools-setup	library	desktop	wonderwhy-er/DesktopCommanderMCP	d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b	skills/ai-tools-setup
+obsidian-vault	library	desktop	wonderwhy-er/DesktopCommanderMCP	d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b	skills/obsidian-vault

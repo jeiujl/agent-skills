@@ -25,13 +25,14 @@
   .\install.ps1 -ListAgents marketing  # list agents in a division
   .\install.ps1 -SetupRea              # also run REA's own setup (needs Node.js 22.23.4+)
   .\install.ps1 -SetupGraphify         # also install the graphifyy Python package for the graphify skill
+  .\install.ps1 -SetupAgentDesktop     # also install the agent-desktop CLI and connect it to Claude Code
   .\install.ps1 -Reset                 # remove every skill and agent this script installed
 
   If Windows blocks the script, run it with:
   powershell -ExecutionPolicy Bypass -File .\install.ps1
 
   Skill categories: design motion html frontend backend tokens workflow testing
-                    security marketing sales seo ads research learning automation writing agents
+                    security marketing sales seo ads research learning automation desktop writing agents
   Agent divisions:  academic design engineering finance game-development gis healthcare
                     marketing paid-media product project-management research sales
                     security spatial-computing specialized support testing ads
@@ -48,6 +49,7 @@ param(
   [switch]$ListAgents,
   [switch]$SetupRea,
   [switch]$SetupGraphify,
+  [switch]$SetupAgentDesktop,
   [switch]$Reset,
   [ValidateSet('claude', 'codex', 'both')][string]$Target = 'both',
   [switch]$List,
@@ -63,6 +65,9 @@ $Core = Get-Content (Join-Path $Root 'profiles/core.txt') | Where-Object { $_ -a
 $AgentIndex = Import-Csv -Path (Join-Path $Root 'agents/index.tsv') -Delimiter "`t" -Encoding UTF8
 $AgentCore = Get-Content (Join-Path $Root 'profiles/agents-core.txt') | Where-Object { $_ -and -not $_.StartsWith('#') }
 $Manifest = '.agent-skills-managed'
+# agent-desktop version that -SetupAgentDesktop installs; it matches library/agent-desktop.
+# Official package: npm agent-desktop (github.com/vercel-labs/agent-desktop).
+$AgentDesktopVersion = '1.4.0'
 # REA (Reverse Engineer Anything) version that -SetupRea runs; it matches
 # library/reverse-engineer-anything. Official package: npm rea-agents (github.com/morluto/rea).
 $ReaVersion = '6.8.0'
@@ -321,6 +326,40 @@ if ($SetupGraphify) {
     & python -m pip install --user --upgrade graphifyy
   } else {
     Write-Warning 'Graphify needs Python 3.10+ (https://www.python.org/downloads/). Install it, then run .\install.ps1 -SetupGraphify again.'
+  }
+}
+
+if ($SetupAgentDesktop) {
+  Write-Host ''
+  Write-Host "agent-desktop setup: npm install -g agent-desktop@$AgentDesktopVersion"
+  Write-Host '  (the CLI and MCP server the agent-desktop skill drives)'
+  if ($DryRun) {
+    Write-Host '  dry run: not installing'
+  } elseif (-not (Get-Command npm -ErrorAction SilentlyContinue)) {
+    Write-Warning 'agent-desktop needs Node.js 18+ (https://nodejs.org). Install it, then run .\install.ps1 -SetupAgentDesktop again.'
+  } else {
+    & npm install -g "agent-desktop@$AgentDesktopVersion"
+    if ($LASTEXITCODE -ne 0) {
+      Write-Warning 'npm install failed; see the messages above.'
+    } else {
+      & agent-desktop status
+      $mcpCmd = 'claude mcp add --scope user agent-desktop -- cmd /c agent-desktop mcp'
+      if ($Target -ne 'codex' -and (Get-Command claude -ErrorAction SilentlyContinue)) {
+        # Run through cmd so PowerShell can't swallow the "--" before the server command
+        & cmd.exe /d /c 'claude mcp get agent-desktop >nul 2>&1'
+        if ($LASTEXITCODE -eq 0) {
+          Write-Host '  Claude Code: agent-desktop is already connected'
+        } else {
+          & cmd.exe /d /c $mcpCmd
+          if ($LASTEXITCODE -eq 0) { Write-Host '  Claude Code: connected agent-desktop as an MCP server' }
+          else { Write-Warning "Couldn't connect it to Claude Code. Run this yourself: $mcpCmd" }
+        }
+      } elseif ($Target -ne 'codex') {
+        Write-Host "  Claude Code isn't on PATH. When it is, run: $mcpCmd"
+      }
+      Write-Host '  Claude desktop app: Settings > Developer > Edit Config; Codex: ~/.codex/config.toml.'
+      Write-Host '  See tools/SETUP.md (PC control) for the exact lines.'
+    }
   }
 }
 

@@ -39,14 +39,16 @@ The skills in `library/` are copied unchanged from the projects below (apart fro
 | [obra/superpowers](https://github.com/obra/superpowers) | MIT | 15 |
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | 1 |
 | [prisma/skills](https://github.com/prisma/skills) | MIT | 10 |
-| [zubair-trabzada/ai-ads-claude](https://github.com/zubair-trabzada/ai-ads-claude) | MIT | 1 (15 sub-skills bundled) |
 | [supabase/agent-skills](https://github.com/supabase/agent-skills) | MIT | 2 |
 | [trailofbits/skills](https://github.com/trailofbits/skills) | CC-BY-SA-4.0 | 35 |
 | [uizze/uizze](https://github.com/uizze/uizze) | MIT | 5 |
 | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | Apache-2.0 | 2 |
+| [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | Apache-2.0 | 4 |
 | [vercel-labs/skills](https://github.com/vercel-labs/skills) | MIT | 1 |
 | [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) | MIT | 1 |
+| [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) | MIT | 6 |
 | [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | MIT | 1 |
+| [zubair-trabzada/ai-ads-claude](https://github.com/zubair-trabzada/ai-ads-claude) | MIT | 1 (15 sub-skills bundled) |
 
 Added by hand from files the repo owner supplied, also unchanged: `learn` (Anthropic, Apache-2.0; licence in `library/learn/LICENSE.txt`), `study-guide-builder` and `false-flag-humanizer` (supplied by the owner, no licence file).
 
@@ -65,3 +67,7 @@ Skills listed as "installed from source" in the catalog have no licence that all
 `agents/claude/ads/` holds the 23 worker agents of [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) (MIT), from commit `fc3908e786c318776df89a3a098333da377364be`, the same commit as its skills. They are copied unchanged except that references to the skill's own folder (`ads/SKILL.md`, `ads/references/`) now point to its folder name in this library (`claude-ads-ads/...`). Its two maintainer-only agents (`release-verifier`, `skill-reviewer`) are left out. Licence in `licenses/AgriciDaniel__claude-ads.txt`.
 
 `agent-reach` comes from [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) at commit `c70ae6da5d39bc90e09ad2ae0575ccc89f31e284` (MIT; copyright Agent Eyes). Upstream `agent_reach/skill/SKILL_en.md` becomes `SKILL.md`, with version 1.6.1 filled in, the generated channel table replaced by a pointer to `agent-reach channels`, and a first-time setup note added. Its three reference files are copied unchanged. Licence: `licenses/Panniantong__Agent-Reach.txt`.
+
+`agent-desktop`, `agent-desktop-windows`, `agent-desktop-macos` and `agent-desktop-linux` come from [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) at commit `ae0ebde7055adf08990b02e92cbd47dddf2c56ef` (Apache-2.0, by Vercel Labs), copied unchanged from its `skills/` folder. Licence: `licenses/vercel-labs__agent-desktop.txt`. `agent-desktop-ffi` (for programs that link its C library) and `jev-desktop` (needs a clone of that repo and a third-party API key) were left out.
+
+`desktop-commander-overview`, `terminal`, `computer-health-check`, `knowledge-base`, `ai-tools-setup` and `obsidian-vault` come from [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) at commit `d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b` (MIT; copyright Eduard Ruzga and Desktop Commander Contributors), copied unchanged from its `skills/` folder with their reference files. Licence: `licenses/wonderwhy-er__DesktopCommanderMCP.txt`.

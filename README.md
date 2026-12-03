@@ -1,11 +1,12 @@
 # Agent skills
 
-A library of **530 agent skills** and **306 agents** for **Claude Code** and **Codex**. The skills come from 45 open-source projects plus a few added by hand, and focus on design and UI/UX, animation, token savers, and coding workflow, plus marketing, sales, SEO, automation and security. The agents are [The Agency](https://github.com/msitarzewski/agency-agents) (specialist personas from frontend developer to brand strategist) plus the ads workers from [claude-ads](https://github.com/AgriciDaniel/claude-ads).
+A library of **540 agent skills** and **306 agents** for **Claude Code** and **Codex**. The skills come from 47 open-source projects plus a few added by hand, and focus on design and UI/UX, animation, token savers, and coding workflow, plus marketing, sales, SEO, automation and security. The agents are [The Agency](https://github.com/msitarzewski/agency-agents) (specialist personas from frontend developer to brand strategist) plus the ads workers from [claude-ads](https://github.com/AgriciDaniel/claude-ads).
 
-- **503** skills are copied in `library/`. **27** more are downloaded from their own repo when you install them, because their licence doesn't allow copying them here.
-- **61** of the best are the **core set** (`profiles/core.txt`), installed by default. The rest wait in the library until you add them.
+- **513** skills are copied in `library/`. **27** more are downloaded from their own repo when you install them, because their licence doesn't allow copying them here.
+- **62** of the best are the **core set** (`profiles/core.txt`), installed by default. The rest wait in the library until you add them.
 - **306 agents** in `agents/`. The **23** best are installed by default (`profiles/agents-core.txt`); the rest stay in the repo (see [Agents](#agents)).
 - **`library-router`** (a core skill) searches the whole library when a task needs a specialist, and reads only the 1-3 skills or agents that fit. So nothing is ever removed, and you only pay for what a task uses.
+- **Desktop control**: the core skill `agent-desktop` lets the agent operate any app on your PC, and `-SetupAgentDesktop` installs the tool it drives (see [Desktop control](#desktop-control)).
 - **REA (Reverse Engineer Anything)**: its skill is in the core set, and `-SetupRea` connects the REA tool itself (see [REA](#rea-reverse-engineer-anything)).
 - Everything was checked before being added. See [`docs/security-review.md`](docs/security-review.md).
 
@@ -50,13 +51,13 @@ Use a skill name, a category, or a profile. Commas separate several.
 | Remove everything it installed | `.\install.ps1 -Reset` | `./install.sh --reset` |
 | Skip the agents | `.\install.ps1 -NoAgents` | `./install.sh --no-agents` |
 
-**Categories:** `design` `motion` `html` `frontend` `backend` `tokens` `workflow` `testing` `security` `marketing` `sales` `seo` `ads` `research` `learning` `automation` `writing` `agents`
+**Categories:** `design` `motion` `html` `frontend` `backend` `tokens` `workflow` `testing` `security` `marketing` `sales` `seo` `ads` `research` `learning` `automation` `desktop` `writing` `agents`
 
 The installer only ever replaces or removes skills *it* installed (it keeps a list in each skills folder), so your own skills are safe. If you already have a skill with the same name, it's skipped.
 
-## Why only 61 skills and 23 agents are active
+## Why only 62 skills and 23 agents are active
 
-Every installed skill's and agent's name and description is loaded into every session, so all 530 skills and 306 agents would cost tens of thousands of tokens each time. They'd also make it harder for Claude to pick the right one. So only the best are installed, and everything else stays in the repo:
+Every installed skill's and agent's name and description is loaded into every session, so all 540 skills and 306 agents would cost tens of thousands of tokens each time. They'd also make it harder for Claude to pick the right one. So only the best are installed, and everything else stays in the repo:
 
 - **`library-router`** finds the right specialist on demand. When a task needs one (a Meta ads audit, programmatic SEO, a niche framework), it searches `catalog.json` and `agents/index.tsv`, then reads only the 1-3 that fit. It tells you which one it used, and suggests installing it if you keep needing it.
 - **Add a category** when a project needs it for a while, such as `-Add seo` for an SEO job.
@@ -71,6 +72,7 @@ Every installed skill's and agent's name and description is loaded into every se
 - **Marketing:** `marketing-psychology`, `copywriting`, `cro`, `seo-audit`, `ai-seo`, `pricing`
 - **Ads:** `ai-ads-strategist` (15 ad commands and 5 agents in one skill: `/ai-ads-strategist strategy <url>` builds a full ad plan for a business; `quick <url>` is a 60-second check you can run on a prospect)
 - **Automation & security:** `agent-system-blueprints` (design client agent systems from 11 worked blueprints), `n8n-workflow-patterns`, `agent-browser`, `security-review`, `reverse-engineer-anything` (REA)
+- **Desktop control:** `agent-desktop` (operates any app on your PC through its accessibility tree: click, type, menus; needs its CLI, `-SetupAgentDesktop`)
 - **Library:** `library-router` (finds anything else in this library on demand)
 - **Learning & writing:** `learn`, `study-guide-builder`, `humanizer`, `false-flag-humanizer`
 - **Sales (Closer):** `prospector`, `researcher`, `follow-up`, `scheduler`, `sales-coach`, `proposal-writer`, `contract-writer`, `pipeline`, `record-keeper`, `win-back`, `forecaster`. Install or remove these 11 together (`-Add sales` / `-Remove sales`): they share one CRM, and the others need `pipeline` next to them.
@@ -132,6 +134,19 @@ Analysis runs locally. Use it only on software you own or are allowed to analyse
 ## Agent Reach
 
 [Agent Reach](https://github.com/Panniantong/Agent-Reach) reads and searches platforms such as YouTube, Reddit, X, Bilibili and Xiaohongshu when built-in web tools cannot get the content. Add its instructions with `./install.sh --add agent-reach` (Windows: `.\install.ps1 -Add agent-reach`). It is optional, outside the core set. The separate CLI needs setup; see [Agent Reach setup](tools/SETUP.md#agent-reach). Installing the skill alone does not install the CLI or sign you into any platform.
+
+## Desktop control
+
+Two tools let Claude use your computer, and this library has skills for both (category `desktop`):
+
+- **[agent-desktop](https://github.com/vercel-labs/agent-desktop)** (Vercel Labs, Apache-2.0) reads an app's accessibility tree, the data screen readers use, and clicks, types and picks menu items in it. It works on Windows 10 (1809+) and 11, macOS and Linux, has no AI inside and makes no network calls. Its skill `agent-desktop` is in the core set. Install the tool itself (needs [Node.js](https://nodejs.org) 18+):
+  ```powershell
+  .\install.ps1 -SetupAgentDesktop        # Mac / Linux: ./install.sh --setup-agent-desktop
+  ```
+  This installs `agent-desktop` (pinned version) with npm and connects it to Claude Code as an MCP server. For the Claude desktop app and Codex, see [tools/SETUP.md](tools/SETUP.md#pc-control-desktop-commander-and-agent-desktop). The platform skills (`agent-desktop-windows`, `-macos`, `-linux`) are optional: the core skill already tells the agent to load the right one from the CLI.
+- **[Desktop Commander](https://github.com/wonderwhy-er/DesktopCommanderMCP)** (MIT) gives Claude files, search and a terminal on your computer. The easiest way to get it is the Desktop Commander plugin in Claude's settings, which already includes its six skills. If you install the MCP server another way, add the skills from here: `.\install.ps1 -Add desktop-commander-overview,terminal,obsidian-vault`.
+
+Both can do anything you can do on your computer. Keep tool approvals on, and read the safety notes in [tools/SETUP.md](tools/SETUP.md#pc-control-desktop-commander-and-agent-desktop).
 
 ## Apps and plugins
 

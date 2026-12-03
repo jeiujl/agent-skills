@@ -47,3 +47,10 @@ It reads only the division folders listed in the checkout's `divisions.json`, co
 ## Agent Reach
 
 `agent-reach` was added by hand from `Panniantong/Agent-Reach` at `c70ae6da5d39bc90e09ad2ae0575ccc89f31e284`. Preserve it and its catalog/index entries after rebuilding. Copy `agent_reach/skill/SKILL_en.md` as `library/agent-reach/SKILL.md`, fill the version from `pyproject.toml`, replace the generated channel-table placeholder with a pointer to `agent-reach channels`, retain the first-time setup note, and copy `agent_reach/skill/references/` unchanged. Refresh the MIT licence and provenance in `NOTICE.md`, and review the new instructions before updating.
+
+## Desktop control
+
+The 10 `desktop` skills were added by hand on 2026-12-03, with their rows in `index.tsv`, `catalog.json`, `CATALOG.md` and (for `agent-desktop`) `profiles/core.txt`. Preserve them after a rebuild.
+- `agent-desktop`, `agent-desktop-windows`, `agent-desktop-macos`, `agent-desktop-linux`: copied unchanged from `skills/` of [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) at `ae0ebde7055adf08990b02e92cbd47dddf2c56ef`. When you refresh them, also update `AGENT_DESKTOP_VERSION` in `install.sh` and `$AgentDesktopVersion` in `install.ps1` to the npm version built from that commit, so the skill matches the CLI it drives.
+- `desktop-commander-overview`, `terminal`, `computer-health-check`, `knowledge-base`, `ai-tools-setup`, `obsidian-vault`: copied unchanged from `skills/` of [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) at `d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b`.
+
