@@ -531,8 +531,8 @@ $markEnd
 
       Write-Host ''
       Write-Host '  Next, in Obsidian: Open folder as vault > choose the folder above. Then Settings > Community plugins >'
-      Write-Host '  turn on community plugins > Browse > install and enable "Git" (by Vinzent). In its settings: Auto pull'
-      Write-Host '  on startup on, Auto commit-and-sync interval 10. Full guide: 60 Guides/Central brain setup.md in the vault.'
+      Write-Host '  turn on community plugins > Browse > install and enable "Git" (by Vinzent). In its settings: Pull on'
+      Write-Host '  startup on, Auto commit-and-sync and Auto pull intervals 10. Full guide: 60 Guides/Central brain setup.md in the vault.'
     }
   }
 }

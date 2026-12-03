@@ -70,7 +70,7 @@ What it does:
 
 The four core skills do the work on request: `brain-save` ("save this to my brain"), `brain-query` ("what does my brain say about..."), `brain-ingest` (file new things from `05 Raw/`), `brain-lint` (clean-up pass).
 
-**Obsidian:** Open folder as vault, pick the vault folder. Settings, Community plugins, turn them on, Browse, install and enable **Git** (by Vinzent). In its settings turn on *Auto pull on startup* and set *Auto commit-and-sync interval* to 10 minutes, so notes written by agents on other machines or in the cloud show up. Optional: the [Obsidian Web Clipper](https://obsidian.md/clipper) saving into `05 Raw/clippings`.
+**Obsidian:** Open folder as vault, pick the vault folder. Settings, Community plugins, turn them on, Browse, install and enable **Git** (by Vinzent). In its settings turn on *Pull on startup* and set *Auto commit-and-sync interval* and *Auto pull interval* to 10 minutes, so notes written by agents on other machines or in the cloud show up. Optional: the [Obsidian Web Clipper](https://obsidian.md/clipper) saving into `05 Raw/clippings`.
 
 **Other places:**
 - **Cloud sessions (claude.ai/code, phone):** add the vault repo to the session; Claude reads `AGENTS.md` and pushes to `main`.

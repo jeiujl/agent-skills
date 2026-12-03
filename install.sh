@@ -477,7 +477,7 @@ setup_centralbrain() {
   fi
   echo
   echo "  Next, in Obsidian: Open folder as vault > $dir. Then Settings > Community plugins > turn them on >"
-  echo "  Browse > install and enable \"Git\" (by Vinzent): Auto pull on startup on, Auto commit-and-sync interval 10."
+  echo "  Browse > install and enable \"Git\" (by Vinzent): Pull on startup on, Auto commit-and-sync and Auto pull intervals 10."
   echo "  Full guide: 60 Guides/Central brain setup.md in the vault."
 }
 CENTRALBRAIN_FAILED=0
