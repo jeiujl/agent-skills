@@ -168,7 +168,8 @@ function Get-AgentSource($dir, $row) {
 function Get-RemoteSkill($row) {
   $cache = Join-Path $Root (".cache/{0}@{1}" -f ($row.repo -replace '/', '_'), $row.commit)
   $source = Join-Path $cache $row.path
-  if (-not (Test-Path $source)) {
+  # Check for SKILL.md, not just the folder: an interrupted download can leave an empty folder
+  if (-not (Test-Path (Join-Path $source 'SKILL.md'))) {
     if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw "git is needed to install $($row.repo) skills" }
     New-Item -ItemType Directory -Force -Path $cache | Out-Null
     if (-not (Test-Path (Join-Path $cache '.git'))) {
@@ -178,7 +179,11 @@ function Get-RemoteSkill($row) {
       if ($LASTEXITCODE -ne 0) { Remove-Item -Recurse -Force $cache; throw "Could not download $($row.name) from $($row.repo)" }
     }
     git -c gc.auto=0 -C $cache checkout -q FETCH_HEAD -- $row.path
-    if ($LASTEXITCODE -ne 0) { throw "Could not download $($row.name) from $($row.repo)" }
+    if ($LASTEXITCODE -ne 0 -or -not (Test-Path (Join-Path $source 'SKILL.md'))) {
+      # Start clean next time instead of reusing a half-finished download
+      Remove-Item -Recurse -Force $cache -ErrorAction SilentlyContinue
+      throw "Could not download $($row.name) from $($row.repo). Run the installer again to retry."
+    }
   }
   return $source
 }
@@ -219,28 +224,52 @@ foreach ($dir in $skillDirs) {
       $row = $ByName[$name]
       $dest = Join-Path $dir $name
       if ((Test-Path $dest) -and -not $managed.Contains($name)) {
-        Write-Host "  - ${name}: skipped, you already have your own skill with this name"
-        continue
+        # A folder this script left behind without recording it (an earlier run that stopped
+        # part-way) is taken over: an empty folder, or one whose SKILL.md is the library's copy.
+        # Anything else is your own skill and is left alone.
+        $adopt = -not (Get-ChildItem -Force $dest -ErrorAction SilentlyContinue | Select-Object -First 1)
+        $destSkill = Join-Path $dest 'SKILL.md'
+        if (-not $adopt -and (Test-Path $destSkill)) {
+          try {
+            $src = if ($row.kind -eq 'remote') { Get-RemoteSkill $row } else { Join-Path $Root "library/$name" }
+            $have = [System.IO.File]::ReadAllText($destSkill)
+            foreach ($cand in 'SKILL.md', 'SKILL.windows.md') {
+              $c = Join-Path $src $cand
+              if ((Test-Path $c) -and [System.IO.File]::ReadAllText($c).Replace('{{AGENT_SKILLS_ROOT}}', $Root) -ceq $have) { $adopt = $true }
+            }
+          } catch {}
+        }
+        if (-not $adopt) {
+          Write-Host "  - ${name}: skipped, you already have your own skill with this name"
+          continue
+        }
       }
       if ($DryRun) { Write-Host "  + $name ($($row.kind))"; continue }
       try {
         $source = if ($row.kind -eq 'remote') { Get-RemoteSkill $row } else { Join-Path $Root "library/$name" }
-      } catch { Write-Warning $_; continue }
-      if (Test-Path $dest) { Remove-Item -Recurse -Force $dest }
-      Copy-Item -Recurse -Path $source -Destination $dest
-      # Some skills ship a Windows version of SKILL.md: use it on Windows, drop it elsewhere
-      $winSkill = Join-Path $dest 'SKILL.windows.md'
-      if (Test-Path $winSkill) {
-        if ([System.Environment]::OSVersion.Platform -eq 'Win32NT') { Move-Item -Force $winSkill (Join-Path $dest 'SKILL.md') }
-        else { Remove-Item -Force $winSkill }
-      }
-      # Skills that need to know where this library is (library-router)
-      $skillFile = Join-Path $dest 'SKILL.md'
-      $skillText = [System.IO.File]::ReadAllText($skillFile)
-      if ($skillText.Contains('{{AGENT_SKILLS_ROOT}}')) {
-        [System.IO.File]::WriteAllText($skillFile, $skillText.Replace('{{AGENT_SKILLS_ROOT}}', $Root), (New-Object System.Text.UTF8Encoding $false))
+        if (Test-Path $dest) { Remove-Item -Recurse -Force $dest }
+        Copy-Item -Recurse -Path $source -Destination $dest
+        # Some skills ship a Windows version of SKILL.md: use it on Windows, drop it elsewhere
+        $winSkill = Join-Path $dest 'SKILL.windows.md'
+        if (Test-Path $winSkill) {
+          if ([System.Environment]::OSVersion.Platform -eq 'Win32NT') { Move-Item -Force $winSkill (Join-Path $dest 'SKILL.md') }
+          else { Remove-Item -Force $winSkill }
+        }
+        # Skills that need to know where this library is (library-router)
+        $skillFile = Join-Path $dest 'SKILL.md'
+        if (-not (Test-Path $skillFile)) { throw "its SKILL.md is missing after copying" }
+        $skillText = [System.IO.File]::ReadAllText($skillFile)
+        if ($skillText.Contains('{{AGENT_SKILLS_ROOT}}')) {
+          [System.IO.File]::WriteAllText($skillFile, $skillText.Replace('{{AGENT_SKILLS_ROOT}}', $Root), (New-Object System.Text.UTF8Encoding $false))
+        }
+      } catch {
+        Write-Warning "Couldn't install ${name}: $_"
+        if ((Test-Path $dest) -and -not (Test-Path (Join-Path $dest 'SKILL.md'))) { Remove-Item -Recurse -Force $dest -ErrorAction SilentlyContinue }
+        continue
       }
       if (-not $managed.Contains($name)) { $managed.Add($name) }
+      # Record it straight away, so a later failure can't leave installed skills unrecorded
+      Set-Managed $dir $managed.ToArray()
       Write-Host "  + $name"
     }
   }

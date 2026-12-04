@@ -218,7 +218,8 @@ managed_count() {
 fetch_remote() {
   local repo="$1" commit="$2" path="$3"
   local cache="$ROOT/.cache/$(echo "$repo" | tr '/' '_')@$commit"
-  if [ ! -d "$cache/$path" ]; then
+  # Check for SKILL.md, not just the folder: an interrupted download can leave an empty folder
+  if [ ! -f "$cache/$path/SKILL.md" ]; then
     command -v git >/dev/null || { echo "  ! git is needed to install $repo skills" >&2; return 1; }
     mkdir -p "$cache"
     if [ ! -d "$cache/.git" ]; then
@@ -226,7 +227,12 @@ fetch_remote() {
       git -c gc.auto=0 -C "$cache" remote add origin "https://github.com/$repo"
       git -c gc.auto=0 -C "$cache" fetch -q --depth 1 --filter=blob:none origin "$commit"
     fi
-    git -c gc.auto=0 -C "$cache" checkout -q FETCH_HEAD -- "$path"
+    if ! git -c gc.auto=0 -C "$cache" checkout -q FETCH_HEAD -- "$path" || [ ! -f "$cache/$path/SKILL.md" ]; then
+      # Start clean next time instead of reusing a half-finished download
+      rm -rf "$cache"
+      echo "  ! Could not download $path from $repo. Run the installer again to retry." >&2
+      return 1
+    fi
   fi
   echo "$cache/$path"
 }
@@ -235,8 +241,26 @@ install_one() {
   local dir="$1" name="$2" kind src
   kind="$(field "$name" 2)"
   if [ -e "$dir/$name" ] && ! is_managed "$dir" "$name"; then
-    echo "  - $name: skipped, you already have your own skill with this name"
-    return
+    # A folder this script left behind without recording it (a run that stopped part-way) is
+    # taken over: an empty folder, or one whose SKILL.md is the library's copy. Anything else
+    # is your own skill and is left alone.
+    local adopt=0 lib
+    if [ -d "$dir/$name" ] && [ -z "$(ls -A "$dir/$name" 2>/dev/null)" ]; then adopt=1
+    elif [ -f "$dir/$name/SKILL.md" ]; then
+      if [ "$kind" = remote ]; then
+        lib="$(fetch_remote "$(field "$name" 4)" "$(field "$name" 5)" "$(field "$name" 6)" 2>/dev/null)" || lib=""
+      else
+        lib="$ROOT/library/$name"
+      fi
+      if [ -n "$lib" ] && [ -f "$lib/SKILL.md" ]; then
+        esc="$(printf '%s' "$ROOT" | sed 's/[&|\\]/\\&/g')"
+        sed "s|{{AGENT_SKILLS_ROOT}}|$esc|g" "$lib/SKILL.md" | cmp -s - "$dir/$name/SKILL.md" && adopt=1
+      fi
+    fi
+    if [ "$adopt" = 0 ]; then
+      echo "  - $name: skipped, you already have your own skill with this name"
+      return
+    fi
   fi
   if [ "$DRY_RUN" = 1 ]; then echo "  + $name ($kind)"; return; fi
   if [ "$kind" = remote ]; then
@@ -246,6 +270,11 @@ install_one() {
   fi
   rm -rf "${dir:?}/$name"
   cp -R "$src" "$dir/$name"
+  if [ ! -f "$dir/$name/SKILL.md" ]; then
+    echo "  ! Couldn't install $name: its SKILL.md is missing after copying" >&2
+    rm -rf "${dir:?}/$name"
+    return 0
+  fi
   # Some skills ship a Windows version of SKILL.md; only install.ps1 uses it
   rm -f "$dir/$name/SKILL.windows.md"
   # Skills that need to know where this library is (library-router)
