@@ -163,12 +163,13 @@ SAVER_PROMPT = SAVER_MARK + """. You are already in the vault folder: run git an
    Session id: {sid}. Origin: {origin}. Its working folder: {cwd}. Started: {started}. Last active: {last}. Today: {today}.
    Name and date the session note by when it started, not by today.
 3. If 30 Sessions already has a note with this session_id (or clearly the same conversation), update that note instead of creating a new one.
-4. If the conversation has no real work, decisions or useful information (greetings, a single quick question), change nothing and stop.
-5. You are running unattended: never ask questions. Never write secrets: record "a credential (what) appears in (where) - rotate it" instead.
+4. Write the full work record that procedure asks for: the prompts note (every message the user wrote, verbatim and redacted, with its result and quality tags), one 32 Outputs note per deliverable with its status (shipped / partial / failed / abandoned), one 34 Issues note per failure, bug, blocker or mistake (the agent's own included) with cause, fix and lesson, the 25 Code notes for code that changed, and 36 Lessons when a lesson repeats or is new. Be specific (files, commits, numbers) and honest.
+5. If the conversation has no real work, decisions or useful information (greetings, a single quick question), change nothing and stop.
+6. You are running unattended: never ask questions. Never write secrets: record "a credential (what) appears in (where) - rotate it" instead.
 """
 RAW_PROMPT = """You are filing an imported chat into the user's central brain. You are already in the vault folder: run git and python commands directly, without cd.
 1. Read AGENTS.md and follow its procedure "Ingest sources" for this one source only: "{raw}" (a {origin} conversation, started {started}, last active {last}). Read the plain-text copy at {text}; don't edit the source.
-2. Make or update one session note in 30 Sessions for it, with session_id {sid} and origin {origin}, named and dated by when it started. Update the projects, businesses, tools and knowledge notes it touches. If 30 Sessions already has a note with this session_id, update that note instead.
+2. Make or update one session note in 30 Sessions for it, with session_id {sid} and origin {origin}, named and dated by when it started, and its work record (prompts note, outputs, issues, code and lessons, as AGENTS.md's "Save a session" step 3 describes). Update the projects, businesses, tools and knowledge notes it touches. If 30 Sessions already has a note with this session_id, update that note instead.
 3. If the chat has no real work, decisions or useful information, make no session note. Either way, add the Log entry "## [{today}] ingest | {name}" (add "nothing to keep" as its bullet in that case) so it isn't read again, then run the maps and the check, commit and push.
 4. You are running unattended: never ask questions. Never write secrets: record "a credential (what) appears in (where) - rotate it" instead.
 """

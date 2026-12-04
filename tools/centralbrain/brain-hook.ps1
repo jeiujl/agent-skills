@@ -187,8 +187,9 @@ You are saving a finished AI session into the user's central brain. You are alre
    Session id: $($job.session_id). Origin: $origin. Its working folder: $($job.cwd). Started: $($dates[0]). Last active: $($dates[1]). Today: $today.
    Name and date the session note by when it started, not by today.
 3. If 30 Sessions already has a note with this session_id (or clearly the same conversation), update that note instead of creating a new one.
-4. If the conversation has no real work, decisions or useful information (greetings, a single quick question), change nothing and stop.
-5. You are running unattended: never ask questions. Never write secrets: record "a credential (what) appears in (where) - rotate it" instead.
+4. Write the full work record that procedure asks for: the prompts note (every message the user wrote, verbatim and redacted, with its result and quality tags), one 32 Outputs note per deliverable with its status (shipped / partial / failed / abandoned), one 34 Issues note per failure, bug, blocker or mistake (the agent's own included) with cause, fix and lesson, the 25 Code notes for code that changed, and 36 Lessons when a lesson repeats or is new. Be specific (files, commits, numbers) and honest.
+5. If the conversation has no real work, decisions or useful information (greetings, a single quick question), change nothing and stop.
+6. You are running unattended: never ask questions. Never write secrets: record "a credential (what) appears in (where) - rotate it" instead.
 "@
   $out = Join-Path $WorkDir "$SafeId.out.txt"
   $env:CENTRALBRAIN_SAVER = '1'

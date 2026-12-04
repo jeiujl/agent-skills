@@ -8,7 +8,8 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
-const FOLDER_ORDER = ['10 Projects', '20 Repos', '30 Sessions', '40 Businesses and Clients', '50 Tools and Stack',
+const FOLDER_ORDER = ['10 Projects', '20 Repos', '25 Code', '30 Sessions', '31 Prompts', '32 Outputs', '34 Issues', '36 Lessons',
+  '40 Businesses and Clients', '50 Tools and Stack',
   '55 Knowledge', '60 Guides', '70 Maps', '00 Inbox', '01 Daily', '05 Raw', ''];
 
 // ---------------------------------------------------------------------------------------------
