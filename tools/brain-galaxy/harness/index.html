@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Brain Galaxy test</title>
+<link rel="stylesheet" href="../styles.css">
+<style>html,body{margin:0;height:100%;background:#000} #host{position:fixed;inset:0}</style>
+</head><body><div id="host"></div>
+<script src="galaxy.bundle.js"></script>
+<script>
+  fetch(new URLSearchParams(location.search).get('data') || 'data.json').then(r => r.json()).then(d => {
+    window.events = [];
+    window.g = createGalaxy(document.getElementById('host'), d, {
+      options: { userName: 'Alex', autoRotate: true },
+      openNote: p => window.events.push(['open', p]),
+      openDaily: () => window.events.push(['daily']),
+    });
+    window.ready = true;
+  });
+</script></body></html>

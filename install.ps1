@@ -463,6 +463,7 @@ $markEnd
       New-Item -ItemType Directory -Force -Path $brainHome | Out-Null
       $hookScript = Join-Path $brainHome 'brain-hook.ps1'
       Copy-Item (Join-Path $Root 'tools/centralbrain/brain-hook.ps1') $hookScript -Force
+      Copy-Item (Join-Path $Root 'tools/centralbrain/brain_hook.py') (Join-Path $brainHome 'brain_hook.py') -Force   # backfill and chat import
       $cfgPath = Join-Path $brainHome 'config.json'
       $cfg = [ordered]@{ vault = $brainDir; autosave = (-not $NoAutoSave); model = 'sonnet'; min_prompts = 3; codex = $true }
       if (Test-Path $cfgPath) {

@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- Loads the built plugin (dist/main.js) against a small fake of Obsidian's API, fed from data.json.
+     Lets you check the plugin wiring (load, open on startup, settings, refresh, open note) without Obsidian. -->
+<html><head><meta charset="utf-8"><title>Brain Galaxy plugin test</title>
+<link rel="stylesheet" href="../dist/styles.css">
+<style>html,body{margin:0;height:100%;background:#000} #leaf{position:fixed;inset:0}</style>
+</head><body><div id="leaf"></div>
+<script>
+// Obsidian adds these helpers to every element.
+HTMLElement.prototype.empty = function () { while (this.firstChild) this.firstChild.remove(); };
+HTMLElement.prototype.addClass = function (...c) { this.classList.add(...c); };
+HTMLElement.prototype.createEl = function (tag, o = {}) {
+  const e = document.createElement(tag);
+  if (o.text) e.textContent = o.text;
+  if (o.cls) e.className = o.cls;
+  this.appendChild(e);
+  return e;
+};
+window.log = [];
+class TFile { constructor(path) { this.path = path; this.basename = path.split('/').pop().replace(/\.md$/, ''); this.stat = { mtime: Date.now() }; } }
+class Events { constructor() { this.h = {}; } on(n, f) { (this.h[n] = this.h[n] || []).push(f); return { n, f }; } trigger(n, ...a) { (this.h[n] || []).forEach((f) => f(...a)); } }
+class Plugin {
+  constructor(app) { this.app = app; }
+  async loadData() { return window.savedData || null; }
+  async saveData(d) { window.savedData = JSON.parse(JSON.stringify(d)); log.push(['saveData']); }
+  registerView(type, f) { this.app.viewFactories[type] = f; }
+  addRibbonIcon(icon, title, cb) { log.push(['ribbon', icon, title]); window.ribbon = cb; }
+  addCommand(c) { log.push(['command', c.id, c.name]); window.command = c.callback; }
+  addSettingTab(t) { window.settingTab = t; }
+  registerEvent() {}
+}
+class ItemView { constructor(leaf) { this.leaf = leaf; this.app = leaf.app; this.contentEl = leaf.el; } }
+class PluginSettingTab { constructor(app, plugin) { this.app = app; this.plugin = plugin; this.containerEl = document.createElement('div'); } }
+class Setting {
+  constructor(el) { this.row = document.createElement('div'); el.appendChild(this.row); }
+  setName(n) { this.row.dataset.name = n; return this; }
+  setDesc() { return this; }
+  addText(f) { const c = { setValue(v) { c.v = v; return c; }, onChange(h) { c.h = h; return c; } }; f(c); this.row.control = c; return this; }
+  addToggle(f) { return this.addText(f); }
+}
+class Notice { constructor(m) { log.push(['notice', m]); } }
+const obsidian = { Plugin, ItemView, PluginSettingTab, Setting, Notice, TFile, setIcon: (el, name) => { el.textContent = '·'; el.dataset.icon = name; }, normalizePath: (p) => p.replace(/\\/g, '/').replace(/\/+/g, '/') };
+window.module = { exports: {} };
+window.require = (n) => { if (n === 'obsidian') return obsidian; throw new Error('unexpected require ' + n); };
+</script>
+<script src="../dist/main.js"></script>
+<script>
+fetch(new URLSearchParams(location.search).get('data') || 'data.json').then((r) => r.json()).then(async (d) => {
+  const files = d.notes.map((n) => new TFile(n.path));
+  const byPath = new Map(d.notes.map((n) => [n.path, n]));
+  const metadataCache = Object.assign(new Events(), {
+    resolvedLinks: Object.fromEntries(d.notes.map((n) => [n.path, Object.fromEntries((n.links || []).map((l) => [l, 1]))])),
+    getFileCache(f) {
+      const n = byPath.get(f.path);
+      return { frontmatter: { title: n.title, type: n.type, status: n.status, summary: n.summary, last_active: n.date }, listItems: Array.from({ length: n.openTasks || 0 }, (_, i) => ({ task: ' ', position: { start: { line: i } } })) };
+    },
+  });
+  const leaves = [];
+  const app = {
+    viewFactories: {},
+    vault: Object.assign(new Events(), {
+      getMarkdownFiles: () => files,
+      cachedRead: async (f) => { const n = byPath.get(f.path); return Array.from({ length: n.openTasks || 0 }, (_, i) => (i < (n.securityTasks || 0) ? '- [ ] Security: rotate it' : '- [ ] task')).join('\n'); },
+      getAbstractFileByPath: (p) => files.find((f) => f.path === p) || null,
+    }),
+    metadataCache,
+    commands: { commands: { 'daily-notes': {} }, executeCommandById: (id) => log.push(['command-run', id]) },
+    workspace: {
+      onLayoutReady: (cb) => setTimeout(cb, 0),
+      getLeavesOfType: (t) => leaves.filter((l) => l.view && l.view.getViewType() === t),
+      getLeaf: () => {
+        const l = { app, el: document.getElementById('leaf'), view: { getViewType: () => 'empty' },
+          async setViewState(s) { this.view = app.viewFactories[s.type](this); await this.view.onOpen(); } };
+        leaves.push(l);
+        return l;
+      },
+      revealLeaf: () => log.push(['reveal']),
+      openLinkText: (p) => log.push(['open', p]),
+    },
+  };
+  window.app = app;
+  const Cls = module.exports.default || module.exports;
+  window.plugin = new Cls(app);
+  await plugin.onload();
+  window.ready = true;
+});
+</script></body></html>

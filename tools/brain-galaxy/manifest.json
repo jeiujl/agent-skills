@@ -1,0 +1,10 @@
+{
+  "id": "brain-galaxy",
+  "name": "Brain Galaxy",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "A 3D galaxy of your vault: folders become constellations around a black hole, notes become stars, links become light.",
+  "author": "Onvlo",
+  "authorUrl": "https://onvlo.com",
+  "isDesktopOnly": false
+}

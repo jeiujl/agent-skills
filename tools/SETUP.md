@@ -60,13 +60,41 @@ One Obsidian vault, kept in a private git repo, that every agent reads from and 
 What it does:
 
 1. Clones the vault to `Documents\centralbrain` (or `-BrainDir`), or pulls it if it's already there. A GitHub sign-in window can open the first time.
-2. Copies the hook script to `~/.claude/centralbrain/` (`brain-hook.ps1` on Windows, `brain_hook.py` on Mac and Linux) with `config.json` next to it: `vault`, `autosave`, `model` (default `sonnet`), `min_prompts` (default 3), `codex` (default on).
+2. Copies the hook script to `~/.claude/centralbrain/` (`brain-hook.ps1` on Windows, plus `brain_hook.py` for the backfill and imports; `brain_hook.py` on Mac and Linux) with `config.json` next to it: `vault`, `autosave`, `model` (default `sonnet`), `min_prompts` (default 3), `codex` (default on).
 3. Adds two hooks to `~/.claude/settings.json` (a backup goes to `settings.json.bak-centralbrain`; other hooks are kept):
    - **SessionStart**: `git pull`, then prints `70 Maps/Now.md` (active projects, open items, latest log) into the session, so Claude starts knowing where things stand. Stays under Claude Code's 10,000-character limit.
    - **SessionEnd**: queues the session and starts a background worker, then returns at once. The worker commits and pushes vault changes. If the session had at least `min_prompts` real prompts and no note was saved for it yet, it turns the transcript into plain text and runs `claude -p` (headless, `acceptEdits`, only file tools plus `git` and `python`) in the vault to follow `AGENTS.md` "Save a session", then pushes.
-   - Finished **Codex** sessions (`~/.codex/sessions/**/rollout-*.jsonl`) are picked up at the next Claude Code start and saved the same way. The first run only starts the clock; it doesn't backfill old sessions.
+   - Finished **Codex** sessions (`~/.codex/sessions/**/rollout-*.jsonl`) are picked up at the next Claude Code start and saved the same way. The first run only starts the clock; older sessions are filed by the backfill (below).
 4. Adds a marked block (`<!-- centralbrain:start -->`) to `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`: where the vault is, read `Now.md` first, follow the vault's `AGENTS.md`, save real work before finishing. Re-running replaces the block instead of adding another.
 5. Sets `CENTRALBRAIN_DIR` (Windows user variable), installs PyYAML if it's missing, and test-runs the start hook.
+
+**Save older chats (backfill and import).** The hooks only save sessions that end after setup. To file older ones, run this once:
+
+```
+# Windows
+powershell -ExecutionPolicy Bypass -File $HOME\.claude\centralbrain\brain-hook.ps1 -Event backfill -List     # preview
+powershell -ExecutionPolicy Bypass -File $HOME\.claude\centralbrain\brain-hook.ps1 -Event backfill           # save
+powershell -ExecutionPolicy Bypass -File $HOME\.claude\centralbrain\brain-hook.ps1 -Event import -Path <export.zip>
+# Mac / Linux
+python3 ~/.claude/centralbrain/brain_hook.py backfill --list
+python3 ~/.claude/centralbrain/brain_hook.py backfill
+python3 ~/.claude/centralbrain/brain_hook.py import-chats <export.zip>
+```
+
+- **What the backfill files.** It looks back 90 days (`-Days` / `--days`) at:
+  - Claude Code transcripts (`~/.claude/projects`);
+  - Codex sessions (`~/.codex/sessions` and `archived_sessions`);
+  - imported chats in `05 Raw/chats`.
+- **What it skips.** Anything already in the brain, short sessions (under `min_prompts`), and the save runs themselves.
+- **How it runs.** It lists what it found and asks before it starts. Then it saves one chat at a time with the same headless run as the end hook. `-Max` / `--max` limits a run, and finished chats are recorded in `backfill-done.txt`, so stopping and rerunning is safe.
+- **Older chats may be gone.** Claude Code deletes local transcripts after `cleanupPeriodDays` (30 by default), so older sessions may no longer exist.
+- **Importing an export.** `import` reads a claude.ai or ChatGPT export (`.zip`, folder, or `conversations.json`) and writes one text file per conversation into `05 Raw/chats/<source>/`. It covers the last 90 days by default (`-Days 0` for all) and blanks out key-like strings and email addresses (except domains listed in `KEEP_EMAIL_DOMAINS` in `brain_hook.py`). Run the backfill afterwards to turn the files into notes.
+
+**Brain Galaxy.** An Obsidian plugin in [`tools/brain-galaxy`](brain-galaxy/README.md) that shows the vault as a 3D galaxy:
+- Home is a black hole in the middle, folders are constellations around it, and notes are stars that shine brighter with more links.
+- A side panel has search, today's note, active projects, recent sessions and open to-dos.
+
+Copy `dist/` into `<vault>/.obsidian/plugins/brain-galaxy/` and enable it.
 
 The four core skills do the work on request: `brain-save` ("save this to my brain"), `brain-query` ("what does my brain say about..."), `brain-ingest` (file new things from `05 Raw/`), `brain-lint` (clean-up pass).
 
@@ -74,8 +102,8 @@ The four core skills do the work on request: `brain-save` ("save this to my brai
 
 **Other places:**
 - **Cloud sessions (claude.ai/code, phone):** add the vault repo to the session; Claude reads `AGENTS.md` and pushes to `main`.
-- **Claude desktop app / claude.ai chat:** connect GitHub (or Desktop Commander on your PC) so it can read the vault; ask it to save a summary, or export the chat into `05 Raw/chats/` and run `brain-ingest` later.
-- **ChatGPT and other models:** export chats into `05 Raw/chats/`; any agent that can read files can follow `AGENTS.md`.
+- **Claude desktop app / claude.ai chat:** connect GitHub (or Desktop Commander on your PC) so it can read the vault; ask it to save a summary, or export your data and use `import` plus the backfill (above).
+- **ChatGPT and other models:** export your data and use `import` plus the backfill; any agent that can read files can follow `AGENTS.md`.
 
 **Good to know:**
 - The background save uses your own Claude Code account (one short Sonnet run per session with real work). Turn it off with `-NoAutoSave` or `"autosave": false` in `config.json`; raise `min_prompts` to save fewer sessions.

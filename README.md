@@ -147,6 +147,10 @@ Your Obsidian vault becomes the memory every agent shares, following Karpathy's 
 
 This clones or updates the vault (`-BrainRepo`, `-BrainDir`), adds two Claude Code hooks (session start: load `70 Maps/Now.md` into context; session end: commit, push and, when the session had real work, save it as notes in the background with a short headless Claude run), picks up finished Codex sessions the same way, and adds the brain rules to `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`. `-NoAutoSave` keeps the commits but skips the background saves. Details, costs and how to turn it off: [tools/SETUP.md](tools/SETUP.md#central-brain-obsidian).
 
+Two more pieces, both explained in the same section:
+- **Backfill.** It files the chats you had before setup: Claude Code and Codex sessions from the last 90 days, plus claude.ai and ChatGPT exports.
+- **[Brain Galaxy](tools/brain-galaxy/README.md).** An Obsidian plugin that shows the vault as a 3D galaxy of linked notes around a black hole.
+
 ## Desktop control
 
 Two tools let Claude use your computer, and this library has skills for both (category `desktop`):

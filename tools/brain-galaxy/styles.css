@@ -1,0 +1,138 @@
+/* Brain Galaxy. Space is dark in every theme, so the view uses its own palette. */
+.brain-galaxy-host.view-content { padding: 0; overflow: hidden; }
+.brain-galaxy {
+  --bg-text: #e9eaee;
+  --bg-muted: #9a9ca6;
+  --bg-faint: #6a6c76;
+  --bg-glass: rgba(16, 17, 21, 0.72);
+  --bg-line: rgba(255, 255, 255, 0.08);
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --bg-alert: #e6b3a8;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  background: #030305;
+  color: var(--bg-text);
+  font-family: var(--font-interface, Inter, -apple-system, "Segoe UI", system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+.brain-galaxy button { font: inherit; color: inherit; }
+.bg-root, .bg-canvas, .bg-labels { position: absolute; inset: 0; }
+.bg-root { overflow: hidden; }
+.bg-canvas canvas { display: block; outline: none; touch-action: none; }
+.bg-labels { pointer-events: none; }
+
+/* constellation markers */
+.bg-anchor {
+  position: absolute; left: 0; top: 0; display: flex; align-items: flex-start; gap: 7px;
+  padding: 0; margin: -7px 0 0 -7px; background: none; border: 0; box-shadow: none; cursor: pointer;
+  pointer-events: auto; white-space: nowrap; text-align: left; height: auto; will-change: transform;
+}
+.bg-anchor:hover .bg-anchor-name { color: #fff; }
+.bg-anchor-ring {
+  flex: none; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.85);
+  position: relative; box-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
+}
+.bg-anchor-ring::after {
+  content: ""; position: absolute; inset: 3.5px; border-radius: 50%; background: #fff;
+}
+.bg-anchor-text { display: flex; flex-direction: column; line-height: 1.2; margin-top: 12px; margin-left: -18px; }
+.bg-anchor-name { font-size: 12.5px; font-weight: 600; color: var(--bg-text); text-shadow: 0 1px 6px #000; }
+.bg-anchor-count { font-size: 11px; color: var(--bg-muted); text-shadow: 0 1px 6px #000; }
+.bg-far .bg-anchor-count { display: none; }
+
+.bg-home {
+  position: absolute; left: 0; top: 0; z-index: 2; pointer-events: auto; cursor: pointer; will-change: transform;
+  font-size: 11.5px; padding: 3px 11px; border-radius: 999px; height: auto;
+  background: rgba(20, 21, 26, 0.75); border: 1px solid var(--bg-line); color: var(--bg-text);
+  box-shadow: none; backdrop-filter: blur(6px);
+}
+.bg-home:hover { border-color: rgba(255, 255, 255, 0.25); }
+
+.bg-note-label {
+  position: absolute; left: 0; top: 0; font-size: 11px; color: #d8dae0; white-space: nowrap;
+  text-shadow: 0 1px 5px #000, 0 0 2px #000; will-change: transform, opacity; max-width: 220px;
+  overflow: hidden; text-overflow: ellipsis;
+}
+
+/* side panel */
+.bg-panel {
+  position: absolute; left: 18px; top: 18px; bottom: auto; width: 292px; max-height: calc(100% - 96px);
+  overflow-y: auto; padding: 16px 16px 12px; box-sizing: border-box;
+  background: var(--bg-glass); border: 1px solid var(--bg-line); border-radius: 14px;
+  backdrop-filter: blur(14px) saturate(120%); -webkit-backdrop-filter: blur(14px) saturate(120%);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45); transition: opacity 0.2s ease, transform 0.2s ease;
+  scrollbar-width: thin;
+}
+.bg-panel-closed .bg-panel { opacity: 0; transform: translateX(-12px); pointer-events: none; }
+.bg-panel-toggle {
+  position: absolute; left: 18px; bottom: 18px; width: 34px; height: 34px; padding: 0; display: grid; place-items: center;
+  background: var(--bg-glass); border: 1px solid var(--bg-line); border-radius: 10px; box-shadow: none; cursor: pointer;
+  color: var(--bg-muted);
+}
+.bg-panel-toggle:hover { color: var(--bg-text); }
+.bg-panel-toggle svg, .bg-tool svg { width: 16px; height: 16px; }
+.bg-greet { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+.bg-date { font-size: 12.5px; color: var(--bg-muted); margin-top: 3px; }
+.bg-meta { font-size: 11.5px; color: var(--bg-faint); margin-top: 8px; }
+.bg-search {
+  width: 100%; box-sizing: border-box; margin: 14px 0 6px; height: 32px; padding: 0 10px; font-size: 12.5px;
+  background: rgba(255, 255, 255, 0.04) !important; border: 1px solid var(--bg-line) !important; border-radius: 9px !important;
+  color: var(--bg-text) !important; box-shadow: none !important;
+}
+.bg-search::placeholder { color: var(--bg-faint); }
+.bg-search:focus { border-color: rgba(255, 255, 255, 0.22) !important; outline: none; }
+.bg-quick { border-bottom: 1px solid var(--bg-line); padding: 4px 0 8px; }
+.bg-section { border-bottom: 1px solid var(--bg-line); padding: 10px 0 8px; }
+.bg-section:last-of-type { border-bottom: 0; }
+.bg-section-head {
+  display: flex; justify-content: space-between; font-size: 11px; color: var(--bg-faint);
+  text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;
+}
+.bg-row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px; width: 100%; box-sizing: border-box;
+  padding: 5px 6px; margin: 0 -6px; width: calc(100% + 12px); border-radius: 7px; background: none; border: 0;
+  box-shadow: none; text-align: left; height: auto; font-size: 13px; line-height: 1.35;
+}
+button.bg-row { cursor: pointer; }
+button.bg-row:hover { background: var(--bg-hover); }
+.bg-row-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.bg-row-sub { flex: none; font-size: 11.5px; color: var(--bg-faint); }
+.bg-row-strong .bg-row-title { font-weight: 600; }
+.bg-row-alert .bg-row-title { color: var(--bg-alert); }
+.bg-clock { display: flex; align-items: baseline; justify-content: space-between; }
+.bg-clock-time { font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.bg-clock-sub { font-size: 11.5px; color: var(--bg-faint); }
+.bg-foot { font-size: 11px; color: var(--bg-faint); padding-top: 8px; }
+
+/* toolbar, hint, tooltip */
+.bg-toolbar {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 2px; padding: 4px;
+  background: var(--bg-glass); border: 1px solid var(--bg-line); border-radius: 12px;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.bg-tool {
+  width: 34px; height: 30px; padding: 0; display: grid; place-items: center; border-radius: 8px; cursor: pointer;
+  background: none; border: 0; box-shadow: none; color: var(--bg-muted);
+}
+.bg-tool:hover { background: var(--bg-hover); color: var(--bg-text); }
+.bg-tool.is-off { color: var(--bg-faint); opacity: 0.6; }
+.bg-hint { position: absolute; right: 18px; bottom: 24px; font-size: 11px; color: var(--bg-faint); pointer-events: none; }
+.bg-tip {
+  position: absolute; left: 0; top: 0; max-width: 260px; padding: 9px 11px; pointer-events: none; opacity: 0;
+  background: rgba(14, 15, 19, 0.9); border: 1px solid var(--bg-line); border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5); transition: opacity 0.12s ease;
+}
+.bg-tip.is-on { opacity: 1; }
+.bg-tip-title { font-size: 13px; font-weight: 600; }
+.bg-tip-meta { font-size: 11px; color: var(--bg-muted); margin-top: 2px; }
+.bg-tip-sum { font-size: 12px; color: #c4c6ce; margin-top: 6px; line-height: 1.4; }
+.bg-error { padding: 24px; color: var(--text-muted); }
+
+@media (max-width: 640px) {
+  .bg-panel { left: 10px; right: 10px; width: auto; top: 10px; max-height: calc(100% - 80px); }
+  .bg-hint { display: none; }
+  .bg-panel-toggle { left: 10px; bottom: 12px; }
+  .bg-toolbar { bottom: 12px; }
+}

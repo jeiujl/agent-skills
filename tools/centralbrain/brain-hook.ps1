@@ -14,13 +14,24 @@
   -Event worker  Internal. Commits and pushes vault changes; if the session had real work and
                  isn't saved yet, runs a headless `claude -p` that files it into the brain
                  (AGENTS.md "Save a session"), then pushes.
+  -Event backfill [-Days 90] [-Max N] [-List] [-Yes]
+                 Saves past chats one at a time: Claude Code and Codex sessions on this PC from the
+                 last N days, plus chats imported into 05 Raw/chats. Runs brain_hook.py (Python).
+  -Event import -Path <export.zip>
+                 Puts a claude.ai or ChatGPT data export into 05 Raw/chats (one file per chat, keys
+                 and emails redacted), for the backfill to file. Runs brain_hook.py (Python).
 
   Nothing here sends data anywhere except git push to the user's own vault remote and the
   headless Claude run on the user's own Claude account.
 #>
 param(
-  [ValidateSet('start', 'end', 'worker')][string]$Event = 'start',
-  [string]$Id = ''
+  [ValidateSet('start', 'end', 'worker', 'backfill', 'import')][string]$Event = 'start',
+  [string]$Id = '',
+  [int]$Days = 90,
+  [int]$Max = 0,
+  [switch]$List,
+  [switch]$Yes,
+  [string]$Path = ''
 )
 $ErrorActionPreference = 'Continue'
 # The headless saver runs Claude Code too; its own hooks must do nothing.
@@ -150,14 +161,31 @@ function Convert-Transcript([string]$Path, [string]$OutPath) {
   return $prompts
 }
 
+# When a transcript started (its first timestamp) and was last written, as 'YYYY-MM-DD HH:MM UTC'.
+function Get-TranscriptDates([string]$Transcript) {
+  $started = 'unknown'; $last = 'unknown'
+  try {
+    $i = 0
+    foreach ($line in [System.IO.File]::ReadLines($Transcript)) {
+      if ($line -match '"timestamp"\s*:\s*"(\d{4}-\d\d-\d\d)T(\d\d:\d\d)') { $started = "$($Matches[1]) $($Matches[2]) UTC"; break }
+      $i++
+      if ($i -gt 200) { break }
+    }
+    $last = (Get-Item $Transcript).LastWriteTimeUtc.ToString('yyyy-MM-dd HH:mm') + ' UTC'
+  } catch {}
+  return @($started, $last)
+}
+
 function Invoke-Saver($job, [string]$TextPath, [string]$SafeId) {
   $origin = [string]$job.origin
   $today = Get-Date -Format 'yyyy-MM-dd'
+  $dates = Get-TranscriptDates ([string]$job.transcript)
   $prompt = @"
 You are saving a finished AI session into the user's central brain. You are already in the vault folder: run git and python commands directly, without cd.
 1. Read AGENTS.md and follow its procedure "Save a session" exactly, including the maps, the check, git commit and git push.
 2. The session's conversation is in this plain-text file: $TextPath
-   Session id: $($job.session_id). Origin: $origin. Its working folder: $($job.cwd). Today: $today.
+   Session id: $($job.session_id). Origin: $origin. Its working folder: $($job.cwd). Started: $($dates[0]). Last active: $($dates[1]). Today: $today.
+   Name and date the session note by when it started, not by today.
 3. If 30 Sessions already has a note with this session_id (or clearly the same conversation), update that note instead of creating a new one.
 4. If the conversation has no real work, decisions or useful information (greetings, a single quick question), change nothing and stop.
 5. You are running unattended: never ask questions. Never write secrets: record "a credential (what) appears in (where) - rotate it" instead.
@@ -175,6 +203,30 @@ You are saving a finished AI session into the user's central brain. You are alre
 }
 
 # ---------------------------------------------------------------------------------------------
+if ($Event -eq 'backfill' -or $Event -eq 'import') {
+  # Both run interactively from a terminal; the code is in brain_hook.py next to this script.
+  $pyFile = Join-Path $Here 'brain_hook.py'
+  if (-not (Test-Path $pyFile)) { Write-Host "brain_hook.py is missing from $Here. Run the agent-skills installer with -SetupCentralBrain again."; exit 1 }
+  $py = $null
+  foreach ($c in 'py', 'python', 'python3') {
+    if (Get-Command $c -ErrorAction SilentlyContinue) {
+      & $c -c "import sys; sys.exit(0 if sys.version_info >= (3, 8) else 1)" 2>$null
+      if ($LASTEXITCODE -eq 0) { $py = $c; break }
+    }
+  }
+  if (-not $py) { Write-Host 'Python 3 is needed for this: https://www.python.org/downloads/ (tick "Add python.exe to PATH").'; exit 1 }
+  if ($Event -eq 'import') {
+    if (-not $Path) { Write-Host 'Give the export file: -Path "C:\Users\you\Downloads\data-....zip"'; exit 1 }
+    & $py -I -X utf8 $pyFile import-chats $Path --days $Days
+  } else {
+    $a = @('backfill', '--days', $Days, '--max', $Max)
+    if ($List) { $a += '--list' }
+    if ($Yes) { $a += '--yes' }
+    & $py -I -X utf8 $pyFile @a
+  }
+  exit $LASTEXITCODE
+}
+
 if ($Event -eq 'end') {
   try {
     $in = [Console]::In.ReadToEnd() | ConvertFrom-Json
