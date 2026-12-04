@@ -46,7 +46,7 @@ It reads only the division folders listed in the checkout's `divisions.json`, co
 
 ## Agent Reach
 
-`agent-reach` was added by hand from `Panniantong/Agent-Reach` at `c70ae6da5d39bc90e09ad2ae0575ccc89f31e284`. Preserve it and its catalog/index entries after rebuilding. Copy `agent_reach/skill/SKILL_en.md` as `library/agent-reach/SKILL.md`, fill the version from `pyproject.toml`, replace the generated channel-table placeholder with a pointer to `agent-reach channels`, retain the first-time setup note, and copy `agent_reach/skill/references/` unchanged. Refresh the MIT licence and provenance in `NOTICE.md`, and review the new instructions before updating.
+`agent-reach` was added by hand from `Panniantong/Agent-Reach` at `8d9ecc1f5521fe7d223cde782aaa4005695e2671`. Preserve it and its catalog/index entries after rebuilding. Copy `agent_reach/skill/SKILL_en.md` as `library/agent-reach/SKILL.md`, fill the version from `pyproject.toml`, replace the generated channel-table placeholder with a pointer to `agent-reach channels`, retain the first-time setup note, and copy `agent_reach/skill/references/` unchanged. Refresh the MIT licence and provenance in `NOTICE.md`, and review the new instructions before updating.
 
 ## Desktop control
 

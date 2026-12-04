@@ -125,12 +125,12 @@ Mac / Linux: `./install.sh --add agent-reach --no-agents`.
 Then install the CLI with [uv](https://docs.astral.sh/uv/getting-started/installation/) (Python 3.10+). The following pins the CLI to the same reviewed source commit as the bundled skill (1.6.1):
 
 ```text
-uv tool install https://github.com/Panniantong/Agent-Reach/archive/c70ae6da5d39bc90e09ad2ae0575ccc89f31e284.zip
+uv tool install https://github.com/Panniantong/Agent-Reach/archive/8d9ecc1f5521fe7d223cde782aaa4005695e2671.zip
 agent-reach setup
 agent-reach doctor --text
 ```
 
-**Do not run `pip install agent-reach` or `uv tool install agent-reach`: the PyPI package with that name is a different project.** Use the official GitHub URL above. Upstream's [installation guide](https://github.com/Panniantong/Agent-Reach/blob/c70ae6da5d39bc90e09ad2ae0575ccc89f31e284/docs/install.md) also offers the latest release.
+**Do not run `pip install agent-reach` or `uv tool install agent-reach`: the PyPI package with that name is a different project.** Use the official GitHub URL above. Upstream's [installation guide](https://github.com/Panniantong/Agent-Reach/blob/8d9ecc1f5521fe7d223cde782aaa4005695e2671/docs/install.md) also offers the latest release.
 
 `setup` enables default channels, installs their dependencies and registers the skill with detected agents; it may refresh this library's copy with a generated version. `doctor` reports local readiness; `agent-reach check <channel> --text` tests a channel online. Setup success does not verify every platform.
 

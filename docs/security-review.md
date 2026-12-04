@@ -98,7 +98,9 @@ Most skills are just instructions. These also ship scripts that Claude may run w
 
 ## Agent Reach addition
 
-The Agent Reach instructions (English entry point and three upstream reference files) were read before inclusion at commit `c70ae6da5d39bc90e09ad2ae0575ccc89f31e284`, with its MIT licence. The added folder contains Markdown only: no executable scripts, binaries, bundled dependencies or credentials. Version and channel-table placeholders were resolved and a first-time setup note was added.
+The Agent Reach instructions (English entry point and three upstream reference files) were read before inclusion at commit `8d9ecc1f5521fe7d223cde782aaa4005695e2671`, with its MIT licence. The added folder contains Markdown only: no executable scripts, binaries, bundled dependencies or credentials. Version and channel-table placeholders were resolved and a first-time setup note was added.
+
+On 2026-12-04 the pin moved from `c70ae6d` (2026-11-08) to `8d9ecc1` (2026-11-24, still version 1.6.1). The five upstream commits in between were read: the skill now uses a mounted Agent Reach MCP server first when one is present (the routing rules are otherwise unchanged), and the code changes are hardening fixes (b23.tv links must be on that host, the browser debug connection stays on its own loopback port, bili-cli can no longer read the user's own browser cookies, and a CloakBrowser/Playwright version cap). The reference files are unchanged.
 
 This review covers the bundled instructions, not a full audit or live validation of the separate CLI and its dependencies. Setup and channel additions download and run tools; browser channels may copy a site's existing session into a dedicated browser. Queries can send URLs, search terms and platform requests to external services. Platform login and optional keys remain separate setup steps. The skill restricts use to reading and forbids asking for passwords or printing credentials. See [setup](../tools/SETUP.md#agent-reach).
 
