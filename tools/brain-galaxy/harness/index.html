@@ -8,7 +8,7 @@
   fetch(new URLSearchParams(location.search).get('data') || 'data.json').then(r => r.json()).then(d => {
     window.events = [];
     window.g = createGalaxy(document.getElementById('host'), d, {
-      options: { userName: 'Alex', autoRotate: true },
+      options: { userName: 'Jerry', autoRotate: true },
       openNote: p => window.events.push(['open', p]),
       openDaily: () => window.events.push(['daily']),
     });
