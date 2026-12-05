@@ -1,12 +1,15 @@
 # Brain Galaxy
 
-An Obsidian plugin that shows a vault as a 3D galaxy. A black hole in the middle is your Home note. Each top-level folder becomes a labelled constellation around it, each note becomes a star, and links become faint light between stars.
+An Obsidian plugin that shows a vault as a 3D galaxy. A black hole in the middle is your Home note. Each project (or, if you prefer, each top-level folder) becomes a labelled constellation around it, each note becomes a star coloured by its kind, and links become faint light between stars.
 
 Built for the central brain vault (see `tools/centralbrain` and the `brain-*` skills), but it works with any vault.
 
 ## What you get
 
 - **Galaxy view.** Notes with more links shine brighter, and notes marked `status: active` get a boost. Drag to orbit, scroll to zoom, click a star to open its note. Click a constellation name to fly to it, or click **Home** to open your home note.
+- **Grouped by project.** A project's note and every note whose `project` property points at it (its repos, sessions, prompts, code, outputs, issues) form one constellation on the outer ring. Notes with no project, such as tools, lessons and businesses, group by folder on an inner ring, close to every project that uses them. The layers button, or the setting, switches to one constellation per folder.
+- **Colour by kind of note.** Each top folder has its own colour (projects green, code cyan, outputs lime, issues red, lessons orange...), the same colours as the central brain's Obsidian graph. The colour key in the corner names them; click one to show only that kind, click again for all.
+- **Readable links in a dense vault.** Links inside a constellation are drawn one by one and get dimmer as there are more of them. Links between constellations are bundled into one soft arc per pair, as bright as the pair is connected. Hover a star to see each of its own links.
 - **Side panel:**
   - a greeting with the date and how recently the brain changed;
   - a search box ("Find a star…") that dims everything else, then flies to and opens the first match when you press Enter;
@@ -14,7 +17,7 @@ Built for the central brain vault (see `tools/centralbrain` and the `brain-*` sk
   - your five most recent active projects and four latest sessions;
   - counts of open to-dos and security to-dos;
   - a clock.
-- **Toolbar:** reset view, zoom out, zoom in, show or hide links, pause or resume the slow drift.
+- **Toolbar:** reset view, zoom out, zoom in, show or hide links, group by project or by folder, pause or resume the slow drift.
 - **Live updates.** The view refreshes a few seconds after notes change, including changes the Git plugin pulls in.
 - **Light on resources.** Rendering pauses while the tab is hidden, and the view respects "reduce motion".
 
@@ -39,6 +42,7 @@ The view opens by itself when Obsidian starts; you can turn that off in settings
 | Your name | (empty) | Used in the greeting |
 | Open on startup | on | Opens the galaxy when Obsidian starts |
 | Drift | on | Slowly turns the galaxy while you're not moving it |
+| Group stars by | Project | Project: one constellation per project, shared notes by folder. Kind of note: one constellation per folder |
 | Show raw sources | off | Includes `05 Raw` (imported chats, clippings) as stars |
 | Home note | `70 Maps/Home.md` | The note the black hole opens |
 

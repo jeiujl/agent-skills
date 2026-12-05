@@ -25,13 +25,15 @@ const notes = files.filter((f) => !f.startsWith('80 Templates/') && !f.startsWit
     const t = byName.get(basename(m[1].trim()).toLowerCase());
     if (t && t !== f) links.add(t);
   }
+  const pm = /\[\[([^\]|#]+)/.exec(field(fm, 'project'));
+  const project = (pm && byName.get(basename(pm[1].trim()).toLowerCase())) || '';
   const date = (field(fm, 'last_active') || field(fm, 'updated') || field(fm, 'created')).slice(0, 10);
   const open = (text.match(/^\s*- \[ \] .*$/gm) || []);
   const i = f.indexOf('/');
   return {
     path: f, title: field(fm, 'title') || basename(f, '.md'), folder: i < 0 ? '' : f.slice(0, i),
     type: field(fm, 'type'), status: field(fm, 'status'), summary: field(fm, 'summary'), date,
-    mtime: statSync(join(vault, f)).mtimeMs, aliases: [], openTasks: open.length,
+    mtime: statSync(join(vault, f)).mtimeMs, aliases: [], project, openTasks: open.length,
     securityTasks: open.filter((l) => /security:/i.test(l)).length, links: [...links],
   };
 });

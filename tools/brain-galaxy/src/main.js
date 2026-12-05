@@ -4,7 +4,7 @@ import { Plugin, ItemView, PluginSettingTab, Setting, Notice, TFile, setIcon, no
 import { createGalaxy } from './galaxy.js';
 
 const VIEW_TYPE = 'brain-galaxy';
-const DEFAULTS = { userName: '', openOnStartup: true, autoRotate: true, showRaw: false, homePath: '70 Maps/Home.md' };
+const DEFAULTS = { userName: '', openOnStartup: true, autoRotate: true, showRaw: false, homePath: '70 Maps/Home.md', groupBy: 'project' };
 
 function topFolder(path) {
   const i = path.indexOf('/');
@@ -13,6 +13,16 @@ function topFolder(path) {
 function asList(v) {
   if (v == null) return [];
   return Array.isArray(v) ? v.map(String) : [String(v)];
+}
+// the note a `project: "[[Name]]"` property points at, as a vault path ('' if none)
+function projectPath(app, fm, file) {
+  let v = fm.project;
+  if (Array.isArray(v)) v = v[0];
+  if (!v) return '';
+  const m = /\[\[([^\]|#]+)/.exec(String(v));
+  const name = (m ? m[1] : String(v)).trim();
+  const dest = name && app.metadataCache.getFirstLinkpathDest(name, file.path);
+  return dest ? dest.path : '';
 }
 function asDate(v) {
   if (!v) return '';
@@ -54,6 +64,7 @@ async function vaultData(app, settings) {
       date: asDate(fm.last_active) || asDate(fm.updated) || asDate(fm.started) || asDate(fm.created),
       mtime: f.stat ? f.stat.mtime : 0,
       aliases: asList(fm.aliases),
+      project: projectPath(app, fm, f),
       openTasks: open.length,
       securityTasks: security,
       links: Object.keys(resolved[f.path] || {}).filter((p) => p.endsWith('.md')),
@@ -84,11 +95,15 @@ class GalaxyView extends ItemView {
         options: {
           userName: this.plugin.settings.userName,
           autoRotate: this.plugin.settings.autoRotate,
+          groupBy: this.plugin.settings.groupBy,
           reducedMotion: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
         },
         icon: (el, name) => setIcon(el, name),
         openNote: (path) => this.app.workspace.openLinkText(path, '', true),
         openDaily: () => this.plugin.openDaily(),
+        onOptionsChange: async (o) => {
+          if (o.groupBy && o.groupBy !== this.plugin.settings.groupBy) { this.plugin.settings.groupBy = o.groupBy; await this.plugin.saveData(this.plugin.settings); }
+        },
       });
     } catch (e) {
       console.error('Brain Galaxy', e);
@@ -127,6 +142,9 @@ class GalaxySettings extends PluginSettingTab {
       .addToggle((t) => t.setValue(p.settings.openOnStartup).onChange(async (v) => { p.settings.openOnStartup = v; await p.saveSettings(); }));
     new Setting(containerEl).setName('Drift').setDesc('Slowly turn the galaxy when you are not moving it.')
       .addToggle((t) => t.setValue(p.settings.autoRotate).onChange(async (v) => { p.settings.autoRotate = v; await p.saveSettings(); }));
+    new Setting(containerEl).setName('Group stars by').setDesc('Project: each project is a constellation holding its sessions, code, outputs and issues. Kind of note: one constellation per folder. The layers button in the view switches too.')
+      .addDropdown((d) => d.addOption('project', 'Project').addOption('folder', 'Kind of note (folder)').setValue(p.settings.groupBy)
+        .onChange(async (v) => { p.settings.groupBy = v; await p.saveSettings(); }));
     new Setting(containerEl).setName('Show raw sources').setDesc('Include the files in 05 Raw (imported chats, clippings) as stars.')
       .addToggle((t) => t.setValue(p.settings.showRaw).onChange(async (v) => { p.settings.showRaw = v; await p.saveSettings(); }));
     new Setting(containerEl).setName('Home note').setDesc('The note the black hole in the middle opens.')
@@ -186,7 +204,7 @@ export default class BrainGalaxyPlugin extends Plugin {
   async saveSettings() {
     await this.saveData(this.settings);
     for (const v of this.galaxyViews()) {
-      if (v.galaxy) v.galaxy.setOptions({ userName: this.settings.userName, autoRotate: this.settings.autoRotate });
+      if (v.galaxy) v.galaxy.setOptions({ userName: this.settings.userName, autoRotate: this.settings.autoRotate, groupBy: this.settings.groupBy });
       v.refreshSoon();
     }
   }

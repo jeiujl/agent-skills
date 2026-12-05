@@ -119,6 +119,16 @@ button.bg-row:hover { background: var(--bg-hover); }
 .bg-tool:hover { background: var(--bg-hover); color: var(--bg-text); }
 .bg-tool.is-off { color: var(--bg-faint); opacity: 0.6; }
 .bg-hint { position: absolute; right: 18px; bottom: 24px; font-size: 11px; color: var(--bg-faint); pointer-events: none; }
+.bg-legend {
+  position: absolute; right: 14px; bottom: 44px; max-width: 430px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 4px;
+}
+.brain-galaxy .bg-legend-item {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 7px; border: 0; border-radius: 7px; background: transparent;
+  font-size: 11px; color: var(--bg-faint); cursor: pointer; box-shadow: none;
+}
+.bg-legend-item:hover { color: var(--bg-text); background: var(--bg-hover); }
+.bg-legend-item.is-on { color: var(--bg-text); background: rgba(255, 255, 255, 0.1); }
+.bg-legend-item i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
 .bg-tip {
   position: absolute; left: 0; top: 0; max-width: 260px; padding: 9px 11px; pointer-events: none; opacity: 0;
   background: rgba(14, 15, 19, 0.9); border: 1px solid var(--bg-line); border-radius: 10px;
@@ -133,6 +143,7 @@ button.bg-row:hover { background: var(--bg-hover); }
 @media (max-width: 640px) {
   .bg-panel { left: 10px; right: 10px; width: auto; top: 10px; max-height: calc(100% - 80px); }
   .bg-hint { display: none; }
+  .bg-legend { display: none; }
   .bg-panel-toggle { left: 10px; bottom: 12px; }
   .bg-toolbar { bottom: 12px; }
 }

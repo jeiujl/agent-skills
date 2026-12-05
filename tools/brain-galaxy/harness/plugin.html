@@ -37,6 +37,7 @@ class Setting {
   setDesc() { return this; }
   addText(f) { const c = { setValue(v) { c.v = v; return c; }, onChange(h) { c.h = h; return c; } }; f(c); this.row.control = c; return this; }
   addToggle(f) { return this.addText(f); }
+  addDropdown(f) { const c = { addOption() { return c; }, setValue(v) { c.v = v; return c; }, onChange(h) { c.h = h; return c; } }; f(c); this.row.control = c; return this; }
 }
 class Notice { constructor(m) { log.push(['notice', m]); } }
 const obsidian = { Plugin, ItemView, PluginSettingTab, Setting, Notice, TFile, setIcon: (el, name) => { el.textContent = '·'; el.dataset.icon = name; }, normalizePath: (p) => p.replace(/\\/g, '/').replace(/\/+/g, '/') };
@@ -50,9 +51,11 @@ fetch(new URLSearchParams(location.search).get('data') || 'data.json').then((r) 
   const byPath = new Map(d.notes.map((n) => [n.path, n]));
   const metadataCache = Object.assign(new Events(), {
     resolvedLinks: Object.fromEntries(d.notes.map((n) => [n.path, Object.fromEntries((n.links || []).map((l) => [l, 1]))])),
+    getFirstLinkpathDest(name) { return files.find((f) => f.path.split('/').pop() === name + '.md') || null; },
     getFileCache(f) {
       const n = byPath.get(f.path);
-      return { frontmatter: { title: n.title, type: n.type, status: n.status, summary: n.summary, last_active: n.date }, listItems: Array.from({ length: n.openTasks || 0 }, (_, i) => ({ task: ' ', position: { start: { line: i } } })) };
+      const project = n.project ? `[[${n.project.split('/').pop().replace(/\.md$/, '')}]]` : undefined;
+      return { frontmatter: { title: n.title, type: n.type, status: n.status, summary: n.summary, last_active: n.date, project }, listItems: Array.from({ length: n.openTasks || 0 }, (_, i) => ({ task: ' ', position: { start: { line: i } } })) };
     },
   });
   const leaves = [];

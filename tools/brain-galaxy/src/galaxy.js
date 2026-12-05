@@ -11,6 +11,16 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 const FOLDER_ORDER = ['10 Projects', '20 Repos', '25 Code', '30 Sessions', '31 Prompts', '32 Outputs', '34 Issues', '36 Lessons',
   '40 Businesses and Clients', '50 Tools and Stack',
   '55 Knowledge', '60 Guides', '70 Maps', '00 Inbox', '01 Daily', '05 Raw', ''];
+// one colour per kind of note (top folder); the vault's Obsidian graph uses the same colours
+const FOLDER_COLORS = {
+  '10 Projects': 0x34d399, '20 Repos': 0x60a5fa, '25 Code': 0x22d3ee, '30 Sessions': 0xfbbf24, '31 Prompts': 0xf472b6,
+  '32 Outputs': 0xa3e635, '34 Issues': 0xf87171, '36 Lessons': 0xfb923c, '40 Businesses and Clients': 0xc084fc,
+  '50 Tools and Stack': 0x94a3b8, '55 Knowledge': 0x818cf8, '60 Guides': 0xa78bfa, '70 Maps': 0xe5e7eb,
+};
+const OTHER_COLOR = 0xcbd5e1;
+export function folderHex(folder) {
+  return FOLDER_COLORS[folder] != null ? FOLDER_COLORS[folder] : OTHER_COLOR;
+}
 
 // ---------------------------------------------------------------------------------------------
 // Small helpers
@@ -166,6 +176,19 @@ void main() {
   a = a * a * (0.55 + 0.45 * smoothstep(0.22, 0.0, d));
   gl_FragColor = vec4(vec3(1.0) * vBright, a * vBright);
 }`;
+// note stars: tinted by kind of note, with a white-hot core
+const NOTE_VERT = STAR_VERT.replace('varying float vBright;', 'varying float vBright;\nattribute vec3 tint;\nvarying vec3 vTint;')
+  .replace('void main() {', 'void main() {\n  vTint = tint;');
+const NOTE_FRAG = `
+varying float vBright;
+varying vec3 vTint;
+void main() {
+  float d = length(gl_PointCoord - 0.5);
+  float core = smoothstep(0.2, 0.0, d);
+  float a = smoothstep(0.5, 0.0, d);
+  a = a * a * (0.55 + 0.45 * core);
+  gl_FragColor = vec4(mix(vTint, vec3(1.0), core * 0.6) * vBright, a * vBright);
+}`;
 const DISK_VERT = `
 attribute float radius;
 attribute float angle;
@@ -188,25 +211,69 @@ void main() {
 }`;
 
 // ---------------------------------------------------------------------------------------------
-// Layout: each folder is a constellation on a ring around the centre; inside it, notes fill a
-// flattened ball with the most-linked notes nearest the middle. Deterministic per note path.
+// Grouping: by project (a project's note plus every note whose `project` is that project; notes
+// with no project, like tools and lessons, group by folder) or by folder.
+export function assignGroups(notes, byPath, mode) {
+  for (const n of notes) {
+    let p = '';
+    if (mode === 'project') {
+      p = n.folder === '10 Projects' ? n.path : (n.project || '');
+      if (p && !byPath.has(p)) p = '';
+    }
+    if (p) Object.assign(n, { group: 'p:' + p, groupName: notes[byPath.get(p)].title, groupKind: 'project' });
+    else Object.assign(n, { group: 'f:' + n.folder, groupName: groupLabel(n.folder), groupKind: 'folder' });
+  }
+}
+
+// Layout: each group is a constellation on a ring around the centre, each given an arc as wide as
+// it is, so neighbours never overlap. Grouped by project, projects take the outer ring and the
+// shared folders (tools, lessons, businesses...) an inner one, so the links every project has to
+// them stay short. Inside a constellation, notes fill a flattened ball with the most-linked notes
+// nearest the middle. Deterministic per note path.
+function placeRing(ring, minR, y) {
+  const gap = 16;
+  const need = ring.reduce((s, g) => s + 2 * g.spread + gap, 0) || 1;
+  const R = Math.max(minR, need / (Math.PI * 2));
+  let acc = 0;
+  for (const g of ring) {
+    const w = 2 * g.spread + gap;
+    const ang = ((acc + w / 2) / need) * Math.PI * 2 + 0.35;
+    acc += w;
+    const r = rng(hash('group:' + g.key));
+    const rad = R * (0.97 + 0.06 * r());
+    g.anchor = new THREE.Vector3(Math.cos(ang) * rad, (r() - 0.5) * y, Math.sin(ang) * rad);
+  }
+  return R;
+}
+// biggest first, then the rest alternating small and big, so big constellations don't bunch up
+function interleave(list) {
+  const out = [], a = [...list];
+  let front = true;
+  while (a.length) { out.push(front ? a.shift() : a.pop()); front = !front; }
+  return out;
+}
 export function layoutGalaxy(notes) {
-  const folders = [...new Set(notes.map((n) => n.folder))];
-  folders.sort((a, b) => {
-    const ia = FOLDER_ORDER.indexOf(a), ib = FOLDER_ORDER.indexOf(b);
-    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
-  });
-  const G = Math.max(folders.length, 1);
-  const R = 150 + 7 * G;
-  const groups = folders.map((folder, i) => {
-    const members = notes.filter((n) => n.folder === folder).sort((a, b) => b.degree - a.degree || a.path.localeCompare(b.path));
-    const ang = (i / G) * Math.PI * 2 + 0.35;
-    const r = rng(hash('group:' + folder));
-    const rad = R * (0.9 + 0.2 * r());
-    const anchor = new THREE.Vector3(Math.cos(ang) * rad, (r() - 0.5) * 70, Math.sin(ang) * rad);
-    const spread = 9 + 4.2 * Math.sqrt(members.length);
-    return { folder, label: groupLabel(folder), anchor, spread, members };
-  });
+  const byKey = new Map();
+  for (const n of notes) {
+    if (!byKey.has(n.group)) byKey.set(n.group, { key: n.group, label: n.groupName, kind: n.groupKind, folder: n.groupKind === 'project' ? '10 Projects' : n.folder, members: [] });
+    byKey.get(n.group).members.push(n);
+  }
+  const rank = (g) => (g.kind === 'project' ? -1 : (FOLDER_ORDER.indexOf(g.folder) < 0 ? 99 : FOLDER_ORDER.indexOf(g.folder)));
+  const groups = [...byKey.values()].sort((a, b) => rank(a) - rank(b) || b.members.length - a.members.length || a.label.localeCompare(b.label));
+  for (const g of groups) {
+    g.members.sort((a, b) => b.degree - a.degree || a.path.localeCompare(b.path));
+    g.spread = 9 + 4.2 * Math.sqrt(g.members.length);
+  }
+  const outer = groups.filter((g) => g.kind === 'project'), inner = groups.filter((g) => g.kind !== 'project');
+  const maxSpread = (list) => list.reduce((m, g) => Math.max(m, g.spread), 0);
+  let R;
+  if (outer.length && inner.length) {
+    const Rin = placeRing(inner, 150 + maxSpread(inner), 40);
+    R = placeRing(interleave(outer), Rin + maxSpread(inner) + maxSpread(outer) + 24, 70);
+  } else {
+    R = placeRing(groups, 150 + 7 * groups.length, 60);
+  }
+  groups.radius = R + maxSpread(groups);
   const golden = Math.PI * (3 - Math.sqrt(5));
   for (const g of groups) {
     const n = g.members.length;
@@ -227,8 +294,8 @@ export function layoutGalaxy(notes) {
 
 // ---------------------------------------------------------------------------------------------
 export function createGalaxy(container, initialData, host = {}) {
-  const opts = Object.assign({ userName: '', autoRotate: true, reducedMotion: false }, host.options || {});
-  const icon = host.icon || ((elx, name) => { elx.textContent = ({ 'rotate-ccw': '⟲', minus: '−', plus: '+', 'share-2': '⋰', pause: '❚❚', play: '▶', 'panel-left': '☰' })[name] || '•'; });
+  const opts = Object.assign({ userName: '', autoRotate: true, reducedMotion: false, groupBy: 'project' }, host.options || {});
+  const icon = host.icon || ((elx, name) => { elx.textContent = ({ 'rotate-ccw': '⟲', minus: '−', plus: '+', 'share-2': '⋰', pause: '❚❚', play: '▶', 'panel-left': '☰', layers: '◫' })[name] || '•'; });
   // hidden tabs are display:none (zero size); a minimised window reports visibilityState 'hidden'
   const visible = host.isVisible || (() => container.isConnected && container.offsetWidth > 0 && container.offsetHeight > 0 && document.visibilityState !== 'hidden');
 
@@ -247,6 +314,8 @@ export function createGalaxy(container, initialData, host = {}) {
   canvasWrap.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(50, 1, 0.5, 6000);
+  // the overview camera; buildGraph moves it back far enough to see every constellation
+  const HOME_DIR = new THREE.Vector3(0, 150, 470).normalize();
   const HOME_VIEW = { pos: new THREE.Vector3(0, 150, 470), target: new THREE.Vector3(0, -12, 0) };
   camera.position.copy(HOME_VIEW.pos);
   const controls = new OrbitControls(camera, renderer.domElement);
@@ -407,23 +476,27 @@ export function createGalaxy(container, initialData, host = {}) {
 
   // ---- notes, links and constellation labels (rebuilt on every data update)
   let data = null, groups = [], notes = [], byPath = new Map();
-  let starPoints = null, linkLines = null, spokeLines = null, hiLines = null;
+  let starPoints = null, linkLines = null, bundleLines = null, spokeLines = null, hiLines = null;
+  let linksOn = true, kindFilter = '';
+  const legend = el('div', 'bg-legend');
+  root.appendChild(legend);
   let anchorEls = [], noteLabelEls = [];
   const homeLabel = el('button', 'bg-home', 'Home');
   labelLayer.appendChild(homeLabel);
   homeLabel.addEventListener('click', () => { if (data && data.homePath && host.openNote) host.openNote(data.homePath); });
 
   function clearGraph() {
-    for (const obj of [starPoints, linkLines, spokeLines, hiLines]) {
+    for (const obj of [starPoints, linkLines, bundleLines, spokeLines, hiLines]) {
       if (!obj) continue;
       scene.remove(obj);
       obj.geometry.dispose();
       obj.material.dispose();
     }
-    starPoints = linkLines = spokeLines = hiLines = null;
+    starPoints = linkLines = bundleLines = spokeLines = hiLines = null;
     for (const e of [...anchorEls, ...noteLabelEls]) e.el.remove();
     anchorEls = [];
     noteLabelEls = [];
+    legend.textContent = '';
   }
 
   function buildGraph() {
@@ -446,16 +519,22 @@ export function createGalaxy(container, initialData, host = {}) {
         deg[i]++; deg[j]++;
       }
     });
-    notes.forEach((n, i) => { n.degree = deg[i]; });
+    notes.forEach((n, i) => { n.degree = deg[i]; n.color = new THREE.Color(folderHex(n.folder)); });
+    assignGroups(notes, byPath, opts.groupBy);
     groups = layoutGalaxy(notes);
+    HOME_VIEW.pos.copy(HOME_DIR).multiplyScalar(Math.max(493, groups.radius * 1.8));
+    const groupIndex = new Map(groups.map((g, k) => [g.key, k]));
+    const NEUTRAL = new THREE.Color(0xb4bccc);
+    for (const g of groups) g.color = g.kind === 'folder' ? new THREE.Color(folderHex(g.folder)) : NEUTRAL;
 
-    // stars
+    // stars, tinted by kind of note
     const N = notes.length;
-    const pos = new Float32Array(N * 3), size = new Float32Array(N), bright = new Float32Array(N), phase = new Float32Array(N);
+    const pos = new Float32Array(N * 3), size = new Float32Array(N), bright = new Float32Array(N), phase = new Float32Array(N), tint = new Float32Array(N * 3);
     notes.forEach((n, i) => {
       pos.set([n.pos.x, n.pos.y, n.pos.z], i * 3);
+      tint.set([n.color.r, n.color.g, n.color.b], i * 3);
       size[i] = 3.2 + 1.9 * Math.sqrt(n.degree) + (n.status === 'active' ? 2.5 : 0);
-      n.baseBright = Math.min(1.1, 0.42 + 0.08 * Math.sqrt(n.degree) + (n.status === 'active' ? 0.3 : 0));
+      n.baseBright = Math.min(1.1, 0.5 + 0.08 * Math.sqrt(n.degree) + (n.status === 'active' ? 0.3 : 0));
       bright[i] = n.baseBright;
       phase[i] = (hash(n.path) % 628) / 100;
     });
@@ -464,33 +543,90 @@ export function createGalaxy(container, initialData, host = {}) {
     geo.setAttribute('size', new THREE.BufferAttribute(size, 1));
     geo.setAttribute('bright', new THREE.BufferAttribute(bright, 1));
     geo.setAttribute('phase', new THREE.BufferAttribute(phase, 1));
+    geo.setAttribute('tint', new THREE.BufferAttribute(tint, 3));
     starPoints = new THREE.Points(geo, new THREE.ShaderMaterial({
-      uniforms, vertexShader: STAR_VERT, fragmentShader: STAR_FRAG, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms, vertexShader: NOTE_VERT, fragmentShader: NOTE_FRAG, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     }));
     scene.add(starPoints);
 
-    // links between notes: brighter inside a constellation, faint between constellations
+    // links inside a constellation: one line each, coloured by the notes at either end, and dimmer
+    // the more of them there are, so a dense vault never turns into a white haze
+    const inside = edges.filter(([i, j]) => notes[i].group === notes[j].group);
+    const kIn = THREE.MathUtils.clamp(0.11 * Math.sqrt(450 / Math.max(inside.length, 1)), 0.03, 0.11);
     const lp = [], lc = [];
-    for (const [i, j] of edges) {
+    const W = new THREE.Color(1, 1, 1), c = new THREE.Color();
+    for (const [i, j] of inside) {
       const a = notes[i], b = notes[j];
-      const k = a.folder === b.folder ? 0.09 : 0.007;
       lp.push(a.pos.x, a.pos.y, a.pos.z, b.pos.x, b.pos.y, b.pos.z);
-      lc.push(k, k, k * 1.08, k, k, k * 1.08);
+      c.copy(a.color).lerp(W, 0.3).multiplyScalar(kIn);
+      lc.push(c.r, c.g, c.b);
+      c.copy(b.color).lerp(W, 0.3).multiplyScalar(kIn);
+      lc.push(c.r, c.g, c.b);
     }
     linkLines = fadingLines(lp, lc);
     scene.add(linkLines);
 
+    // links between constellations: bundled into one soft arc per pair of constellations, as bright
+    // as the pair is connected. Hovering a star still shows each of its own links.
+    const pairs = new Map();
+    for (const [i, j] of edges) {
+      const ga = groupIndex.get(notes[i].group), gb = groupIndex.get(notes[j].group);
+      if (ga === gb) continue;
+      const key = ga < gb ? `${ga}:${gb}` : `${gb}:${ga}`;
+      pairs.set(key, (pairs.get(key) || 0) + 1);
+    }
+    const cmax = Math.max(1, ...pairs.values());
+    const bp = [], bc = [];
+    const p0 = new THREE.Vector3(), p1 = new THREE.Vector3(), p2 = new THREE.Vector3(), q = new THREE.Vector3(), prev = new THREE.Vector3();
+    const SEG = 22;
+    for (const [key, count] of pairs) {
+      const [ga, gb] = key.split(':').map(Number);
+      const A = groups[ga], B = groups[gb];
+      if (count < 2) continue;
+      const strands = Math.min(4, 1 + Math.floor(Math.sqrt(count) / 3));
+      const k = (0.012 + 0.15 * Math.pow(count / cmax, 0.75)) / Math.sqrt(strands);
+      const r = rng(hash('bundle:' + A.key + '|' + B.key));
+      for (let s = 0; s < strands; s++) {
+        const jit = (g) => gauss(r) * g.spread * 0.18;
+        p0.set(A.anchor.x + jit(A), A.anchor.y + jit(A) * 0.5, A.anchor.z + jit(A));
+        p2.set(B.anchor.x + jit(B), B.anchor.y + jit(B) * 0.5, B.anchor.z + jit(B));
+        // the arc bows in towards the centre and up over the disk, and strands fan out a little
+        const mid = p1.copy(A.anchor).add(B.anchor).multiplyScalar(0.5);
+        const lift = 26 + 46 * (1 - Math.min(1, mid.length() / 220));
+        p1.multiplyScalar(0.55).add(new THREE.Vector3(gauss(r) * 7, lift + gauss(r) * 6, gauss(r) * 7));
+        for (let t = 0; t <= SEG; t++) {
+          const u = t / SEG;
+          q.copy(p0).multiplyScalar((1 - u) * (1 - u)).addScaledVector(p1, 2 * (1 - u) * u).addScaledVector(p2, u * u);
+          if (t > 0) {
+            for (const [pt, uu] of [[prev, (t - 1) / SEG], [q, u]]) {
+              bp.push(pt.x, pt.y, pt.z);
+              const f = k * (0.3 + 0.7 * Math.sin(Math.PI * uu));
+              c.copy(A.color).lerp(B.color, uu).lerp(W, 0.25).multiplyScalar(f);
+              bc.push(c.r, c.g, c.b);
+            }
+          }
+          prev.copy(q);
+        }
+      }
+    }
+    bundleLines = fadingLines(bp, bc);
+    scene.add(bundleLines);
+
     // faint spokes from each constellation's centre to its stars, and from the centres to Home
-    const sp = [];
+    const sp = [], spc = [];
     for (const g of groups) {
-      for (const n of g.members) sp.push(g.anchor.x, g.anchor.y, g.anchor.z, n.pos.x, n.pos.y, n.pos.z);
+      for (const n of g.members) {
+        sp.push(g.anchor.x, g.anchor.y, g.anchor.z, n.pos.x, n.pos.y, n.pos.z);
+        c.copy(n.color).lerp(W, 0.5).multiplyScalar(0.035);
+        spc.push(c.r, c.g, c.b, c.r, c.g, c.b);
+      }
       const inner = g.anchor.clone().setLength(HOLE_R * 6);
       sp.push(g.anchor.x, g.anchor.y, g.anchor.z, inner.x, inner.y, inner.z);
+      spc.push(0.036, 0.038, 0.041, 0.036, 0.038, 0.041);
     }
-    const spc = [];
-    for (let i = 0; i < sp.length; i += 3) spc.push(0.6 * 0.06, 0.63 * 0.06, 0.69 * 0.06);
     spokeLines = fadingLines(sp, spc);
     scene.add(spokeLines);
+    for (const o of [linkLines, bundleLines, spokeLines]) o.visible = linksOn;
 
     const hgeo = new THREE.BufferGeometry();
     hgeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6 * 400), 3));
@@ -519,6 +655,27 @@ export function createGalaxy(container, initialData, host = {}) {
       const l = el('div', 'bg-note-label', n.title);
       labelLayer.appendChild(l);
       noteLabelEls.push({ el: l, pos: n.pos, note: n });
+    }
+
+    // colour key: one entry per kind of note in the vault; click one to show only that kind
+    const kinds = [...new Set(notes.map((n) => n.folder))].filter((f) => f !== '70 Maps')
+      .sort((a, b) => (FOLDER_ORDER.indexOf(a) < 0 ? 99 : FOLDER_ORDER.indexOf(a)) - (FOLDER_ORDER.indexOf(b) < 0 ? 99 : FOLDER_ORDER.indexOf(b)));
+    // the vault's top level has no folder name: filter on a key that is never empty
+    const kindKey = (f) => f || '(top)';
+    if (kindFilter && !kinds.map(kindKey).includes(kindFilter)) kindFilter = '';
+    for (const f of kinds) {
+      const b = el('button', 'bg-legend-item' + (kindFilter === kindKey(f) ? ' is-on' : ''));
+      const dot = el('i');
+      dot.style.background = '#' + folderHex(f).toString(16).padStart(6, '0');
+      b.appendChild(dot);
+      b.appendChild(document.createTextNode(groupLabel(f)));
+      b.title = `Show only ${groupLabel(f)} (click again for all)`;
+      b.addEventListener('click', () => {
+        kindFilter = kindFilter === kindKey(f) ? '' : kindKey(f);
+        for (const x of legend.children) x.classList.toggle('is-on', x === b && !!kindFilter);
+        applySearch(searchInput.value);
+      });
+      legend.appendChild(b);
     }
     applySearch(searchInput.value);
   }
@@ -629,12 +786,15 @@ export function createGalaxy(container, initialData, host = {}) {
     const query = String(q || '').trim().toLowerCase();
     let first = null;
     notes.forEach((n, i) => {
-      const hit = !query || n.title.toLowerCase().includes(query) || (n.aliases || []).some((a) => String(a).toLowerCase().includes(query)) || n.path.toLowerCase().includes(query);
+      const kind = !kindFilter || (n.folder || '(top)') === kindFilter;
+      const hit = kind && (!query || n.title.toLowerCase().includes(query) || (n.aliases || []).some((a) => String(a).toLowerCase().includes(query)) || n.path.toLowerCase().includes(query));
       if (hit && query && !first) first = n;
       b.array[i] = hit ? (query ? Math.max(1.1, n.baseBright) : n.baseBright) : 0.06;
     });
     b.needsUpdate = true;
-    linkLines.material.uniforms.uOpacity.value = query ? 0.3 : 1;
+    const dim = query || kindFilter ? 0.3 : 1;
+    linkLines.material.uniforms.uOpacity.value = dim;
+    bundleLines.material.uniforms.uOpacity.value = dim;
     return first;
   }
   searchInput.addEventListener('input', () => applySearch(searchInput.value));
@@ -660,13 +820,28 @@ export function createGalaxy(container, initialData, host = {}) {
   tool('rotate-ccw', 'Back to the overview', () => flyHome());
   tool('minus', 'Zoom out', () => dolly(1.35));
   tool('plus', 'Zoom in', () => dolly(1 / 1.35));
-  let linksOn = true;
   const linkBtn = tool('share-2', 'Show or hide links', () => {
     linksOn = !linksOn;
     linkBtn.classList.toggle('is-off', !linksOn);
-    if (linkLines) linkLines.visible = linksOn;
-    if (spokeLines) spokeLines.visible = linksOn;
+    for (const o of [linkLines, bundleLines, spokeLines]) if (o) o.visible = linksOn;
   });
+  const groupBtn = tool('layers', '', () => setGroupBy(opts.groupBy === 'project' ? 'folder' : 'project', true));
+  function labelGroupBtn() {
+    const t = opts.groupBy === 'project' ? 'Grouped by project: click to group by kind of note' : 'Grouped by kind of note: click to group by project';
+    groupBtn.title = t;
+    groupBtn.setAttribute('aria-label', t);
+  }
+  labelGroupBtn();
+  function setGroupBy(mode, fromUser) {
+    mode = mode === 'folder' ? 'folder' : 'project';
+    if (mode === opts.groupBy) return;
+    opts.groupBy = mode;
+    labelGroupBtn();
+    setHover(-1);
+    buildGraph();
+    renderPanel();
+    if (fromUser) { flyHome(); if (host.onOptionsChange) host.onOptionsChange({ groupBy: mode }); }
+  }
   const spinBtn = tool(controls.autoRotate ? 'pause' : 'play', 'Pause or resume the drift', () => {
     controls.autoRotate = !controls.autoRotate;
     spinBtn.textContent = '';
@@ -732,7 +907,7 @@ export function createGalaxy(container, initialData, host = {}) {
         const n = notes[i];
         tip.textContent = '';
         tip.appendChild(el('div', 'bg-tip-title', n.title));
-        const meta = [groupLabel(n.folder), n.status, shortDate(n.date), `${n.edges.length} links`].filter(Boolean).join(' · ');
+        const meta = [groupLabel(n.folder), n.groupKind === 'project' && n.folder !== '10 Projects' ? n.groupName : '', n.status, shortDate(n.date), `${n.edges.length} links`].filter(Boolean).join(' · ');
         tip.appendChild(el('div', 'bg-tip-meta', meta));
         if (n.summary) tip.appendChild(el('div', 'bg-tip-sum', n.summary));
       }
@@ -846,17 +1021,21 @@ export function createGalaxy(container, initialData, host = {}) {
   }
   raf = requestAnimationFrame(frame);
 
+  let placed = false;
   function setData(d) {
     data = d;
     buildGraph();
     renderPanel();
+    if (!placed) { camera.position.copy(HOME_VIEW.pos); placed = true; }
   }
   setData(initialData);
 
   return {
     update: setData,
     setOptions(o) {
-      Object.assign(opts, o || {});
+      const { groupBy, ...rest } = o || {};
+      Object.assign(opts, rest);
+      if (groupBy) setGroupBy(groupBy, false);
       controls.autoRotate = opts.autoRotate && !opts.reducedMotion;
       spinBtn.textContent = '';
       icon(spinBtn, controls.autoRotate ? 'pause' : 'play');
