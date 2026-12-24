@@ -72,7 +72,7 @@ Every installed skill's and agent's name and description is loaded into every se
 - **Research & skills:** `last30days`, `deep-research`, `skill-creator`, `find-skills`
 - **Marketing:** `marketing-psychology`, `copywriting`, `cro`, `seo-audit`, `ai-seo`, `pricing`
 - **Ads:** `ai-ads-strategist` (15 ad commands and 5 agents in one skill: `/ai-ads-strategist strategy <url>` builds a full ad plan for a business; `quick <url>` is a 60-second check you can run on a prospect)
-- **Automation & security:** `agent-system-blueprints` (design client agent systems from 11 worked blueprints), `n8n-workflow-patterns`, `agent-browser`, `security-review`, `reverse-engineer-anything` (REA)
+- **Automation & security:** `agent-system-blueprints` (design client agent systems from 11 worked blueprints), `n8n-workflow-patterns`, `agent-browser`, `scrapling` (polite scraping of public pages: robots.txt, one request at a time, no bot-check bypass), `security-review`, `reverse-engineer-anything` (REA)
 - **Desktop control:** `agent-desktop` (operates any app on your PC through its accessibility tree: click, type, menus; needs its CLI, `-SetupAgentDesktop`)
 - **Central brain:** `brain-save`, `brain-query`, `brain-ingest`, `brain-lint` (read and write your Obsidian vault of projects, sessions and knowledge; set it up with `-SetupCentralBrain`)
 - **Library:** `library-router` (finds anything else in this library on demand)
@@ -166,7 +166,7 @@ Both can do anything you can do on your computer. Keep tool approvals on, and re
 
 ## Apps and plugins
 
-OmniRoute, claude-mem, Ruflo, browser-use, context-mode, the Claude Security plugin, and plugin versions of some skills aren't plain skills. They run code on your computer. Install commands and warnings are in **[tools/SETUP.md](tools/SETUP.md)**. It also lists 9 free open-source apps that replace paid ones (Calendly, Intercom, Semrush, Loom, Higgsfield, ElevenLabs, Wispr Flow, Notion, Asana), with the real repos, licences and which are worth it.
+OmniRoute, claude-mem, Ruflo, browser-use, context-mode, Scrapling's Python package and MCP server, the Claude Security plugin, and plugin versions of some skills aren't plain skills. They run code on your computer. Install commands and warnings are in **[tools/SETUP.md](tools/SETUP.md)**. It also lists 9 free open-source apps that replace paid ones (Calendly, Intercom, Semrush, Loom, Higgsfield, ElevenLabs, Wispr Flow, Notion, Asana), with the real repos, licences and which are worth it.
 
 ## Claude in the browser or desktop app
 

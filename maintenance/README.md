@@ -21,6 +21,8 @@ The 11 `sales` skills (`contract-writer`, `follow-up`, `forecaster`, `pipeline`,
 
 `ai-ads-strategist` was added by hand from [zubair-trabzada/ai-ads-claude](https://github.com/zubair-trabzada/ai-ads-claude) at commit `d1df3f544249191cbc600c8301e2b9d5ddd121c8`: upstream `ads/SKILL.md` plus the added frontmatter and layout note is `SKILL.md`, and upstream `skills/`, `agents/` and `scripts/` (with `requirements.txt` moved into `scripts/`) are copied into the folder, with `~/.claude/skills/ads/` rewritten to `~/.claude/skills/ai-ads-strategist/`. Copy it back after a rebuild.
 
+`scrapling` was written by hand for this library (Markdown only) and pins [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) release 0.5.2, commit `e00416f065f4793e2f2f01a48b2c8787560fbdda`. Keep it, its line in `profiles/core.txt` and its rows in `index.tsv`, `catalog.json`, `CATALOG.md` and `NOTICE.md` after a rebuild. To move to a newer Scrapling, read the release's changelog and migration notes, compare the PyPI wheel with the git tag, re-read `scrapling install`, the MCP server and the default headers, rerun the skill's Python examples, and update the version and commit in the skill, `tools/SETUP.md`, `docs/security-review.md`, `index.tsv`, `catalog.json` and `NOTICE.md`.
+
 `reverse-engineer-anything` was also added by hand, from the npm package `rea-agents` (it ships in `package/skills/`). To update it, download the new version's tarball, check its hash against `npm view rea-agents@<version> dist.integrity`, copy `package/skills/reverse-engineer-anything` over `library/`, and change `REA_VERSION` in `install.sh` and `$ReaVersion` in `install.ps1` to the same version, so the skill and the server always match.
 
 ## Agents
