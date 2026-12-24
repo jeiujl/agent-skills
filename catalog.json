@@ -2674,6 +2674,20 @@
   "core": false
  },
  {
+  "name": "gods-eye-view",
+  "kind": "library",
+  "category": "research",
+  "source": "bilawalsidhu/gods-eye-view",
+  "license": "MIT",
+  "commit": "6d4230ff04d8e0c28d47a152dcdbf09d16268f84",
+  "path": "library/gods-eye-view",
+  "original": "gods-eye-view",
+  "desc": "God's Eye View: a live 3D globe of public signals (flights, ships, satellites, cameras, quakes, fires, weather) that Claude can drive through its MCP server.",
+  "needs": "git + Node.js 24.14+ (or Pinokio); optional keys; MCP via claude mcp add (see tools/SETUP.md)",
+  "scripts": false,
+  "core": false
+ },
+ {
   "name": "google-workspace-ops",
   "kind": "library",
   "category": "workflow",

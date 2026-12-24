@@ -166,7 +166,7 @@ Both can do anything you can do on your computer. Keep tool approvals on, and re
 
 ## Apps and plugins
 
-OmniRoute, claude-mem, Ruflo, browser-use, context-mode, Scrapling's Python package and MCP server, the Claude Security plugin, and plugin versions of some skills aren't plain skills. They run code on your computer. Install commands and warnings are in **[tools/SETUP.md](tools/SETUP.md)**. It also lists 9 free open-source apps that replace paid ones (Calendly, Intercom, Semrush, Loom, Higgsfield, ElevenLabs, Wispr Flow, Notion, Asana), with the real repos, licences and which are worth it.
+OmniRoute, claude-mem, Ruflo, browser-use, context-mode, Scrapling's Python package and MCP server, God's Eye View, the Claude Security plugin, and plugin versions of some skills aren't plain skills. They run code on your computer. Install commands and warnings are in **[tools/SETUP.md](tools/SETUP.md)**. It also lists 9 free open-source apps that replace paid ones (Calendly, Intercom, Semrush, Loom, Higgsfield, ElevenLabs, Wispr Flow, Notion, Asana), with the real repos, licences and which are worth it.
 
 ## Claude in the browser or desktop app
 

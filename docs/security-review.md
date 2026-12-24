@@ -117,6 +117,10 @@ This review covers the bundled instructions, not a full audit or live validation
 
 Upstream also ships an agent skill (`agent-skill/Scrapling-Skill`); it was read but not copied, because it presents Cloudflare solving, cookies and proxies as normal steps. This is a read of the source, not a full audit of its dependencies (curl_cffi, Patchright, Playwright, the MCP SDK). See [setup](../tools/SETUP.md#scrapling-polite-web-scraping-for-your-agents).
 
+## God's Eye View addition
+
+`library/gods-eye-view` was written for this library: Markdown only, no scripts, binaries or credentials. On request it clones [bilawalsidhu/gods-eye-view](https://github.com/bilawalsidhu/gods-eye-view) at commit `6d4230ff04d8e0c28d47a152dcdbf09d16268f84` (MIT) and adds its stdio MCP server to Claude Code or Codex. That commit was read before adding: `package.json` has no install hooks and 18 runtime dependencies; the dev server binds to `localhost` with restricted allowed hosts; `/mcp` answers only direct local requests; server-side keys never reach the browser; optional OpenAI voice can reuse a local Codex sign-in (opt-in). The app reads public feeds and can spend the user's own API keys. This is a read of the source and its SECURITY.md, not a full audit of its npm dependencies. The skill forbids using it to follow or identify people, keeps it on localhost, and never asks for keys in chat. See [setup](../tools/SETUP.md#gods-eye-view-live-3d-world-globe-for-your-agents).
+
 ## Before you trust a new skill
 
 Skills can tell Claude to run commands, so treat a skill like any code you download. Read its `SKILL.md`, look at any `scripts/` folder, and be wary of skills that ask for API keys, install things globally, or contact services unrelated to what they do.

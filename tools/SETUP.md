@@ -250,6 +250,35 @@ On Windows the command is `"$env:USERPROFILE\.venvs\scrapling\Scripts\scrapling-
 - **Keep the MCP server local.** Don't run it with `--http --no-auth` or `--host 0.0.0.0`: anyone who reaches it could fetch any URL from your computer.
 - **Updating:** pin the new version in the skill, this section, `docs/security-review.md`, `index.tsv`, `catalog.json` and `NOTICE.md` after reading its changelog; releases often change the API.
 
+## God's Eye View: live 3D world globe for your agents
+
+[God's Eye View](https://github.com/bilawalsidhu/gods-eye-view) (MIT, by Bilawal Sidhu, [godseyeview.ai](https://godseyeview.ai)) is a live 3D globe of public signals: flights and military traffic, ships, satellites, public cameras, earthquakes, fires, weather, radio and launches. It runs on your computer and is also an MCP server, so Claude Code, Codex and Claude Desktop can fly it and query it. Add the skill with `./install.sh --add gods-eye-view` (Windows: `.\install.ps1 -Add gods-eye-view`); the skill walks Claude through the steps below.
+
+**Install** (no account or key needed for the core layers): either Pinokio 8.2+ ([one click](https://pinokio.co/apps/github-com-bilawalsidhu-gods-eye-view)), or Node.js 24.14+ (or 26.x) and git:
+
+```bash
+git clone https://github.com/bilawalsidhu/gods-eye-view.git
+cd gods-eye-view
+git checkout 6d4230ff04d8e0c28d47a152dcdbf09d16268f84
+npm ci
+npm run doctor
+npm run dev        # http://localhost:4173
+```
+
+**Connect it to Claude Code** (app running, from the checkout):
+
+```bash
+npm run build:panel
+claude mcp add gods-eye-view -- node "$(pwd)/server/mcp/stdio.js" --api-base http://localhost:4173
+```
+
+Restart Claude Code and ask: "Show San Diego in God's Eye View with military flights on." Codex and Claude Desktop setup: `docs/MCP_SETUP.md` in the checkout.
+
+- **What was checked** at that commit: no install hooks (no `preinstall`, `postinstall` or `prepare`), 18 runtime dependencies, a dev server that binds to `localhost` with restricted allowed hosts, and an `/mcp` endpoint that accepts only direct local requests. Its own [SECURITY.md](https://github.com/bilawalsidhu/gods-eye-view/blob/main/SECURITY.md) explains the threat model.
+- **Keys are optional** (Cesium ion or Google Maps for photorealistic 3D, OpenAI or Gemini for voice and chat). Add them in the app's POWER UP and Provider Settings panels, and set spend limits with each provider: the dev server spends your keys for anyone who can reach it.
+- **Keep it local.** `HOST=0.0.0.0` or publishing the Docker port beyond `127.0.0.1` lets every device on your network spend your keys.
+- Use it for public awareness only: never to follow or identify a person.
+
 ## Free open-source apps that replace paid ones
 
 Nine apps from an Instagram list (@chiefagent.ai, Nov 2026), each checked on GitHub on Nov 9, 2026 (the commit is the one checked). They are full apps, not skills, so nothing is copied here. "Free" means no subscription for the software: you still host it yourself or bring your own API keys. Get them **only from the repos below**: several have copycat forks (OpenSEO alone has at least three).
