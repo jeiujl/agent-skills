@@ -1,0 +1,56 @@
+Read and write text as UTF-8: Windows would use its own code page. Print UTF-8: a folder name could stop it on Windows after the reports were written.
+
+--- a/patching-bugs/scripts/render.py
++++ b/patching-bugs/scripts/render.py
+@@ -151,7 +151,8 @@
+         if gaps
+         else ""
+     )
+-    return Template(ASSETS.joinpath("maintainer-report.html").read_text()).substitute(
++    template = ASSETS.joinpath("maintainer-report.html").read_text(encoding="utf-8")
++    return Template(template).substitute(
+         **shared,
+         claim=safe(finding["claim"]),
+         reported_behavior=reported,
+@@ -207,7 +208,7 @@
+         ),
+     }[label]
+     shared = {
+-        "styles": ASSETS.joinpath("report.css").read_text(),
++        "styles": ASSETS.joinpath("report.css").read_text(encoding="utf-8"),
+         "report_title": safe(finding["title"]),
+         "fix_why": safe(prose["fix_why"] or "No fix rationale was recorded."),
+         "patch_summary": patch_summary,
+@@ -217,7 +218,7 @@
+         "limits_html": limits_html(proof, prose["open_risks"], scope.detail, label, reasons),
+         "evidence_groups": grouped_evidence(items),
+     }
+-    auditor = Template(ASSETS.joinpath("report.html").read_text()).substitute(
++    auditor = Template(ASSETS.joinpath("report.html").read_text(encoding="utf-8")).substitute(
+         **shared,
+         status=safe(label),
+         status_state=safe(state),
+@@ -257,7 +258,7 @@
+         metadata=run_metadata_html(run, reproduce, prose.get("run_metadata", {})),
+         earlier_attempts=earlier_attempts(run_dir, attempt, items),
+     )
+-    path.write_text(auditor)
++    path.write_text(auditor, encoding="utf-8")
+     if (
+         label == "REPAIR SUCCEEDED"
+         and status == "READY"
+@@ -267,11 +268,13 @@
+             for name in ("fix.patch", "tests.patch")
+         )
+     ):
+-        handoff.write_text(_maintainer_html(finding, prose, shared, commit))
++        handoff.write_text(_maintainer_html(finding, prose, shared, commit), encoding="utf-8")
+     return path
+ 
+ 
+ def main() -> int:
++    if hasattr(sys.stdout, "reconfigure"):
++        sys.stdout.reconfigure(encoding="utf-8")  # Windows can't print every folder name otherwise
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--prepare-input", action="store_true")
+     parser.add_argument("run_dir", type=Path)

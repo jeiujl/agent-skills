@@ -1,0 +1,17 @@
+Read git's output as UTF-8.
+
+--- a/code-improver/scripts/collect_metrics.py
++++ b/code-improver/scripts/collect_metrics.py
+@@ -68,7 +68,11 @@
+ 
+ def git(repo: Path, *argv: str) -> str:
+     proc = subprocess.run(
+-        ["git", "-C", str(repo), *argv], capture_output=True, text=True, check=False
++        ["git", "-C", str(repo), *argv],
++        capture_output=True,
++        encoding="utf-8",
++        errors="replace",
++        check=False,
+     )
+     if proc.returncode != 0:
+         fail(f"git {' '.join(argv)} failed: {proc.stderr.strip()}")

@@ -1,0 +1,43 @@
+Print a command that works here: it named a path that isn't in this library.
+
+--- a/seo/scripts/google_auth.py
++++ b/seo/scripts/google_auth.py
+@@ -27,6 +27,8 @@
+ import time
+ from typing import Optional
+ 
++from runtime import launcher_command
++
+ CONFIG_PATH = os.path.expanduser("~/.config/claude-seo/google-api.json")
+ TOKEN_PATH = os.path.expanduser("~/.config/claude-seo/oauth-token.json")
+ 
+@@ -643,7 +645,9 @@
+         print("\nAuthentication failed or timed out.", file=sys.stderr)
+         print("If the browser showed 'localhost refused to connect', copy the full URL")
+         print(f"from the browser address bar within {SIGNIN_PENDING_MAX_AGE // 60} minutes and run:")
+-        print(f"  python scripts/google_auth.py --exchange --creds {creds_path} --code 'THE_FULL_URL'")
++        creds_path = os.path.abspath(creds_path)
++        command = launcher_command("run", "google_auth.py", "--exchange", "--creds", creds_path, "--code")
++        print(f'  {command} "THE_FULL_URL"')
+         sys.exit(1)
+ 
+     # Exchange code for tokens
+@@ -843,7 +847,8 @@
+             elif not sa_path:
+                 result["error"] = (
+                     "No OAuth token or service account found. Either:\n"
+-                    "         1. Run: python scripts/google_auth.py --auth --creds /path/to/client_secret.json\n"
++                    f"         1. Run: {launcher_command('run', 'google_auth.py', '--auth', '--creds')} "
++                    "/path/to/client_secret.json\n"
+                     f"         2. Or add 'service_account_path' to {CONFIG_PATH}"
+                 )
+             else:
+@@ -1010,7 +1015,7 @@
+    }
+ 
+ 7. VERIFY
+-   python scripts/google_auth.py --check
++   """ + launcher_command("run", "google_auth.py", "--check") + """
+ 
+ ENVIRONMENT VARIABLE ALTERNATIVES:
+    GOOGLE_API_KEY              - API key

@@ -94,8 +94,8 @@ Output summary:
 
 ## Skills Used
 
-- `brand` - Brand context extraction and sync
-- `design-system` - Token generation
+- `uupm-brand` - Brand context extraction and sync
+- `uupm-design-system` - Token generation
 
 ## Examples
 

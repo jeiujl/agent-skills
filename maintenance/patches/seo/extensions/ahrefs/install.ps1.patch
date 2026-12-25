@@ -1,0 +1,107 @@
+Finds the skills folder from its own location and the settings file through CLAUDE_CONFIG_DIR, checks for the skill before it asks for the key, reads settings files as UTF-8, starts npx servers through cmd, and no longer names files that aren't in this library. Saves the token as API_KEY, the only name the server reads. Downloads the server without starting it: with --help it ran forever.
+
+--- a/seo/extensions/ahrefs/install.ps1
++++ b/seo/extensions/ahrefs/install.ps1
+@@ -13,49 +13,68 @@
+ 
+ if (-not (Test-Cmd npx)) { throw "Node 18+ / npx is required." }
+ 
+-$SkillDir = Join-Path $HOME ".claude/skills"
++$SourceDir = Split-Path -Parent $MyInvocation.MyCommand.Path
++# This script sits in <skills folder>\seo\extensions\ahrefs.
++$SkillDir = [System.IO.Path]::GetFullPath((Join-Path $SourceDir "../../.."))
+ # MCP servers live in ~/.claude.json (the file `claude mcp add` writes).
+ # NOT ~/.claude/settings.json - `mcpServers` is not a key Claude Code reads
+ # there, so entries written to settings.json silently never load.
+-$McpConfigJson = Join-Path $HOME ".claude.json"
++# With CLAUDE_CONFIG_DIR set, Claude Code keeps the file in that folder.
++$McpConfigJson = Join-Path $(if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { $HOME }) ".claude.json"
+ 
+-if (-not (Test-Path (Join-Path $SkillDir "seo"))) {
+-    throw "claude-seo base plugin not installed."
+-}
++$SkillTarget = Join-Path $SkillDir "seo-ahrefs"
++if (-not (Test-Path (Join-Path $SkillTarget "SKILL.md"))) { throw "Add the seo-ahrefs skill first (in the agent-skills folder): .\install.ps1 -Add seo-ahrefs" }
++Write-Host "[OK] Found skill: $SkillTarget"
++if ($Host.Name -eq "ConsoleHost" -and [Console]::IsInputRedirected) { throw "This script asks for your token. Run it yourself in a PowerShell window." }
++Write-Host "This connects Claude Code. For Codex, follow the Codex section in"
++Write-Host "  $SourceDir\docs\AHREFS-SETUP.md"
+ 
+ $Token = Read-Host "Ahrefs API token" -AsSecureString
+ $Plain = [System.Net.NetworkCredential]::new("", $Token).Password
+ if (-not $Plain) { throw "No token provided." }
+ 
+-$SourceDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+-$SkillTarget = Join-Path $SkillDir "seo-ahrefs"
+-New-Item -ItemType Directory -Path $SkillTarget -Force | Out-Null
+-if (-not (Test-Path (Join-Path $SkillTarget "SKILL.md"))) { throw "Add the seo-ahrefs skill first (in the agent-skills folder): .\install.ps1 -Add seo-ahrefs" }
+-Write-Host "[OK] Installed skill: $SkillTarget"
+-
+-# Pre-warm.
+-& npx --yes --package=@ahrefs/mcp@0.0.11 mcp --help *> $null
+-
+-# Merge ~/.claude.json.
+-$settingsContent = if (Test-Path $McpConfigJson) { Get-Content $McpConfigJson -Raw | ConvertFrom-Json } else { [pscustomobject]@{} }
+-if (-not $settingsContent.mcpServers) { $settingsContent | Add-Member -NotePropertyName mcpServers -NotePropertyValue ([pscustomobject]@{}) -Force }
+-$settingsContent.mcpServers | Add-Member -NotePropertyName 'ahrefs' -NotePropertyValue @{
+-    command = 'npx'
+-    args = @('--yes', '--package=@ahrefs/mcp@0.0.11', 'mcp')
+-    env = @{ AHREFS_API_TOKEN = $Plain }
+-} -Force
+-# Write atomically: stage to a temp file in the same directory, then swap
+-# it into place, so a crash mid-write never leaves ~/.claude.json truncated
+-# or half-written (it is shared with Claude Code and other installers).
+-# -Depth 100 (not the ConvertTo-Json default of 2) so an existing
+-# ~/.claude.json with deeply nested config round-trips intact.
+-$TempConfigJson = Join-Path (Split-Path -Parent $McpConfigJson) ".claude.json.$([guid]::NewGuid().ToString('N')).tmp"
+-$jsonText = $settingsContent | ConvertTo-Json -Depth 100
+-# Write without a byte-order mark: on Windows PowerShell 5.1, Set-Content -Encoding UTF8
+-# emits a BOM and Node's JSON.parse rejects it, which would make ~/.claude.json unreadable.
+-[System.IO.File]::WriteAllText($TempConfigJson, $jsonText, (New-Object System.Text.UTF8Encoding $false))
+-Move-Item -Path $TempConfigJson -Destination $McpConfigJson -Force
+-Write-Host "Wrote mcpServers.ahrefs to $McpConfigJson"
++# Merge ~/.claude.json with Node, which reads and writes it the way Claude Code
++# does. ConvertFrom-Json would change other settings: Windows PowerShell 5.1
++# garbles non-English text, and it stops when two project paths differ only in
++# upper and lower case (C:/ and c:/), which is common in this file.
++$js = @'
++const fs = require('fs'), path = require('path');
++const file = process.argv[2];
++let data = {};
++if (fs.existsSync(file)) {
++  try { data = JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '')); }
++  catch (e) { console.error('x ' + file + ' is not valid JSON. Nothing was changed; fix it and rerun.'); process.exit(1); }
++}
++data.mcpServers = data.mcpServers || {};
++data.mcpServers['ahrefs'] = {
++  command: 'cmd',  // Claude Code asks for this wrapper around npx on Windows
++  args: ['/c', 'npx', '--yes', '--package=@ahrefs/mcp@0.0.11', 'mcp'],
++  env: { API_KEY: process.env.CLAUDE_SEO_SECRET }  // the name @ahrefs/mcp reads
++};
++// Write to a temp file and swap it in, so a crash never leaves a half-written file.
++const tmp = file + '.' + process.pid + '.tmp';
++try {
++  fs.mkdirSync(path.dirname(file), { recursive: true });
++  fs.writeFileSync(tmp, JSON.stringify(data, null, 2), { mode: 0o600 });
++  fs.renameSync(tmp, file);
++} catch (e) { fs.rmSync(tmp, { force: true }); console.error('x ' + e.message); process.exit(1); }
++'@
++$env:CLAUDE_SEO_SECRET = $Plain
++try {
++    $js | node - $McpConfigJson
++    # A native command's non-zero exit does not throw, even with Stop.
++    if ($LASTEXITCODE -ne 0) { throw "Nothing was saved (node exited $LASTEXITCODE). See the message above." }
++} finally { Remove-Item Env:CLAUDE_SEO_SECRET -ErrorAction SilentlyContinue }
++Write-Host "[OK] Wrote mcpServers.ahrefs to $McpConfigJson"
++
++# Pre-warm. Not with `mcp --help`: that starts the server, which waits for input
++# forever. Continue: with Stop, 5.1 ends the script when npx prints a warning.
++Write-Host "Pre-downloading @ahrefs/mcp (your token is already saved)..."
++$ErrorActionPreference = "Continue"
++& npx --yes --package=@ahrefs/mcp@0.0.11 -- node -e 0 *> $null
++if ($LASTEXITCODE -ne 0) { Write-Host "! The download failed. Claude Code tries again when it starts the server." }
+ 
+ Write-Host ""
+ Write-Host "Done. Open a new Claude Code session and run /seo ahrefs metrics <url>."
++Write-Host "Check that the server starts (a wrong token only shows on the first request):"
++Write-Host "  claude mcp list"

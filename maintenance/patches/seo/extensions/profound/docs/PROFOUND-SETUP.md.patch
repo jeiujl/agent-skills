@@ -1,0 +1,50 @@
+Commands and paths that work in this library, how to remove the connection, and how to set it up for Codex.
+
+--- a/seo/extensions/profound/docs/PROFOUND-SETUP.md
++++ b/seo/extensions/profound/docs/PROFOUND-SETUP.md
+@@ -1,19 +1,27 @@
+ # Profound extension setup
+ 
+ > **In this library** the `seo-profound` skill is already installed, so its setup script only asks for your key and connects the service. Run it yourself, in your own terminal:
+-> `bash ~/.claude/skills/seo/extensions/profound/install.sh` (Windows PowerShell: `powershell -ExecutionPolicy Bypass -File "$HOME\.claude\skills\seo\extensions\profound\install.ps1"`). There is no uninstall script here: remove the server with `claude mcp remove`, and the skill with this library's installer.
++> `bash ~/.claude/skills/seo/extensions/profound/install.sh` (Windows PowerShell: `powershell -ExecutionPolicy Bypass -File "$HOME\.claude\skills\seo\extensions\profound\install.ps1"`). If you added the skills for Codex only, they are in `~/.agents/skills` instead of `~/.claude/skills`: change that part of the commands on this page. There is no uninstall script here: delete `PROFOUND_API_KEY` from the `env` part of `~/.claude/settings.json`, and remove the skill with this library's installer.
+ 
+ Profound (https://tryprofound.com) tracks brand mentions across LLMs as
+ a time-series: the complement to SE Ranking's on-demand sampling.
+ 
+ ## Install
+ 
+-```bash
+-./extensions/profound/install.sh        # Linux / macOS
+-.\extensions\profound\install.ps1       # Windows
++Run the command above. It stores `PROFOUND_API_KEY` in the `~/.claude/settings.json`
++env block, mode 0o600. Claude Code reads it when a new session starts.
++
++## Codex
++
++The setup script saves the key for Claude Code only. For Codex, add this to
++`~/.codex/config.toml` yourself, then restart Codex:
++
++```toml
++[shell_environment_policy.set]
++PROFOUND_API_KEY = "your-key"
+ ```
+ 
+-Stores `PROFOUND_API_KEY` in `~/.claude/settings.json` env block, mode 0o600.
++If that section is already there, add the line to it.
+ 
+ ## Verify
+ 
+@@ -21,12 +29,6 @@
+ /seo profound citations "Claude SEO"
+ ```
+ 
+-## Uninstall
+-
+-```bash
+-./extensions/profound/uninstall.sh
+-```
+-
+ ## When to use Profound vs. SE Ranking
+ 
+ | Use Profound | Use SE Ranking |

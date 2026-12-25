@@ -1,0 +1,136 @@
+Finds the skills folder from its own location, checks for the skill before it asks for the key, stops waiting for an answer after 10 minutes, and no longer names files that aren't in this library. Works before the SEO tools are set up, and says correctly which setting wins.
+
+--- a/seo/extensions/matomo/install.sh
++++ b/seo/extensions/matomo/install.sh
+@@ -11,83 +11,79 @@
+ set -euo pipefail
+ 
+ main() {
+-    SKILL_DIR="${HOME}/.claude/skills"
+-    AGENTS_DIR="${HOME}/.claude/agents"
++    SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" >/dev/null 2>&1 && pwd)"
++    # This script sits in <skills folder>/seo/extensions/matomo.
++    SKILL_DIR="$(cd "${SOURCE_DIR}/../../.." >/dev/null 2>&1 && pwd)"
+ 
+     echo "════════════════════════════════════════"
+     echo "║ Claude SEO - Matomo extension       ║"
+     echo "════════════════════════════════════════"
+ 
+     command -v python3 >/dev/null 2>&1 || { echo "✗ Python 3 required."; exit 1; }
+-    [ ! -d "${SKILL_DIR}/seo" ] && { echo "✗ claude-seo base not installed."; exit 1; }
+-
+-    SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" >/dev/null 2>&1 && pwd)"
+-    REPO_ROOT="$(cd "${SOURCE_DIR}/../.." >/dev/null 2>&1 && pwd)"
+-    MATOMO_AUTH="${REPO_ROOT}/scripts/matomo_auth.py"
++    [ -f "${SKILL_DIR}/seo-matomo/SKILL.md" ] || { echo "✗ Add the seo-matomo skill first (in the agent-skills folder): ./install.sh --add seo-matomo"; exit 1; }
++    echo "✓ Found skill: ${SKILL_DIR}/seo-matomo/SKILL.md"
++    echo "This works for both Claude Code and Codex."
+ 
+-    read -rp "Matomo instance URL (e.g. https://analytics.example.com): " MATOMO_URL
++    read -t 600 -rp "Matomo instance URL (e.g. https://analytics.example.com): " MATOMO_URL || MATOMO_URL=""
+     [ -z "${MATOMO_URL}" ] && { echo "✗ Matomo URL required."; exit 1; }
+ 
+-    # Every Matomo request goes through the SSRF guard, which refuses private
+-    # addresses unless they are named in CLAUDE_SEO_LOCAL_TARGETS. Tell the
+-    # user now, with the exact host:port, rather than at the first failed call.
+-    if [ -f "${MATOMO_AUTH}" ]; then
+-        HINT="$(python3 "${MATOMO_AUTH}" --local-target-hint "${MATOMO_URL}" 2>/dev/null || true)"
+-        if [ -n "${HINT}" ]; then
+-            echo
+-            echo "! ${MATOMO_URL} is on a private address."
+-            echo "  ${HINT}"
+-            echo
+-        fi
+-    fi
+-
+-    read -rsp "Matomo API token_auth (32-char hex): " MATOMO_TOKEN
++    read -t 600 -rsp "Matomo API token_auth (32-char hex): " MATOMO_TOKEN || MATOMO_TOKEN=""
+     echo
+     [ -z "${MATOMO_TOKEN}" ] && { echo "✗ Matomo token_auth required."; exit 1; }
+ 
+-    read -rp "Default site ID (idSite, optional, e.g. 1): " MATOMO_SITE_ID
++    read -t 600 -rp "Default site ID (idSite, optional, e.g. 1): " MATOMO_SITE_ID || MATOMO_SITE_ID=""
+     echo
+ 
+-    mkdir -p "${SKILL_DIR}/seo-matomo"
+-    [ -f "${SKILL_DIR}/seo-matomo/SKILL.md" ] || { echo "✗ Add the seo-matomo skill first (in the agent-skills folder): ./install.sh --add seo-matomo"; exit 1; }
+-    echo "✓ Found skill: ${SKILL_DIR}/seo-matomo/SKILL.md"
+-
+-
+     # Credentials go to ~/.config/claude-seo/matomo.json (0600, atomic), not
+     # into ~/.claude/settings.json: settings.json is a general-purpose config
+     # file that tooling reads, prints, and syncs, and an API token has no
+     # business in it. matomo_auth.py still falls back to the MATOMO_*
+     # environment variables, which stays the right choice on a shared machine.
+-    [ -f "${MATOMO_AUTH}" ] || { echo "✗ ${MATOMO_AUTH} not found."; exit 1; }
+-    CLAUDE_SEO_SECRET="${MATOMO_TOKEN}" python3 - "${MATOMO_AUTH}" "${MATOMO_URL}" "${MATOMO_SITE_ID}" <<'PY'
+-import importlib.util, os, sys
++    CLAUDE_SEO_SECRET="${MATOMO_TOKEN}" python3 - "${MATOMO_URL}" "${MATOMO_SITE_ID}" <<'PY'
++import ipaddress, json, os, socket, sys, tempfile
++from urllib.parse import urlsplit
+ 
++# Standard library only: this can run before the Python packages that
++# matomo_auth.py needs are there. Same file and keys as its save_config().
+ # PowerShell 5.1 drops an empty string argument to a native command, so the
+ # optional site ID may simply not arrive. Tolerate that rather than crashing
+ # the installer after the token has already been typed.
+-args = sys.argv[1:]
+-auth_path, url = args[0], args[1]
+-site = args[2] if len(args) > 2 else ""
+-token = os.environ["CLAUDE_SEO_SECRET"]  # environment, not argv (ps)
+-spec = importlib.util.spec_from_file_location("matomo_auth", auth_path)
+-matomo_auth = importlib.util.module_from_spec(spec)
+-sys.modules["matomo_auth"] = matomo_auth
+-spec.loader.exec_module(matomo_auth)
+-
+-matomo_auth.save_config({
+-    "matomo_url": url,
+-    "matomo_token": token,
+-    "matomo_site_id": site,
+-})
+-print("Wrote Matomo credentials to " + matomo_auth.CONFIG_PATH + " (0600)")
++url = sys.argv[1]
++site = sys.argv[2] if len(sys.argv) > 2 else ""
++data = {"matomo_url": url, "matomo_token": os.environ["CLAUDE_SEO_SECRET"],  # environment, not argv (ps)
++        "matomo_site_id": site}
++path = os.path.expanduser("~/.config/claude-seo/matomo.json")
++os.makedirs(os.path.dirname(path), exist_ok=True)
++fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".matomo.", suffix=".json")  # 0600
++try:
++    with os.fdopen(fd, "w") as fh:
++        json.dump({k: v for k, v in data.items() if v}, fh, indent=2)
++    os.replace(tmp, path)
++except BaseException:
++    os.unlink(tmp)
++    raise
++
++# Every Matomo request goes through the SSRF guard, which refuses private
++# addresses unless they are named in CLAUDE_SEO_LOCAL_TARGETS. Tell the
++# user now, with the exact host:port, rather than at the first failed call.
++try:
++    host, port = urlsplit(url).hostname or "", urlsplit(url).port
++    ips = [info[4][0] for info in socket.getaddrinfo(host, None, socket.AF_INET, socket.SOCK_STREAM)] if host else []
++except (OSError, ValueError):
++    ips = []
++if any(not ipaddress.ip_address(ip).is_global for ip in ips):
++    target = f"{host}:{port}" if port else host
++    print("! Your Matomo is on a private address, which the scripts refuse until you allow it.")
++    print("  Run this first, in the terminal where you run the check or start Claude Code or Codex:")
++    print(f"  export CLAUDE_SEO_LOCAL_TARGETS={target}")
+ PY
+ 
+     echo
+-    echo "Done. Verify with:"
+-    echo "  \"\${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo\" run matomo_auth.py --check"
+-    echo "  \"\${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo\" run matomo_report.py check --json"
++    echo "Done. Check it with (the first line installs the Python packages, once):"
++    echo "  \"${SKILL_DIR}/seo/scripts/claude-seo\" setup"
++    echo "  \"${SKILL_DIR}/seo/scripts/claude-seo\" run matomo_auth.py --check"
+     echo "Credentials live in ~/.config/claude-seo/matomo.json (0600)."
+-    echo "MATOMO_URL / MATOMO_API_TOKEN / MATOMO_SITE_ID still override the file."
+-    echo "Full docs: extensions/matomo/docs/MATOMO-SETUP.md"
++    echo "MATOMO_URL / MATOMO_API_TOKEN / MATOMO_SITE_ID fill in what the file leaves out."
++    echo "Full docs: ${SOURCE_DIR}/docs/MATOMO-SETUP.md"
+ }
+ main "$@"
+\ No newline at end of file

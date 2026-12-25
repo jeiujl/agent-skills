@@ -5,6 +5,8 @@ description: "Generates Claude Code skills from the Trail of Bits Testing Handbo
 
 # Testing Handbook Skill Generator
 
+`scripts/validate-skills.py` is in this skill's folder. Run it with `--skills-dir <folder>`, the folder that holds the skills you generated. `plugins/testing-handbook-skills/` below means the Trail of Bits skills repository; without it, write to a folder the user picks.
+
 Generate and maintain Claude Code skills from the Trail of Bits Testing Handbook.
 
 ## When to Use

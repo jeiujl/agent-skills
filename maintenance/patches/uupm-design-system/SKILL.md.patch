@@ -1,0 +1,34 @@
+It named an example and a CSS file that aren't in the project.
+
+--- a/uupm-design-system/SKILL.md
++++ b/uupm-design-system/SKILL.md
+@@ -120,7 +120,6 @@
+ | `docs/brand-guidelines.md` | Brand identity, voice, colors |
+ | `assets/design-tokens.json` | Token definitions (primitive→semantic→component) |
+ | `assets/design-tokens.css` | CSS variables (import in slides) |
+-| `assets/css/slide-animations.css` | CSS animation library |
+ 
+ ### Slide Search (BM25)
+ 
+@@ -162,7 +161,7 @@
+    b. Query slide-typography.csv → type scale
+    c. Query slide-color-logic.csv → color treatment
+    d. Query slide-backgrounds.csv → image if needed
+-   e. Apply animation class from slide-animations.css
++   e. Apply the animation class that search-slides.py --context names, and write its CSS in the slide
+         ↓
+ 4. Generate HTML with design tokens
+         ↓
+@@ -225,12 +224,6 @@
+ font-family: 'Space Grotesk';
+ ```
+ 
+-### Reference Implementation
+-
+-Working example with all features:
+-```
+-assets/designs/slides/claudekit-pitch-251223.html
+-```
+ 
+ ### Command
+ 

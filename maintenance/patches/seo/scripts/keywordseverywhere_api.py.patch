@@ -1,0 +1,22 @@
+Print a command that works here: it named a path that isn't in this library.
+
+--- a/seo/scripts/keywordseverywhere_api.py
++++ b/seo/scripts/keywordseverywhere_api.py
+@@ -36,6 +36,7 @@
+ sys.path.insert(0, _SCRIPTS_DIR)
+ try:
+     from backlinks_auth import get_keywordseverywhere_api_key
++    from runtime import launcher_command
+     from url_safety import (
+         URLSafetyError,
+         normalize_hostname,
+@@ -252,7 +253,8 @@
+         result = {
+             "status": "error",
+             "data": None,
+-            "error": "No Keywords Everywhere API key configured. Run: python scripts/backlinks_auth.py --setup",
++            "error": "No Keywords Everywhere API key configured. Run: "
++                     + launcher_command("run", "backlinks_auth.py", "--setup"),
+             "metadata": {"source": "keywordseverywhere"},
+         }
+         print(json.dumps(result, indent=2) if args.json else f"Error: {result['error']}", file=sys.stderr)

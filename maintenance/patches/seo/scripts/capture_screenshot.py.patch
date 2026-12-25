@@ -1,0 +1,27 @@
+Exit 1 when a capture failed, and make file names Windows accepts.
+
+--- a/seo/scripts/capture_screenshot.py
++++ b/seo/scripts/capture_screenshot.py
+@@ -206,9 +206,10 @@
+         sys.exit(1)
+ 
+     # Generate filename from URL
+-    base_name = parsed_url.netloc.replace(".", "_")
++    base_name = parsed_url.netloc.replace(".", "_").replace(":", "_")
+ 
+     viewports = VIEWPORTS.keys() if args.all else [args.viewport]
++    failed = False
+ 
+     for viewport in viewports:
+         filename = f"{base_name}_{viewport}.png"
+@@ -227,6 +228,10 @@
+             print(f"  ✓ Saved to {output_path}")
+         else:
+             print(f"  ✗ Failed: {result['error']}")
++            failed = True
++
++    if failed:
++        sys.exit(1)
+ 
+ 
+ if __name__ == "__main__":

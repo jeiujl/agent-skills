@@ -1,0 +1,31 @@
+Read and write text as UTF-8: Windows would use its own code page.
+
+--- a/patching-bugs/scripts/terminal.py
++++ b/patching-bugs/scripts/terminal.py
+@@ -43,7 +43,7 @@
+         raise CoverageGap(f"{step} {case['check_id']}: evidence is not retained in that step")
+     exit_path, stdout_path = paths["exit"], paths["stdout"]
+     assert exit_path is not None and stdout_path is not None
+-    status = json.loads(exit_path.read_text())
++    status = json.loads(exit_path.read_text(encoding="utf-8"))
+     if (
+         not isinstance(status, dict)
+         or type(status.get("exit_code")) is not int
+@@ -92,7 +92,7 @@
+ 
+ def _case_receipts(run_dir: Path, step: str, case: dict, artifact: str | None) -> dict | None:
+     """Link only a unique, passing case observation in this step's retained receipts."""
+-    manifest = json.loads((run_dir / step / "manifest.json").read_text())["files"]
++    manifest = json.loads((run_dir / step / "manifest.json").read_text(encoding="utf-8"))["files"]
+     matches = []
+     for name in sorted(manifest):
+         if not name.startswith("receipts/") or not name.endswith(".stdout"):
+@@ -138,7 +138,7 @@
+                 {"check_id": case["check_id"], "reproduce": source, "validate": independent}
+             )
+     report_input["baseline_checks"] = links
+-    path.write_text(json.dumps(report_input, indent=2) + "\n")
++    path.write_text(json.dumps(report_input, indent=2) + "\n", encoding="utf-8")
+ 
+ 
+ def assess_baseline(run_dir: Path, scope: RepairScope, checks: list[dict]) -> RepairScope:

@@ -1,0 +1,22 @@
+Print a command that works here: it named a path that isn't in this library.
+
+--- a/seo/scripts/moz_api.py
++++ b/seo/scripts/moz_api.py
+@@ -34,6 +34,7 @@
+ try:
+     from backlinks_auth import get_moz_api_key
+     from google_auth import validate_url
++    from runtime import launcher_command
+ except ImportError:
+     print("Error: backlinks_auth.py and google_auth.py required in scripts/", file=sys.stderr)
+     sys.exit(1)
+@@ -393,7 +394,8 @@
+         result = {
+             "status": "error",
+             "data": None,
+-            "error": "No Moz API key configured. Run: python scripts/backlinks_auth.py --setup",
++            "error": "No Moz API key configured. Run: "
++                     + launcher_command("run", "backlinks_auth.py", "--setup"),
+             "metadata": {"source": "moz"},
+         }
+         if args.json:

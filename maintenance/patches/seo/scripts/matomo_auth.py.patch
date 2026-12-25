@@ -1,0 +1,38 @@
+Print a command that works here: it named a path that isn't in this library.
+
+--- a/seo/scripts/matomo_auth.py
++++ b/seo/scripts/matomo_auth.py
+@@ -35,7 +35,8 @@
+ if _SCRIPTS_DIR not in sys.path:
+     sys.path.insert(0, _SCRIPTS_DIR)
+ 
+-from url_safety import (  # noqa: E402  (path bootstrap must run first)
++from runtime import launcher_command  # noqa: E402  (path bootstrap must run first)
++from url_safety import (  # noqa: E402
+     URLSafetyError,
+     is_safe_ip,
+     safe_requests_session,
+@@ -249,7 +250,7 @@
+         f"{LOCAL_TARGETS_ENV} allowlist, for example "
+         f"{LOCAL_TARGETS_ENV}={target}. The allowlist is consulted only for this "
+         f"first, top-level URL; redirects and subresources stay fail-closed, and "
+-        f"cloud metadata addresses are refused even when listed. See SECURITY.md."
++        f"cloud metadata addresses are refused even when listed."
+     )
+ 
+ 
+@@ -558,11 +559,11 @@
+   Entries are host or host:port, comma-separated, matched exactly. The
+   allowlist is consulted only for the top-level instance URL; redirects and
+   subresources stay fail-closed, and cloud metadata addresses are refused even
+-  when listed. See SECURITY.md.
++  when listed.
+ 
+ VERIFY CONFIGURATION:
+-  "${{CLAUDE_PLUGIN_ROOT}}/scripts/claude-seo" run matomo_auth.py --check
+-  "${{CLAUDE_PLUGIN_ROOT}}/scripts/claude-seo" run matomo_auth.py --tier
++  {launcher_command("run", "matomo_auth.py", "--check")}
++  {launcher_command("run", "matomo_auth.py", "--tier")}
+ """)
+ 
+ 

@@ -219,7 +219,7 @@
   "path": "skills/ads-generate",
   "original": "ads-generate",
   "desc": "Generate paid-ad image assets from a validated creative brief and brand profile using an explicitly configured image provider.",
-  "needs": "",
+  "needs": "an image service with a key or credits",
   "scripts": false,
   "core": false
  },
@@ -247,7 +247,7 @@
   "path": "skills/ads-landing",
   "original": "ads-landing",
   "desc": "Audit paid-ad landing pages for message match, mobile experience, performance, accessibility, trust, forms, consent, tracking, security, and conversion friction.",
-  "needs": "",
+  "needs": "Python 3 + requests (page fetcher)",
   "scripts": false,
   "core": false
  },
@@ -359,7 +359,7 @@
   "path": "skills/ads-photoshoot",
   "original": "ads-photoshoot",
   "desc": "Generate rights-cleared paid-ad product photography variants from an authorized source image and validated brand profile.",
-  "needs": "",
+  "needs": "an image service with a key or credits",
   "scripts": false,
   "core": false
  },
@@ -457,7 +457,7 @@
   "path": "skills/ads-setup",
   "original": "ads-setup",
   "desc": "Set up a paid-media client, account, data-source, privacy, and mutation-guardrail profile for Claude Ads.",
-  "needs": "optional ad-platform API tokens",
+  "needs": "Python 3.11+; optional ad-platform API tokens",
   "scripts": false,
   "core": false
  },
@@ -555,7 +555,7 @@
   "path": "skills/agent-browser",
   "original": "agent-browser",
   "desc": "Browser automation CLI for AI agents.",
-  "needs": "npm i -g agent-browser",
+  "needs": "agent-browser CLI (`npm i -g agent-browser && agent-browser install`)",
   "scripts": false,
   "core": true
  },
@@ -608,7 +608,7 @@
   "source": "zubair-trabzada/ai-ads-claude",
   "license": "MIT",
   "commit": "d1df3f544249191cbc600c8301e2b9d5ddd121c8",
-  "path": "library/ai-ads-strategist",
+  "path": ".",
   "original": "ads (+ 14 sub-skills, 5 agents)",
   "desc": "Full paid-ads strategy from one URL: 5 parallel agents score ad readiness and build personas, copy, funnel, budget and a PDF report. 15 commands in one skill.",
   "needs": "Python 3 + reportlab (PDF report only)",
@@ -667,7 +667,7 @@
   "path": "",
   "original": "anatomy",
   "desc": "Build crafted, highly detailed, interactive isometric SVG figures that explain a technical idea as a real physical object (a test rig, a dial gauge, a cabinet of drawers, a plotter",
-  "needs": "",
+  "needs": "Node.js 20.10+ and Chrome",
   "scripts": true,
   "core": false
  },
@@ -1073,7 +1073,7 @@
   "path": "skills/browser-qa",
   "original": "browser-qa",
   "desc": "Run automated post-deploy UI verification with a browser automation MCP (claude-in-chrome, Playwright, or Puppeteer): console-error and Core Web Vitals smoke checks, form and auth-",
-  "needs": "",
+  "needs": "a browser the agent can control (Claude in Chrome or Playwright)",
   "scripts": false,
   "core": false
  },
@@ -1087,7 +1087,7 @@
   "path": "skills/browser-testing-with-devtools",
   "original": "browser-testing-with-devtools",
   "desc": "Tests in real browsers via Chrome DevTools MCP.",
-  "needs": "",
+  "needs": "Chrome + Chrome DevTools MCP server (`npx chrome-devtools-mcp@latest`)",
   "scripts": false,
   "core": false
  },
@@ -1255,7 +1255,7 @@
   "path": "skills/caveman-manage",
   "original": "caveman-manage",
   "desc": "Inspect Caveman Cloud's experiment lifecycle and block unsafe execution.",
-  "needs": "",
+  "needs": "Caveman account + signed-in CLI",
   "scripts": false,
   "core": false
  },
@@ -1269,7 +1269,7 @@
   "path": "skills/caveman-optimize",
   "original": "caveman-optimize",
   "desc": "Turn a Caveman optimization observation into an operator-chosen candidate with a paired baseline evaluation.",
-  "needs": "",
+  "needs": "Caveman account + signed-in CLI",
   "scripts": false,
   "core": false
  },
@@ -1297,7 +1297,7 @@
   "path": "skills/caveman-setup",
   "original": "caveman-setup",
   "desc": "Wire a repository through the Caveman Cloud gateway so every LLM request is measured, with no behavior change.",
-  "needs": "optional provider API key",
+  "needs": "Caveman Cloud account (CAVE_API_KEY) + your AI provider's key",
   "scripts": false,
   "core": false
  },
@@ -1367,8 +1367,8 @@
   "path": "ads",
   "original": "ads",
   "desc": "Operate professional paid advertising across Google, Meta, YouTube, LinkedIn, TikTok, Microsoft, Apple, Amazon, Reddit, Pinterest, Snapchat, and X.",
-  "needs": "optional ad-platform API tokens",
-  "scripts": false,
+  "needs": "Python 3.11+; optional ad-platform API tokens",
+  "scripts": true,
   "core": false
  },
  {
@@ -1409,7 +1409,7 @@
   "path": "skills/seo-audit",
   "original": "seo-audit",
   "desc": "Run a full-site SEO audit and return a scored, prioritized report.",
-  "needs": "",
+  "needs": "Python 3.11+ (run the `seo` skill's setup once)",
   "scripts": false,
   "core": false
  },
@@ -1451,8 +1451,8 @@
   "path": "plugins/code-improver/skills/code-improver",
   "original": "code-improver",
   "desc": "Runs an autonomous review-and-fix improvement loop over any code target — a skill, plugin, module, or directory — using a reviewer the user names: any installed skill or agent.",
-  "needs": "",
-  "scripts": false,
+  "needs": "Claude Code (it runs a Claude Code workflow); uv",
+  "scripts": true,
   "core": false
  },
  {
@@ -1563,7 +1563,7 @@
   "path": "plugins/static-analysis/skills/codeql",
   "original": "codeql",
   "desc": "- Scans a codebase for security vulnerabilities using CodeQL's interprocedural data flow and taint tracking analysis.",
-  "needs": "",
+  "needs": "CodeQL CLI, jq, uv",
   "scripts": true,
   "core": false
  },
@@ -1913,7 +1913,7 @@
   "path": "skills/deep-research",
   "original": "deep-research",
   "desc": "Produce cited research reports from multiple web sources using firecrawl and exa MCP tools — plan sub-questions, search and deep-read sources, then synthesize findings with inline ",
-  "needs": "",
+  "needs": "optional Exa or Firecrawl MCP server",
   "scripts": false,
   "core": true
  },
@@ -1969,7 +1969,7 @@
   "path": "plugins/stitch-utilities/skills/design-md",
   "original": "design-md",
   "desc": "Analyze Stitch projects and synthesize a semantic design system into DESIGN.md files",
-  "needs": "",
+  "needs": "Google Stitch account + MCP server",
   "scripts": false,
   "core": false
  },
@@ -2025,7 +2025,7 @@
   "path": "plugins/devcontainer-setup/skills/devcontainer-setup",
   "original": "devcontainer-setup",
   "desc": "Creates devcontainers with Claude Code, language-specific tooling (Python/Node/Rust/Go), and persistent volumes.",
-  "needs": "",
+  "needs": "Docker + VS Code or the devcontainer CLI",
   "scripts": true,
   "core": false
  },
@@ -2081,7 +2081,7 @@
   "path": "plugins/trailmark/skills/diagramming-code",
   "original": "diagramming-code",
   "desc": "Generates Mermaid diagrams from Trailmark code graphs.",
-  "needs": "",
+  "needs": "uv (it downloads Trailmark)",
   "scripts": true,
   "core": false
  },
@@ -2193,7 +2193,7 @@
   "path": "skills/documentation-lookup",
   "original": "documentation-lookup",
   "desc": "Use up-to-date library and framework docs via Context7 MCP instead of training data.",
-  "needs": "",
+  "needs": "Context7 MCP server (https://mcp.context7.com/mcp; free)",
   "scripts": false,
   "core": false
  },
@@ -2291,7 +2291,7 @@
   "path": "skills/email-ops",
   "original": "email-ops",
   "desc": "Evidence-first mailbox triage, drafting, send verification, and sent-mail-safe follow-up workflow for ECC.",
-  "needs": "",
+  "needs": "a Gmail connector",
   "scripts": false,
   "core": false
  },
@@ -2404,7 +2404,7 @@
   "original": "executing-plans",
   "desc": "Use when executing an implementation plan in the current session as the implementer yourself — your human partner chose inline execution, or no subagent tool is available",
   "needs": "",
-  "scripts": false,
+  "scripts": true,
   "core": true
  },
  {
@@ -2655,7 +2655,7 @@
   "path": "skills/github-ops",
   "original": "github-ops",
   "desc": "GitHub repository operations, automation, and management.",
-  "needs": "",
+  "needs": "GitHub CLI (gh), signed in",
   "scripts": false,
   "core": false
  },
@@ -2697,7 +2697,7 @@
   "path": "skills/google-workspace-ops",
   "original": "google-workspace-ops",
   "desc": "Operate across Google Drive, Docs, Sheets, and Slides as one workflow surface for plans, trackers, decks, and shared documents.",
-  "needs": "",
+  "needs": "a Google Drive connector",
   "scripts": false,
   "core": false
  },
@@ -3425,7 +3425,7 @@
   "path": "skills/seo",
   "original": "seo",
   "desc": "Free Google Search Console MCP server and CLI for AI agents.",
-  "needs": "Search Console MCP server",
+  "needs": "Node; `npx seo login` for your Search Console data",
   "scripts": false,
   "core": false
  },
@@ -3453,7 +3453,7 @@
   "path": "skills/image",
   "original": "image",
   "desc": "When the user wants to create, generate, edit, or optimize images for marketing — blog heroes, social graphics, product mockups, profile banners, listing visuals, or brand assets.",
-  "needs": "",
+  "needs": "a key for one image service, or an image connector",
   "scripts": false,
   "core": false
  },
@@ -3691,7 +3691,7 @@
   "path": "skills/lead-intelligence",
   "original": "lead-intelligence",
   "desc": "AI-native lead intelligence and outreach pipeline.",
-  "needs": "APOLLO_API_KEY, EXA_API_KEY",
+  "needs": "APOLLO_API_KEY, EXA_API_KEY; X developer keys for the X part",
   "scripts": false,
   "core": false
  },
@@ -3985,7 +3985,7 @@
   "path": "plugins/modern-python/skills/modern-python",
   "original": "modern-python",
   "desc": "Configures Python projects with modern tooling (uv, ruff, ty).",
-  "needs": "",
+  "needs": "uv",
   "scripts": false,
   "core": false
  },
@@ -4041,7 +4041,7 @@
   "path": "plugins/mutation-testing/skills/mutation-testing",
   "original": "mutation-testing",
   "desc": "Configures mewt or muton campaigns, analyzes surviving mutants, and investigates bugs exposed by testing gaps.",
-  "needs": "",
+  "needs": "mewt or muton CLI",
   "scripts": false,
   "core": false
  },
@@ -4055,7 +4055,7 @@
   "path": "skills/n8n-agents",
   "original": "n8n-agents",
   "desc": "Design n8n AI agents the right way.",
-  "needs": "n8n-mcp server (N8N_API_KEY)",
+  "needs": "n8n-mcp server; your n8n address and N8N_API_KEY",
   "scripts": false,
   "core": false
  },
@@ -4153,7 +4153,7 @@
   "path": "skills/n8n-mcp-tools-expert",
   "original": "n8n-mcp-tools-expert",
   "desc": "Expert guide for using n8n-mcp MCP tools effectively.",
-  "needs": "n8n-mcp server (N8N_API_KEY)",
+  "needs": "n8n-mcp server (free; N8N_API_KEY only for your own workflows)",
   "scripts": false,
   "core": false
  },
@@ -4167,7 +4167,7 @@
   "path": "skills/n8n-multi-instance",
   "original": "n8n-multi-instance",
   "desc": "Use when an n8n-mcp account targets more than one n8n instance — i.e.",
-  "needs": "",
+  "needs": "n8n-mcp connected to two or more n8n servers",
   "scripts": false,
   "core": false
  },
@@ -4181,7 +4181,7 @@
   "path": "skills/n8n-node-configuration",
   "original": "n8n-node-configuration",
   "desc": "Operation-aware node configuration guidance.",
-  "needs": "n8n-mcp server (N8N_API_KEY)",
+  "needs": "n8n-mcp server (free; no key for lookups)",
   "scripts": false,
   "core": false
  },
@@ -4195,7 +4195,7 @@
   "path": "skills/n8n-self-hosting",
   "original": "n8n-self-hosting",
   "desc": "Deploy a production self-hosted n8n end-to-end to a fresh Linux VM over SSH, using Docker Compose behind a Caddy reverse proxy with automatic HTTPS.",
-  "needs": "",
+  "needs": "a Linux server with SSH and a domain",
   "scripts": true,
   "core": false
  },
@@ -4223,7 +4223,7 @@
   "path": "skills/n8n-validation-expert",
   "original": "n8n-validation-expert",
   "desc": "Interpret validation errors and guide fixing them.",
-  "needs": "n8n-mcp server (N8N_API_KEY)",
+  "needs": "n8n-mcp server (free; no key for pasted workflows)",
   "scripts": false,
   "core": false
  },
@@ -4321,8 +4321,8 @@
   "path": "plugins/patching-bugs/skills/patching-bugs",
   "original": "patching-bugs",
   "desc": "Use when a known bug or falsifiable bug hypothesis in a local codebase needs a patch commit and reviewable proof report.",
-  "needs": "",
-  "scripts": false,
+  "needs": "uv, or Python 3.13+; Mac, Linux or WSL for its regression hunt",
+  "scripts": true,
   "core": false
  },
  {
@@ -4573,7 +4573,7 @@
   "path": "plugins/code-improver/skills/pr-improver",
   "original": "pr-improver",
   "desc": "Runs an autonomous review-and-fix improvement loop over the current branch's changes until a PR review comes back clean, scoped mechanically to the directories the branch touched.",
-  "needs": "",
+  "needs": "Claude Code + the pr-review-toolkit plugin; uv",
   "scripts": false,
   "core": false
  },
@@ -4727,7 +4727,7 @@
   "path": "prisma-postgres-setup",
   "original": "prisma-postgres-setup",
   "desc": "Obtain or reuse a Prisma Postgres database and connect an application.",
-  "needs": "",
+  "needs": "optional free Prisma account (to keep the database)",
   "scripts": false,
   "core": false
  },
@@ -4937,7 +4937,7 @@
   "path": "skills/qa",
   "original": "qa",
   "desc": "QA-test a website or web app and return a 1-5 quality score (5 = flawless, 1 = broken) with evidence.",
-  "needs": "uv + browser-use (it offers to install uv)",
+  "needs": "Browser Use Cloud account + key; uv",
   "scripts": false,
   "core": false
  },
@@ -5077,7 +5077,7 @@
   "path": "plugins/stitch-build/skills/remotion",
   "original": "remotion",
   "desc": "Generate walkthrough videos from Stitch projects using Remotion with smooth transitions, zooming, and text overlays",
-  "needs": "",
+  "needs": "Google Stitch account + MCP server; Node",
   "scripts": true,
   "core": false
  },
@@ -5253,14 +5253,14 @@
   "name": "repo-scan",
   "kind": "library",
   "category": "workflow",
-  "source": "affaan-m/ecc",
+  "source": "haibindev/repo-scan",
   "license": "MIT",
-  "commit": "90606c8315ee09cafc303515c5f33024db6b9882",
-  "path": "skills/repo-scan",
+  "commit": "2742664ebcad1450c208eda0ae45d3c17fad5dd8",
+  "path": ".",
   "original": "repo-scan",
-  "desc": "Bootstrap pointer that installs the external repo-scan skill from a pinned, reviewable commit.",
-  "needs": "",
-  "scripts": false,
+  "desc": "Audits a codebase across C/C++, Java/Android, iOS and web in one pass: how much code is really yours, what is third-party or dead weight, and a verdict for every module (keep, merge, rebuild, retire).",
+  "needs": "Python 3",
+  "scripts": true,
   "core": false
  },
  {
@@ -5273,7 +5273,7 @@
   "path": "plugins/patching-bugs/skills/reproduce-bug",
   "original": "reproduce-bug",
   "desc": "Use when a named runtime or compiler bug in a local repository needs independent reproduction.",
-  "needs": "",
+  "needs": "uv, or Python 3.13+",
   "scripts": false,
   "core": false
  },
@@ -5525,7 +5525,7 @@
   "path": "plugins/second-opinion/skills/second-opinion",
   "original": "second-opinion",
   "desc": "Gets independent code reviews from Codex or Antigravity for uncommitted changes, branch diffs, and commits.",
-  "needs": "",
+  "needs": "Codex CLI or Antigravity CLI, signed in",
   "scripts": false,
   "core": false
  },
@@ -5595,7 +5595,7 @@
   "path": "skills/security-scan",
   "original": "security-scan",
   "desc": "Scan your Claude Code configuration (.claude/ directory) for security vulnerabilities, misconfigurations, and injection risks using AgentShield.",
-  "needs": "",
+  "needs": "Node.js",
   "scripts": false,
   "core": false
  },
@@ -5609,7 +5609,7 @@
   "path": "plugins/static-analysis/skills/semgrep",
   "original": "semgrep",
   "desc": "- Runs a Semgrep security scan over a codebase: detects languages, selects rulesets, presents the plan for explicit approval, then runs every approved ruleset through scripts/run-s",
-  "needs": "",
+  "needs": "Semgrep CLI, uv",
   "scripts": true,
   "core": false
  },
@@ -5623,7 +5623,7 @@
   "path": "plugins/semgrep-rule-creator/skills/semgrep-rule-creator",
   "original": "semgrep-rule-creator",
   "desc": "Creates custom Semgrep rules for detecting security vulnerabilities, bug patterns, and code patterns.",
-  "needs": "",
+  "needs": "Semgrep CLI",
   "scripts": false,
   "core": false
  },
@@ -5637,8 +5637,8 @@
   "path": "skills/seo",
   "original": "seo",
   "desc": "Comprehensive SEO analysis for any website or business type.",
-  "needs": "",
-  "scripts": false,
+  "needs": "Python 3.11+ (run its setup once); Pango for PDF reports",
+  "scripts": true,
   "core": false
  },
  {
@@ -5651,7 +5651,7 @@
   "path": "skills/seo-agentic",
   "original": "seo-agentic",
   "desc": "Audit and fix agent readiness: the Lighthouse Agentic Browsing fraction, accessibility tree for agents, robots.txt and Content-Signal for AI agents, WAF treatment of agent traffic,",
-  "needs": "",
+  "needs": "Python 3.11+ (`seo` setup); optional free Google key",
   "scripts": false,
   "core": false
  },
@@ -5665,7 +5665,7 @@
   "path": "extensions/ahrefs/skills/seo-ahrefs",
   "original": "seo-ahrefs",
   "desc": "Ahrefs API analyst (extension).",
-  "needs": "",
+  "needs": "Ahrefs paid plan + MCP server",
   "scripts": false,
   "core": false
  },
@@ -5693,7 +5693,7 @@
   "path": "skills/seo-backlinks",
   "original": "seo-backlinks",
   "desc": "Analyze a site's backlink profile, anchors, toxic signals, competitors, gaps, and disavow candidates.",
-  "needs": "",
+  "needs": "Python 3.11+ (`seo` setup); free Moz API key; optional DataForSEO credit",
   "scripts": false,
   "core": false
  },
@@ -5707,7 +5707,7 @@
   "path": "extensions/bing-webmaster/skills/seo-bing",
   "original": "seo-bing",
   "desc": "Bing Webmaster Tools + IndexNow extension.",
-  "needs": "BING_WEBMASTER_API_KEY, INDEXNOW_KEY",
+  "needs": "BING_WEBMASTER_API_KEY; INDEXNOW_KEY (you make it up)",
   "scripts": false,
   "core": false
  },
@@ -5721,7 +5721,7 @@
   "path": "skills/seo-cluster",
   "original": "seo-cluster",
   "desc": "Cluster keywords by SERP overlap and design hub-and-spoke content architecture with internal links.",
-  "needs": "",
+  "needs": "Python 3.11+ (`seo` setup)",
   "scripts": false,
   "core": false
  },
@@ -5749,7 +5749,7 @@
   "path": "skills/seo-content",
   "original": "seo-content",
   "desc": "Evaluate page content for usefulness, E-E-A-T, readability, thinness, and AI citation readiness, plus last-mile draft cleanup (AI-typical phrasing and invisible Unicode watermark c",
-  "needs": "",
+  "needs": "Python 3.11+ (`seo` setup)",
   "scripts": false,
   "core": false
  },
@@ -5777,7 +5777,7 @@
   "path": "skills/seo-dataforseo",
   "original": "seo-dataforseo",
   "desc": "Live SEO data via DataForSEO MCP server: SERP analysis, keyword research (volume, difficulty, intent, trends), backlink profiles, on-page analysis, competitor and content analysis,",
-  "needs": "",
+  "needs": "DataForSEO account with credit + MCP server",
   "scripts": false,
   "core": false
  },
@@ -5791,7 +5791,7 @@
   "path": "skills/seo-drift",
   "original": "seo-drift",
   "desc": "SEO drift monitoring: capture baselines of SEO-critical elements, detect changes, and track regressions over time.",
-  "needs": "",
+  "needs": "Python 3.11+ (`seo` setup)",
   "scripts": false,
   "core": false
  },
@@ -5805,7 +5805,7 @@
   "path": "skills/seo-ecommerce",
   "original": "seo-ecommerce",
   "desc": "Analyze ecommerce SEO across product pages, product schema, Shopping visibility, marketplace signals, and keyword gaps.",
-  "needs": "",
+  "needs": "Python 3.11+ (`seo` setup); optional DataForSEO credit",
   "scripts": false,
   "core": false
  },
@@ -5819,7 +5819,7 @@
   "path": "extensions/firecrawl/skills/seo-firecrawl",
   "original": "seo-firecrawl",
   "desc": "Full-site crawling, scraping, and site mapping via Firecrawl MCP.",
-  "needs": "FIRECRAWL_API_KEY",
+  "needs": "Firecrawl MCP server; free sign-in for whole-site crawls",
   "scripts": false,
   "core": false
  },
@@ -5833,7 +5833,7 @@
   "path": "skills/seo-flow",
   "original": "seo-flow",
   "desc": "FLOW framework integration: evidence-led SEO using the Find → Leverage → Optimize → Win loop.",
-  "needs": "",
+  "needs": "Python 3.11+ (`seo` setup; only to refresh its prompts)",
   "scripts": false,
   "core": false
  },
@@ -5847,7 +5847,7 @@
   "path": "skills/seo-geo",
   "original": "seo-geo",
   "desc": "Audit and improve content for AI Overviews and answer engines, including citability, entity clarity, crawler access, brand signals, and passage structure.",
-  "needs": "",
+  "needs": "Python 3.11+ (`seo` setup)",
   "scripts": false,
   "core": false
  },
@@ -5861,7 +5861,7 @@
   "path": "skills/seo-google",
   "original": "seo-google",
   "desc": "Google SEO APIs: Search Console (Search Analytics, URL Inspection, Sitemaps), PageSpeed Insights v5, CrUX field data with 25-week history, Indexing API v3, and GA4 organic traffic.",
-  "needs": "GOOGLE_API_KEY",
+  "needs": "Google API key; service account for Search Console and Analytics",
   "scripts": false,
   "core": false
  },
@@ -5875,7 +5875,7 @@
   "path": "skills/seo-hreflang",
   "original": "seo-hreflang",
   "desc": "Hreflang and international SEO audit, validation, and generation.",
-  "needs": "",
+  "needs": "Python 3.11+ (`seo` setup)",
   "scripts": false,
   "core": false
  },
@@ -5889,7 +5889,7 @@
   "path": "skills/seo-image-gen",
   "original": "seo-image-gen",
   "desc": "AI image generation for SEO assets: OG/social preview images, blog hero images, schema images, product photography, infographics.",
-  "needs": "",
+  "needs": "Google AI Studio key with billing + nanobanana MCP server",
   "scripts": false,
   "core": false
  },
@@ -5903,7 +5903,7 @@
   "path": "skills/seo-images",
   "original": "seo-images",
   "desc": "Image optimization analysis for SEO and performance.",
-  "needs": "",
+  "needs": "Python 3.11+ (`seo` setup)",
   "scripts": false,
   "core": false
  },
@@ -5931,7 +5931,7 @@
   "path": "skills/seo-maps",
   "original": "seo-maps",
   "desc": "Maps intelligence for local SEO: geo-grid rank tracking, GBP profile auditing via API, review intelligence across Google/Tripadvisor/Trustpilot, cross-platform NAP verification, co",
-  "needs": "",
+  "needs": "nothing for the basics; DataForSEO credit for rank grids",
   "scripts": false,
   "core": false
  },
@@ -5945,7 +5945,7 @@
   "path": "extensions/matomo/skills/seo-matomo",
   "original": "seo-matomo",
   "desc": "Matomo Reporting API extension.",
-  "needs": "MATOMO_API_TOKEN",
+  "needs": "your own Matomo site + MATOMO_API_TOKEN",
   "scripts": false,
   "core": false
  },
@@ -5959,7 +5959,7 @@
   "path": "skills/seo-page",
   "original": "seo-page",
   "desc": "Analyze one supplied URL across on-page, content, technical metadata, schema, images, and performance.",
-  "needs": "",
+  "needs": "Python 3.11+ (`seo` setup)",
   "scripts": false,
   "core": false
  },
@@ -5987,7 +5987,7 @@
   "path": "extensions/profound/skills/seo-profound",
   "original": "seo-profound",
   "desc": "Profound LLM citation tracker (extension).",
-  "needs": "PROFOUND_API_KEY",
+  "needs": "Profound Enterprise contract + API key",
   "scripts": false,
   "core": false
  },
@@ -6001,7 +6001,7 @@
   "path": "skills/seo-programmatic",
   "original": "seo-programmatic",
   "desc": "Programmatic SEO planning and analysis for pages generated at scale from data sources.",
-  "needs": "",
+  "needs": "Python 3.11+ (`seo` setup)",
   "scripts": false,
   "core": false
  },
@@ -6015,7 +6015,7 @@
   "path": "skills/seo-schema",
   "original": "seo-schema",
   "desc": "Detect, validate, or generate Schema.org JSON-LD for a supplied page or entity.",
-  "needs": "",
+  "needs": "Python 3.11+ (`seo` setup)",
   "scripts": false,
   "core": false
  },
@@ -6029,7 +6029,7 @@
   "path": "extensions/seranking/skills/seo-seranking",
   "original": "seo-seranking",
   "desc": "SE Ranking AI visibility analyst (extension).",
-  "needs": "SERANKING_API_KEY",
+  "needs": "SE Ranking account + SERANKING_API_KEY",
   "scripts": false,
   "core": false
  },
@@ -6043,7 +6043,7 @@
   "path": "skills/seo-sitemap",
   "original": "seo-sitemap",
   "desc": "Analyze existing XML sitemaps or generate new ones with industry templates.",
-  "needs": "",
+  "needs": "Python 3.11+ (`seo` setup)",
   "scripts": false,
   "core": false
  },
@@ -6057,7 +6057,7 @@
   "path": "skills/seo-sxo",
   "original": "seo-sxo",
   "desc": "Diagnose search-experience and intent mismatches using SERP page types, user stories, and persona scoring.",
-  "needs": "",
+  "needs": "Python 3.11+ (`seo` setup)",
   "scripts": false,
   "core": false
  },
@@ -6071,7 +6071,7 @@
   "path": "skills/seo-technical",
   "original": "seo-technical",
   "desc": "Audit technical SEO across crawlability, indexability, security, URLs, mobile, Core Web Vitals, rendering, structured data, and IndexNow.",
-  "needs": "",
+  "needs": "Python 3.11+ (`seo` setup)",
   "scripts": false,
   "core": false
  },
@@ -6085,7 +6085,7 @@
   "path": "extensions/unlighthouse/skills/seo-unlighthouse",
   "original": "seo-unlighthouse",
   "desc": "Multi-page Lighthouse audit via the MIT-licensed Unlighthouse CLI.",
-  "needs": "",
+  "needs": "Node 18+; Python 3.11+ (`seo` setup)",
   "scripts": false,
   "core": false
  },
@@ -6225,7 +6225,7 @@
   "path": "skills/skill-creator",
   "original": "skill-creator",
   "desc": "Create new skills, modify and improve existing skills, and measure skill performance.",
-  "needs": "",
+  "needs": "pip install pyyaml",
   "scripts": true,
   "core": true
  },
@@ -6239,7 +6239,7 @@
   "path": "plugins/code-improver/skills/skill-improver",
   "original": "skill-improver",
   "desc": "Runs an autonomous review-and-fix improvement loop over a Claude Code skill until a review comes back clean, with a cross-round findings ledger, escalation when fixes stop convergi",
-  "needs": "",
+  "needs": "Claude Code + the plugin-dev plugin; uv",
   "scripts": false,
   "core": false
  },
@@ -6253,7 +6253,7 @@
   "path": "skills/slack-gif-creator",
   "original": "slack-gif-creator",
   "desc": "Knowledge and utilities for creating animated GIFs optimized for Slack.",
-  "needs": "",
+  "needs": "pip install pillow imageio numpy",
   "scripts": true,
   "core": false
  },
@@ -6267,7 +6267,7 @@
   "path": "plugins/trailmark/skills/slicing-code-context",
   "original": "slicing-code-context",
   "desc": "Selects bounded, graph-informed source slices with Trailmark and delegates focused code analysis or patch-proposal work to a smaller subagent.",
-  "needs": "",
+  "needs": "uv (it downloads Trailmark)",
   "scripts": true,
   "core": false
  },
@@ -6309,7 +6309,7 @@
   "path": "skills/social-publisher",
   "original": "social-publisher",
   "desc": "Agent-driven scheduling and publishing of social media posts across 13 platforms via SocialClaw.",
-  "needs": "",
+  "needs": "SocialClaw account (SC_API_KEY)",
   "scripts": false,
   "core": false
  },
@@ -6393,7 +6393,7 @@
   "path": "plugins/stitch-design/skills/extract-static-html",
   "original": "stitch::extract-static-html",
   "desc": "- Extract self-contained static HTML from a built web application or React components by inlining CSS and images.",
-  "needs": "Google Stitch MCP server",
+  "needs": "Node, Chrome and puppeteer",
   "scripts": true,
   "core": false
  },
@@ -6477,7 +6477,7 @@
   "path": "plugins/stitch-design/skills/upload-to-stitch",
   "original": "stitch::upload-to-stitch",
   "desc": "- Upload local assets (images, mockups, extracted HTML, design markdown) to a Stitch project.",
-  "needs": "Google Stitch MCP server",
+  "needs": "Google Stitch account + key",
   "scripts": true,
   "core": false
  },
@@ -6520,7 +6520,7 @@
   "original": "subagent-driven-development",
   "desc": "Use when executing implementation plans with independent tasks in the current session",
   "needs": "",
-  "scripts": false,
+  "scripts": true,
   "core": false
  },
  {
@@ -6533,7 +6533,7 @@
   "path": "skills/supabase",
   "original": "supabase",
   "desc": "Use when doing ANY task involving Supabase.",
-  "needs": "Supabase CLI / SUPABASE_ACCESS_TOKEN",
+  "needs": "Supabase account (MCP server or CLI sign-in)",
   "scripts": false,
   "core": false
  },
@@ -6561,7 +6561,7 @@
   "path": "plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor",
   "original": "supply-chain-risk-auditor",
   "desc": "Audits a project's dependencies for supply-chain risk: version-matched advisories for direct dependencies and the full lockfile tree, abandoned or archived upstreams, npm publisher",
-  "needs": "",
+  "needs": "uv; GitHub CLI sign-in recommended",
   "scripts": true,
   "core": false
  },
@@ -6617,7 +6617,7 @@
   "path": "skills/taste-application",
   "original": "taste-application",
   "desc": "Generate new video against a distilled style pack and cut it into a finished piece - plan takes from the reference's cut rhythm, generate on fal, grade with the pack's measured LUT",
-  "needs": "optional FAL_KEY for images",
+  "needs": "FAL_KEY + FFmpeg to make new clips",
   "scripts": true,
   "core": false
  },
@@ -6660,7 +6660,7 @@
   "original": "tdd-workflow",
   "desc": "Test-driven development workflow: write a failing test first, watch it fail, implement the smallest change to green, then refactor with 80%+ coverage across unit, integration, and ",
   "needs": "",
-  "scripts": false,
+  "scripts": true,
   "core": false
  },
  {
@@ -6701,8 +6701,8 @@
   "path": "plugins/testing-handbook-skills/skills/testing-handbook-generator",
   "original": "testing-handbook-generator",
   "desc": "Generates Claude Code skills from the Trail of Bits Testing Handbook (appsec.guide), analyzing handbook pages and emitting SKILL.md files with the structure each skill type require",
-  "needs": "",
-  "scripts": false,
+  "needs": "uv",
+  "scripts": true,
   "core": false
  },
  {
@@ -6799,7 +6799,7 @@
   "path": "skills/ui-demo",
   "original": "ui-demo",
   "desc": "Record polished UI demo videos using Playwright.",
-  "needs": "",
+  "needs": "Playwright",
   "scripts": false,
   "core": false
  },
@@ -6967,7 +6967,7 @@
   "path": ".claude/skills/design",
   "original": "design",
   "desc": "Comprehensive design skill: brand identity, design tokens, UI styling, logo generation (55 styles, Gemini, Atlas Cloud, or MuAPI AI), corporate identity program (50 deliverables, C",
-  "needs": "optional GEMINI_API_KEY for logos",
+  "needs": "optional GEMINI_API_KEY for images",
   "scripts": true,
   "core": false
  },
@@ -7023,7 +7023,7 @@
   "path": "plugins/patching-bugs/skills/validate-bug",
   "original": "validate-bug",
   "desc": "Use when a bug PoC package needs an independent rerun and judgment before patching.",
-  "needs": "",
+  "needs": "uv, or Python 3.13+",
   "scripts": false,
   "core": false
  },
@@ -7177,7 +7177,7 @@
   "path": "skills/video",
   "original": "video",
   "desc": "When the user wants to create, generate, or produce video content using AI tools or programmatic frameworks.",
-  "needs": "",
+  "needs": "a key for an AI video service, or Node for code-made videos",
   "scripts": false,
   "core": false
  },
@@ -7191,7 +7191,7 @@
   "path": "skills/video-editing",
   "original": "video-editing",
   "desc": "AI-assisted video editing workflows for cutting, structuring, and augmenting real footage.",
-  "needs": "optional ELEVENLABS_API_KEY",
+  "needs": "FFmpeg; optional ELEVENLABS_API_KEY",
   "scripts": false,
   "core": false
  },
@@ -7471,7 +7471,7 @@
   "path": "skills/agent-desktop-windows",
   "original": "agent-desktop-windows",
   "desc": "Windows setup and troubleshooting for agent-desktop: PowerShell refs, interactive sessions, UIPI, foreground-safe routes, and verification.",
-  "needs": "agent-desktop CLI (`-SetupAgentDesktop`)",
+  "needs": "a Windows PC + agent-desktop CLI (`-SetupAgentDesktop`)",
   "scripts": false,
   "core": false
  },
@@ -7485,7 +7485,7 @@
   "path": "skills/agent-desktop-macos",
   "original": "agent-desktop-macos",
   "desc": "macOS setup and troubleshooting for agent-desktop: accessibility permissions, native element identity, application-owned surfaces, and headless refusals.",
-  "needs": "agent-desktop CLI (`-SetupAgentDesktop`)",
+  "needs": "a Mac + agent-desktop CLI (`--setup-agent-desktop`)",
   "scripts": false,
   "core": false
  },
@@ -7499,7 +7499,7 @@
   "path": "skills/agent-desktop-linux",
   "original": "agent-desktop-linux",
   "desc": "Linux setup and troubleshooting for agent-desktop: the AT-SPI bus, toolkit identity, X11 versus Wayland, capture consent, and headless refusals.",
-  "needs": "agent-desktop CLI (`-SetupAgentDesktop`)",
+  "needs": "a Linux desktop + agent-desktop CLI (`--setup-agent-desktop`)",
   "scripts": false,
   "core": false
  },

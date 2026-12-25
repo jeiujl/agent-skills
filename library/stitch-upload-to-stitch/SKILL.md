@@ -42,7 +42,7 @@ Extract:
   `https://stitch.googleapis.com`)
 
 > [!IMPORTANT]
-> If you cannot find the API key in any of these locations, or if you cannot access these files, you MUST ask the user to provide the Stitch API key. Do not proceed without a valid API key.
+> If you cannot find the API key in any of these locations, or if you cannot access these files, stop and ask the user to add the Stitch MCP server with their key themselves, in their own terminal, and to tell you when it is done. Never ask for the key in chat, and don't show it.
 
 ### 3. Run Upload Script
 

@@ -381,6 +381,8 @@ def check_logo_required(brand_name, skip_prompt=False):
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # Windows can't print these symbols otherwise
     parser = argparse.ArgumentParser(
         description="Generate CIP mockups using Gemini Nano Banana",
         formatter_class=argparse.RawDescriptionHelpFormatter,

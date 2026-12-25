@@ -1,0 +1,33 @@
+Find npx on Windows, and refuse addresses that cmd.exe would read as a command.
+
+--- a/seo/scripts/unlighthouse_run.py
++++ b/seo/scripts/unlighthouse_run.py
+@@ -53,6 +53,7 @@
+ import argparse
+ import json
+ import os
++import re
+ import shutil
+ import statistics
+ import subprocess
+@@ -111,7 +112,8 @@
+     ``packages/cli/src/createCli.ts`` and ``packages/cli/src/ci.ts`` upstream.
+     """
+     return [
+-        "npx", "--yes", "--package", UNLIGHTHOUSE_PIN, "unlighthouse-ci",
++        # On Windows npx is npx.cmd, which only starts by its full name.
++        shutil.which("npx") or "npx", "--yes", "--package", UNLIGHTHOUSE_PIN, "unlighthouse-ci",
+         "--site", target,
+         "--desktop" if device == "desktop" else "--mobile",
+         "--output-path", str(out_dir),
+@@ -207,6 +209,10 @@
+     config = build_config(max_routes, page_timeout * 1000)
+     config_path = write_config_file(out_dir, config)
+     cmd = build_cmd(target, device=device, out_dir=out_dir, config_path=config_path)
++    if cmd[0].lower().endswith((".cmd", ".bat")) and re.search(r'[&|<>^%"]', "".join(cmd[1:])):
++        # Windows runs a .cmd file through cmd.exe, which would act on these.
++        return {"ok": False, "error": "On Windows the address and the output folder "
++                "can't contain any of these characters: & | < > ^ % \""}
+ 
+     try:
+         proc = subprocess.run(

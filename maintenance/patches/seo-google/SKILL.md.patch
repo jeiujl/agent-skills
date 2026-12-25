@@ -1,0 +1,13 @@
+PDF reports need Pango, which the setup does not install.
+
+--- a/seo-google/SKILL.md
++++ b/seo-google/SKILL.md
+@@ -300,6 +300,8 @@
+ 
+ After any analysis command, offer to generate a PDF/HTML report.
+ 
++PDF needs the system library Pango (Mac: `brew install pango`; Windows: WeasyPrint's MSYS2 steps). Without it, use `--format html`.
++
+ ### `/seo google report <type>`
+ 
+ Generate a professional PDF report with charts and analytics.

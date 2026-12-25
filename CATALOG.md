@@ -1,6 +1,6 @@
 # Catalog
 
-517 skills in `library/`, plus 27 installed from their source repo. **66** are in the core set (★), installed by default. The 306 agents are listed [at the end](#agents); 23 of them are installed by default. The core skill `library-router` picks anything else from this catalog when a task needs it.
+519 skills in `library/`, plus 27 installed from their source repo. **67** are in the core set (★), installed by default. The 306 agents are listed [at the end](#agents); 23 of them are installed by default. The core skill `library-router` picks anything else from this catalog when a task needs it.
 
 Install any of them by name or by category, e.g. `./install.sh --add gsap-timeline` or `./install.sh --add motion` (Windows: `.\install.ps1 -Add motion`).
 
@@ -17,7 +17,7 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | ★ `ui-ux-pro-max` | UI/UX design intelligence for web, mobile, and desktop. | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |  |
 | ★ `web-design-guidelines` | Review UI code for Web Interface Guidelines compliance. | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · from source | git (installed from source) |
 | `algorithmic-art` | Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. | [anthropics/skills](https://github.com/anthropics/skills) |  |
-| `anatomy` | Build crafted, highly detailed, interactive isometric SVG figures that explain a technical idea as a real physical object (a test rig, a dial gauge, a cabinet of drawers, a plotter | [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) |  |
+| `anatomy` | Build crafted, highly detailed, interactive isometric SVG figures that explain a technical idea as a real physical object (a test rig, a dial gauge, a cabinet of drawers, a plotter | [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) | Node.js 20.10+ and Chrome |
 | `anti-ui-slop` | Stop coding agents from shipping generic UI. | [uizze/uizze](https://github.com/uizze/uizze) | uizze.com account |
 | `antislop` | Anti Slop: Rules for AI Coding Agents. | [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) |  |
 | `antislop-layoutmobile` | Mobile layout skill for antislop. | [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) |  |
@@ -27,7 +27,7 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `brand-guidelines` | Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. | [anthropics/skills](https://github.com/anthropics/skills) |  |
 | `canvas-design` | Create beautiful visual art in .png and .pdf documents using design philosophy. | [anthropics/skills](https://github.com/anthropics/skills) |  |
 | `dashboard-builder` | Build monitoring dashboards that answer real operator questions for Grafana, SigNoz, and similar platforms. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
-| `design-md` | Analyze Stitch projects and synthesize a semantic design system into DESIGN.md files | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) |  |
+| `design-md` | Analyze Stitch projects and synthesize a semantic design system into DESIGN.md files | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Stitch account + MCP server |
 | `design-mobile-apps` | Design mobile app screens with Sleek, edit Sleek projects, and implement their designs in React Native or HTML. | [designed-by-ai/skills](https://github.com/designed-by-ai/skills) | SLEEK_API_KEY (sleek.design) |
 | `design-system` | Generate a design system from an existing codebase or audit one for visual consistency: extract tokens (colors, typography, spacing, shadows) into design-tokens.json and CSS custom | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
 | `diagram-design` | Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, timeline, swimlane, quadrant, radar/spider, polar chart (polar | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) |  |
@@ -40,25 +40,25 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `pick-ui-library` | Pick the right library for a given frontend task from a curated, opinionated list — numbers, OTP inputs, charts, command menus, virtualization, drag and drop, toasts, state, stylin | [emilkowalski/skills](https://github.com/emilkowalski/skills) |  |
 | `prototype` | Build a throwaway prototype to answer a design question. | [mattpocock/skills](https://github.com/mattpocock/skills) |  |
 | `site-md` | Analyze a project description or site requirements and synthesize a project constitution into SITE.md for the Stitch Build Loop | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) |  |
-| `slack-gif-creator` | Knowledge and utilities for creating animated GIFs optimized for Slack. | [anthropics/skills](https://github.com/anthropics/skills) |  |
+| `slack-gif-creator` | Knowledge and utilities for creating animated GIFs optimized for Slack. | [anthropics/skills](https://github.com/anthropics/skills) | pip install pillow imageio numpy |
 | `stitch-code-to-design` | - Convert frontend code (Vite, React, Angular, Vue, etc.) to a Stitch Design by chaining static HTML extraction, design system extraction, and file upload. | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Stitch MCP server |
 | `stitch-extract-design-md` | - Extract a comprehensive design system (DESIGN.md) directly from frontend source code — React, Vue, Svelte, Angular, plain HTML/CSS, or any web framework. | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Stitch MCP server |
-| `stitch-extract-static-html` | - Extract self-contained static HTML from a built web application or React components by inlining CSS and images. | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Stitch MCP server |
+| `stitch-extract-static-html` | - Extract self-contained static HTML from a built web application or React components by inlining CSS and images. | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Node, Chrome and puppeteer |
 | `stitch-generate-design` | - Generate new screens from text prompts or images, edit existing screens with prompts and design system tokens, and generate design variants using Stitch MCP. | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Stitch MCP server |
 | `stitch-loop` | Teaches agents to iteratively build websites using Stitch with an autonomous baton-passing loop pattern | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Stitch MCP server |
 | `stitch-manage-design-system` | - Manage design systems in Stitch using MCP tools. | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Stitch MCP server |
-| `stitch-upload-to-stitch` | - Upload local assets (images, mockups, extracted HTML, design markdown) to a Stitch project. | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Stitch MCP server |
+| `stitch-upload-to-stitch` | - Upload local assets (images, mockups, extracted HTML, design markdown) to a Stitch project. | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Stitch account + key |
 | `taste` | Creative-direction layer for music videos and short-form edits in the angelcore / cloud-trance / hyperpop family — a named-genre aesthetic vocabulary, mood + color + light system,  | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
-| `taste-application` | Generate new video against a distilled style pack and cut it into a finished piece - plan takes from the reference's cut rhythm, generate on fal, grade with the pack's measured LUT | [affaan-m/ecc](https://github.com/affaan-m/ecc) | optional FAL_KEY for images |
+| `taste-application` | Generate new video against a distilled style pack and cut it into a finished piece - plan takes from the reference's cut rhythm, generate on fal, grade with the pack's measured LUT | [affaan-m/ecc](https://github.com/affaan-m/ecc) | FAL_KEY + FFmpeg to make new clips |
 | `taste-design` | Semantic Design System Skill for Google Stitch. | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) |  |
 | `theme-factory` | Toolkit for styling artifacts with a theme. | [anthropics/skills](https://github.com/anthropics/skills) |  |
-| `ui-demo` | Record polished UI demo videos using Playwright. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
+| `ui-demo` | Record polished UI demo videos using Playwright. | [affaan-m/ecc](https://github.com/affaan-m/ecc) | Playwright |
 | `ui-design` | Design, build, or improve web and mobile interfaces using real product examples from UIZZE’s 800,000+ web and iOS screens. | [uizze/uizze](https://github.com/uizze/uizze) | uizze.com account |
 | `ui-radar` | Find and compare real UI examples from UIZZE’s 800,000+ web and iOS screens. | [uizze/uizze](https://github.com/uizze/uizze) | uizze.com account |
 | `uizze-ui` | The official Uizze skill for building and improving UI/UX. | [uizze/uizze](https://github.com/uizze/uizze) | uizze.com account |
 | `uupm-banner-design` | Design banners for social media, ads, website heroes, creative assets, and print. | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |  |
 | `uupm-brand` | Brand voice, visual identity, messaging frameworks, asset management, brand consistency. | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |  |
-| `uupm-design` | Comprehensive design skill: brand identity, design tokens, UI styling, logo generation (55 styles, Gemini, Atlas Cloud, or MuAPI AI), corporate identity program (50 deliverables, C | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | optional GEMINI_API_KEY for logos |
+| `uupm-design` | Comprehensive design skill: brand identity, design tokens, UI styling, logo generation (55 styles, Gemini, Atlas Cloud, or MuAPI AI), corporate identity program (50 deliverables, C | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | optional GEMINI_API_KEY for images |
 | `uupm-design-system` | Token architecture, component specifications, and slide generation. | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |  |
 | `uupm-ui-styling` | Create beautiful, accessible user interfaces with shadcn/ui components (built on Radix UI + Tailwind), Tailwind CSS utility-first styling, and canvas-based visual designs. | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |  |
 
@@ -83,7 +83,7 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `motion-advanced` | Advanced motion patterns for React / Next.js — drag & drop, gestures, text animations, SVG path drawing, custom hooks, imperative sequences (useAnimate), loaders, and the full API  | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
 | `motion-foundations` | Motion tokens, spring presets, performance rules, device adaptation, accessibility enforcement, and SSR safety for React / Next.js using motion/react. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
 | `motion-patterns` | Production-ready animation patterns for React / Next.js — button, modal, toast, stagger, page transitions, exit animations, scroll, and layout — built on motion-foundations tokens  | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
-| `remotion` | Generate walkthrough videos from Stitch projects using Remotion with smooth transitions, zooming, and text overlays | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) |  |
+| `remotion` | Generate walkthrough videos from Stitch projects using Remotion with smooth transitions, zooming, and text overlays | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Stitch account + MCP server; Node |
 | `remotion-best-practices` | Router for all Remotion skills | [remotion-dev/skills](https://github.com/remotion-dev/skills) · from source | git (installed from source) |
 | `remotion-captions` | Transcribing, displaying and animating captions | [remotion-dev/skills](https://github.com/remotion-dev/skills) · from source | git (installed from source) |
 | `remotion-create` | Create a new Remotion video | [remotion-dev/skills](https://github.com/remotion-dev/skills) · from source | git (installed from source) |
@@ -97,8 +97,8 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `remotion-studio` | Preview a Remotion video | [remotion-dev/skills](https://github.com/remotion-dev/skills) · from source | git (installed from source) |
 | `remotion-upgrade` | Upgrade Remotion, and related packages | [remotion-dev/skills](https://github.com/remotion-dev/skills) · from source | git (installed from source) |
 | `review-animations` | Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. | [emilkowalski/skills](https://github.com/emilkowalski/skills) |  |
-| `video` | When the user wants to create, generate, or produce video content using AI tools or programmatic frameworks. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
-| `video-editing` | AI-assisted video editing workflows for cutting, structuring, and augmenting real footage. | [affaan-m/ecc](https://github.com/affaan-m/ecc) | optional ELEVENLABS_API_KEY |
+| `video` | When the user wants to create, generate, or produce video content using AI tools or programmatic frameworks. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | a key for an AI video service, or Node for code-made videos |
+| `video-editing` | AI-assisted video editing workflows for cutting, structuring, and augmenting real footage. | [affaan-m/ecc](https://github.com/affaan-m/ecc) | FFmpeg; optional ELEVENLABS_API_KEY |
 
 ## Design templates (HTML pages, decks, posters) (`html`, 35)
 
@@ -179,7 +179,7 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `deploy-to-vercel` | Deploy applications and websites to Vercel. | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · from source | git (installed from source) |
 | `deployment-patterns` | Deployment workflows, CI/CD pipeline patterns, Docker containerization, health checks, rollback strategies, and production readiness checklists for web applications. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
 | `deprecation-and-migration` | Manages deprecation and migration. | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) |  |
-| `devcontainer-setup` | Creates devcontainers with Claude Code, language-specific tooling (Python/Node/Rust/Go), and persistent volumes. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
+| `devcontainer-setup` | Creates devcontainers with Claude Code, language-specific tooling (Python/Node/Rust/Go), and persistent volumes. | [trailofbits/skills](https://github.com/trailofbits/skills) | Docker + VS Code or the devcontainer CLI |
 | `docker-patterns` | Docker and Docker Compose patterns for local development, hardened CLI installer harnesses, container security, networking, volumes, and multi-service orchestration. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
 | `migration` | Implement reversible compatibility-safe transitions. | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) |  |
 | `observability-and-instrumentation` | Instruments code so production behavior is visible and diagnosable. | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) |  |
@@ -193,10 +193,10 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `prisma-orm-setup` | Set up Prisma ORM in an application, connect its database, or troubleshoot the connection of an existing Prisma 6, 7, or 8 app. | [prisma/skills](https://github.com/prisma/skills) |  |
 | `prisma-patterns` | Prisma ORM patterns for TypeScript backends — schema design, query optimization, transactions, pagination, and critical traps like updateMany returning count not records, $transact | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
 | `prisma-postgres` | Deprecated compatibility name for prisma-postgres-setup. | [prisma/skills](https://github.com/prisma/skills) |  |
-| `prisma-postgres-setup` | Obtain or reuse a Prisma Postgres database and connect an application. | [prisma/skills](https://github.com/prisma/skills) |  |
+| `prisma-postgres-setup` | Obtain or reuse a Prisma Postgres database and connect an application. | [prisma/skills](https://github.com/prisma/skills) | optional free Prisma account (to keep the database) |
 | `prisma-upgrade-v7` | Complete migration guide from Prisma ORM v6 to v7 covering all breaking changes. | [prisma/skills](https://github.com/prisma/skills) |  |
 | `python-patterns` | Pythonic idioms, PEP 8 standards, type hints, and best practices for building robust, efficient, and maintainable Python applications. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
-| `supabase` | Use when doing ANY task involving Supabase. | [supabase/agent-skills](https://github.com/supabase/agent-skills) | Supabase CLI / SUPABASE_ACCESS_TOKEN |
+| `supabase` | Use when doing ANY task involving Supabase. | [supabase/agent-skills](https://github.com/supabase/agent-skills) | Supabase account (MCP server or CLI sign-in) |
 | `supabase-postgres-best-practices` | Postgres best practices maintained by Supabase, for Postgres running anywhere. | [supabase/agent-skills](https://github.com/supabase/agent-skills) |  |
 | `vercel-cli-with-tokens` | Deploy and manage projects on Vercel using token-based authentication. | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · from source | git (installed from source) |
 
@@ -206,7 +206,7 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 |---|---|---|---|
 | ★ `caveman` | Terse caveman voice: answer first, fluff gone, every technical fact kept. | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) |  |
 | ★ `context-budget` | Routes live context checks to the native Codex or Claude Code meter without scanning files, and performs a bounded static component audit only when explicitly requested. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
-| ★ `graphify` | Use for any question about a codebase, its architecture, file relationships, or project content — especially when graphify-out/ exists, where the question should be treated as a gr | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | Python 3.10+ and the graphifyy package (`install.ps1 -SetupGraphify`) |
+| ★ `graphify` | Use for any question about a codebase, its architecture, file relationships, or project content — especially when graphify-out/ exists, where the question should be treated as a gr | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | Python 3.10+ and the graphifyy package (install.ps1 -SetupGraphify) |
 | ★ `ponytail` | Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy human understands in one read. | [dietrichgebert/ponytail](https://github.com/dietrichgebert/ponytail) |  |
 | ★ `strategic-compact` | Suggests manual context compaction at logical intervals to preserve context through task phases rather than arbitrary auto-compaction. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
 | ★ `token-budget-advisor` | Offer a choice of response depth (25%/50%/75%/100%) with token estimates before answering, then answer at that level. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
@@ -217,9 +217,9 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `caveman-explore` | Read-only repository explorer for cold-start orientation, broad cross-file localization, or when a direct search failed. | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) |  |
 | `caveman-help` | Quick-reference card for the three caveman skills and their commands. | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) |  |
 | `caveman-learn` | Act on a Caveman learn report - review the ranked token sinks, apply cost-lowering fixes with per-edit consent, and report what those fixes returned. | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) |  |
-| `caveman-manage` | Inspect Caveman Cloud's experiment lifecycle and block unsafe execution. | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) |  |
-| `caveman-optimize` | Turn a Caveman optimization observation into an operator-chosen candidate with a paired baseline evaluation. | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) |  |
-| `caveman-setup` | Wire a repository through the Caveman Cloud gateway so every LLM request is measured, with no behavior change. | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | optional provider API key |
+| `caveman-manage` | Inspect Caveman Cloud's experiment lifecycle and block unsafe execution. | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Caveman account + signed-in CLI |
+| `caveman-optimize` | Turn a Caveman optimization observation into an operator-chosen candidate with a paired baseline evaluation. | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Caveman account + signed-in CLI |
+| `caveman-setup` | Wire a repository through the Caveman Cloud gateway so every LLM request is measured, with no behavior change. | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Caveman Cloud account (CAVE_API_KEY) + your AI provider's key |
 | `caveman-stats` | Show recorded output and cache-read token usage and mode attribution for the current Claude Code session, or locate the host's native usage report. | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) |  |
 | `context-engineering` | Optimizes agent context setup. Use when starting a new session, when agent output quality degrades, when switching between tasks, or when you need to configure rules files and cont | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) |  |
 | `cost-aware-llm-pipeline` | Cost optimization patterns for LLM API usage — model routing by task complexity, budget tracking, retry logic, and prompt caching. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
@@ -235,7 +235,7 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `regex-vs-llm-structured-text` | Decision framework for parsing structured text (quizzes, forms, invoices, receipts, tables) with a hybrid regex-first pipeline — regex extraction handles 95%+ cheaply, a confidence | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
 | `safe-refactor` | Restructure code while preserving behavior. | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) |  |
 | `search-first` | Research-before-coding workflow: search npm/PyPI, MCP servers, skills, and GitHub for existing tools before writing custom code, then adopt, extend, or build. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
-| `slicing-code-context` | Selects bounded, graph-informed source slices with Trailmark and delegates focused code analysis or patch-proposal work to a smaller subagent. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
+| `slicing-code-context` | Selects bounded, graph-informed source slices with Trailmark and delegates focused code analysis or patch-proposal work to a smaller subagent. | [trailofbits/skills](https://github.com/trailofbits/skills) | uv (it downloads Trailmark) |
 | `surgical-patch` | Fix bugs and small behavior changes at the narrowest responsible layer. | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) |  |
 | `ultracave` | Caveman at maximum compression: fragments, one word when one word is enough, each fact once. | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) |  |
 | `verify-and-stop` | Prove existing work meets acceptance conditions without expanding scope. | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) |  |
@@ -265,8 +265,8 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `git-guardrails-claude-code` | Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. | [mattpocock/skills](https://github.com/mattpocock/skills) |  |
 | `git-workflow` | Git workflow patterns including branching strategies, commit conventions, keeping history clean and readable, tidying local commits before merging, merge vs rebase, conflict resolu | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
 | `git-workflow-and-versioning` | Structures git workflow practices. | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) |  |
-| `github-ops` | GitHub repository operations, automation, and management. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
-| `google-workspace-ops` | Operate across Google Drive, Docs, Sheets, and Slides as one workflow surface for plans, trackers, decks, and shared documents. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
+| `github-ops` | GitHub repository operations, automation, and management. | [affaan-m/ecc](https://github.com/affaan-m/ecc) | GitHub CLI (gh), signed in |
+| `google-workspace-ops` | Operate across Google Drive, Docs, Sheets, and Slides as one workflow surface for plans, trackers, decks, and shared documents. | [affaan-m/ecc](https://github.com/affaan-m/ecc) | a Google Drive connector |
 | `grilling` | Grill the user relentlessly about a plan, decision, or idea. | [mattpocock/skills](https://github.com/mattpocock/skills) |  |
 | `idea-refine` | Refines raw ideas into sharp, actionable concepts through structured divergent and convergent thinking. | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) |  |
 | `implement` | Implement a piece of work based on a spec or set of tickets. | [mattpocock/skills](https://github.com/mattpocock/skills) |  |
@@ -280,7 +280,7 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `pr` | Use when writing a PR body. | [mattpocock/skills](https://github.com/mattpocock/skills) |  |
 | `product-lens` | Validate the why before building through four product diagnostics — a YC-style product diagnostic that produces PRODUCT-BRIEF.md with a go/no-go recommendation, a founder review sc | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
 | `production-audit` | Local-evidence production readiness audit for shipped apps, pre-launch reviews, post-merge checks, and "what breaks in prod?" questions without sending repo data to an external aud | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
-| `repo-scan` | Bootstrap pointer that installs the external repo-scan skill from a pinned, reviewable commit. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
+| `repo-scan` | Audits a codebase across C/C++, Java/Android, iOS and web in one pass: how much code is really yours, what is third-party or dead weight, and a verdict for every module (keep, merge, rebuild, retire). | [haibindev/repo-scan](https://github.com/haibindev/repo-scan) | Python 3 |
 | `retro` | Conduct a retrospective on a coding session. | [mattpocock/skills](https://github.com/mattpocock/skills) |  |
 | `scaffold-exercises` | Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. | [mattpocock/skills](https://github.com/mattpocock/skills) |  |
 | `setup-pre-commit` | Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo. | [mattpocock/skills](https://github.com/mattpocock/skills) |  |
@@ -308,7 +308,7 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `addyosmani-test-driven-development` | Drives development with tests using the red-green-refactor loop. | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) |  |
 | `antislop-code` | Code comment hygiene for AI coding agents: remove generic AI-slop comments, keep the valuable ones, never touch the code. | [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) |  |
 | `break-ui` | Try to break a piece of UI by feeding it worst-case data — long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, long labels, non-Latin text, e | [emilkowalski/skills](https://github.com/emilkowalski/skills) |  |
-| `browser-testing-with-devtools` | Tests in real browsers via Chrome DevTools MCP. | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) |  |
+| `browser-testing-with-devtools` | Tests in real browsers via Chrome DevTools MCP. | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | Chrome + Chrome DevTools MCP server (`npx chrome-devtools-mcp@latest`) |
 | `caveman-evidence-review` | Read-only review of Caveman Cloud evidence: cost, Cave Score, workflows, traces, latency, errors, routing, savings. | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) |  |
 | `caveman-review` | Compressed code review - one line per finding with location, problem and fix. | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) |  |
 | `code-review` | Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does | [mattpocock/skills](https://github.com/mattpocock/skills) |  |
@@ -319,19 +319,19 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `diagnosing-superpowers` | Use when a superpowers session went wrong and your human partner wants to know why — repeated work, ignored plans, stumbles, poor results, a skill that didn't fire, "it took too lo | [obra/superpowers](https://github.com/obra/superpowers) |  |
 | `differential-review` | Performs security-focused differential review of code changes. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
 | `e2e-testing` | Playwright E2E testing patterns, Page Object Model, configuration, CI/CD integration, artifact management, and flaky test strategies. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
-| `mutation-testing` | Configures mewt or muton campaigns, analyzes surviving mutants, and investigates bugs exposed by testing gaps. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
-| `patching-bugs` | Use when a known bug or falsifiable bug hypothesis in a local codebase needs a patch commit and reviewable proof report. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
+| `mutation-testing` | Configures mewt or muton campaigns, analyzes surviving mutants, and investigates bugs exposed by testing gaps. | [trailofbits/skills](https://github.com/trailofbits/skills) | mewt or muton CLI |
+| `patching-bugs` | Use when a known bug or falsifiable bug hypothesis in a local codebase needs a patch commit and reviewable proof report. | [trailofbits/skills](https://github.com/trailofbits/skills) | uv, or Python 3.13+; Mac, Linux or WSL for its regression hunt |
 | `ponytail-review` | Quality review of a change: is the logic right, is it safe, does it hold under real load, is risky code tested, is it fast enough, and is every line needed. | [dietrichgebert/ponytail](https://github.com/dietrichgebert/ponytail) |  |
 | `property-based-testing` | Writes, reviews, and debugs property-based tests — Hypothesis, fast-check, proptest, jqwik, rapid, and Echidna or Medusa for Solidity invariants. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
 | `react-testing` | React component testing with React Testing Library, Vitest/Jest, MSW for network mocking, accessibility assertions with axe, and the decision boundary between component tests and P | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
 | `receiving-code-review` | Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verificati | [obra/superpowers](https://github.com/obra/superpowers) |  |
-| `reproduce-bug` | Use when a named runtime or compiler bug in a local repository needs independent reproduction. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
+| `reproduce-bug` | Use when a named runtime or compiler bug in a local repository needs independent reproduction. | [trailofbits/skills](https://github.com/trailofbits/skills) | uv, or Python 3.13+ |
 | `review-walkthrough` | Generates an interactive HTML walkthrough for reviewing code changes. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
-| `second-opinion` | Gets independent code reviews from Codex or Antigravity for uncommitted changes, branch diffs, and commits. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
+| `second-opinion` | Gets independent code reviews from Codex or Antigravity for uncommitted changes, branch diffs, and commits. | [trailofbits/skills](https://github.com/trailofbits/skills) | Codex CLI or Antigravity CLI, signed in |
 | `tdd` | Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integration tests. | [mattpocock/skills](https://github.com/mattpocock/skills) |  |
 | `tdd-workflow` | Test-driven development workflow: write a failing test first, watch it fail, implement the smallest change to green, then refactor with 80%+ coverage across unit, integration, and  | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
-| `testing-handbook-generator` | Generates Claude Code skills from the Trail of Bits Testing Handbook (appsec.guide), analyzing handbook pages and emitting SKILL.md files with the structure each skill type require | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
-| `validate-bug` | Use when a bug PoC package needs an independent rerun and judgment before patching. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
+| `testing-handbook-generator` | Generates Claude Code skills from the Trail of Bits Testing Handbook (appsec.guide), analyzing handbook pages and emitting SKILL.md files with the structure each skill type require | [trailofbits/skills](https://github.com/trailofbits/skills) | uv |
+| `validate-bug` | Use when a bug PoC package needs an independent rerun and judgment before patching. | [trailofbits/skills](https://github.com/trailofbits/skills) | uv, or Python 3.13+ |
 | `verification-loop` | Run a six-phase verification of a Claude Code session's work — build, type check, lint, tests with coverage, security grep, and diff review — then produce a PASS/FAIL verification  | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
 | `webapp-testing` | Toolkit for interacting with and testing local web applications using Playwright. | [anthropics/skills](https://github.com/anthropics/skills) |  |
 
@@ -339,32 +339,32 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 
 | Skill | What it does | Source | Needs |
 |---|---|---|---|
-| ★ `reverse-engineer-anything` | Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA (Reverse Engineer Anything). | [morluto/rea](https://github.com/morluto/rea) | REA MCP server (`install.ps1 -SetupRea`), Node.js 22.23.4+ |
+| ★ `reverse-engineer-anything` | Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA (Reverse Engineer Anything). | [morluto/rea](https://github.com/morluto/rea) | REA MCP server (npx rea-agents setup), Node 22.23+ |
 | ★ `security-review` | Use this skill when adding authentication, handling user input, working with secrets, creating API endpoints, or implementing payment/sensitive features. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
 | `agentic-actions-auditor` | Audits GitHub Actions workflows for security vulnerabilities in AI agent integrations including Claude Code Action, Gemini CLI, OpenAI Codex, and GitHub AI Inference. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
 | `audit-context-building` | Understand a codebase before looking for bugs in it - what each function assumes, what it guarantees, and what it depends on elsewhere. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
 | `audit-prep-assistant` | Prepares codebases for security review using Trail of Bits' checklist. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
-| `code-improver` | Runs an autonomous review-and-fix improvement loop over any code target — a skill, plugin, module, or directory — using a reviewer the user names: any installed skill or agent. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
+| `code-improver` | Runs an autonomous review-and-fix improvement loop over any code target — a skill, plugin, module, or directory — using a reviewer the user names: any installed skill or agent. | [trailofbits/skills](https://github.com/trailofbits/skills) | Claude Code (it runs a Claude Code workflow); uv |
 | `code-maturity-assessor` | Systematic code maturity assessment using Trail of Bits' 9-category framework. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
-| `codeql` | - Scans a codebase for security vulnerabilities using CodeQL's interprocedural data flow and taint tracking analysis. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
-| `diagramming-code` | Generates Mermaid diagrams from Trailmark code graphs. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
+| `codeql` | - Scans a codebase for security vulnerabilities using CodeQL's interprocedural data flow and taint tracking analysis. | [trailofbits/skills](https://github.com/trailofbits/skills) | CodeQL CLI, jq, uv |
+| `diagramming-code` | Generates Mermaid diagrams from Trailmark code graphs. | [trailofbits/skills](https://github.com/trailofbits/skills) | uv (it downloads Trailmark) |
 | `entry-point-analyzer` | Analyzes smart contract codebases to identify state-changing entry points for security auditing. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
 | `gh-cli` | Enforces authenticated gh CLI workflows over unauthenticated curl, WebFetch, and MCP fetch patterns. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
 | `github-triage` | Triages a repository's open GitHub issues and pull requests via the gh CLI. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
 | `guidelines-advisor` | Smart contract development advisor based on Trail of Bits' best practices. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
-| `modern-python` | Configures Python projects with modern tooling (uv, ruff, ty). | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
+| `modern-python` | Configures Python projects with modern tooling (uv, ruff, ty). | [trailofbits/skills](https://github.com/trailofbits/skills) | uv |
 | `open-sourcing` | This skill should be used when the user asks to "open source this project", "prepare this repository for public release", "make this repo public", "check open-source readiness", "c | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
-| `pr-improver` | Runs an autonomous review-and-fix improvement loop over the current branch's changes until a PR review comes back clean, scoped mechanically to the directories the branch touched. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
+| `pr-improver` | Runs an autonomous review-and-fix improvement loop over the current branch's changes until a PR review comes back clean, scoped mechanically to the directories the branch touched. | [trailofbits/skills](https://github.com/trailofbits/skills) | Claude Code + the pr-review-toolkit plugin; uv |
 | `sarif-parsing` | - Parses and processes SARIF files from static analysis tools like CodeQL, Semgrep, or other scanners. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
 | `secure-workflow-guide` | Guides through Trail of Bits' 5-step secure development workflow. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
 | `security-and-hardening` | Hardens code against vulnerabilities. | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) |  |
 | `security-audit` | Security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons. | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) |  |
-| `security-scan` | Scan your Claude Code configuration (.claude/ directory) for security vulnerabilities, misconfigurations, and injection risks using AgentShield. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
-| `semgrep` | - Runs a Semgrep security scan over a codebase: detects languages, selects rulesets, presents the plan for explicit approval, then runs every approved ruleset through scripts/run-s | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
-| `semgrep-rule-creator` | Creates custom Semgrep rules for detecting security vulnerabilities, bug patterns, and code patterns. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
+| `security-scan` | Scan your Claude Code configuration (.claude/ directory) for security vulnerabilities, misconfigurations, and injection risks using AgentShield. | [affaan-m/ecc](https://github.com/affaan-m/ecc) | Node.js |
+| `semgrep` | - Runs a Semgrep security scan over a codebase: detects languages, selects rulesets, presents the plan for explicit approval, then runs every approved ruleset through scripts/run-s | [trailofbits/skills](https://github.com/trailofbits/skills) | Semgrep CLI, uv |
+| `semgrep-rule-creator` | Creates custom Semgrep rules for detecting security vulnerabilities, bug patterns, and code patterns. | [trailofbits/skills](https://github.com/trailofbits/skills) | Semgrep CLI |
 | `sharp-edges` | Identifies error-prone APIs, dangerous configurations, and footgun designs that enable security mistakes. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
 | `spec-to-code-compliance` | Check code against the documentation that specifies it - which requirements hold, which the code contradicts, which are absent, and what the code does that no document mentions. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
-| `supply-chain-risk-auditor` | Audits a project's dependencies for supply-chain risk: version-matched advisories for direct dependencies and the full lockfile tree, abandoned or archived upstreams, npm publisher | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
+| `supply-chain-risk-auditor` | Audits a project's dependencies for supply-chain risk: version-matched advisories for direct dependencies and the full lockfile tree, abandoned or archived upstreams, npm publisher | [trailofbits/skills](https://github.com/trailofbits/skills) | uv; GitHub CLI sign-in recommended |
 | `variant-analysis` | Hunts for the other instances of a bug already found — the variants of one root cause across a codebase. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
 
 ## Marketing & growth (`marketing`, 47)
@@ -387,15 +387,15 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `content-strategy` | When the user wants to plan a content strategy, decide what content to create, or figure out what topics to cover. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `conversion-tracking` | Set up, audit, verify, or fix website conversion tracking. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `crosspost` | Multi-platform content distribution across X, LinkedIn, Threads, and Bluesky. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
-| `email-ops` | Evidence-first mailbox triage, drafting, send verification, and sent-mail-safe follow-up workflow for ECC. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
+| `email-ops` | Evidence-first mailbox triage, drafting, send verification, and sent-mail-safe follow-up workflow for ECC. | [affaan-m/ecc](https://github.com/affaan-m/ecc) | a Gmail connector |
 | `emails` | When the user wants to create or optimize an email sequence, drip campaign, automated email flow, or lifecycle email program. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `events` | When the user wants to plan, run, sponsor, speak at, or get pipeline from events — webinars, conferences, trade shows, meetups, dinners, workshops, virtual summits, or user confere | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `free-tools` | When the user wants to plan, evaluate, or build a free tool for marketing purposes — lead generation, SEO value, or brand awareness. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
-| `image` | When the user wants to create, generate, edit, or optimize images for marketing — blog heroes, social graphics, product mockups, profile banners, listing visuals, or brand assets. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
+| `image` | When the user wants to create, generate, edit, or optimize images for marketing — blog heroes, social graphics, product mockups, profile banners, listing visuals, or brand assets. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | a key for one image service, or an image connector |
 | `influencer-marketing` | When the user wants to run influencer, creator, or ambassador partnerships to promote their product — finding and vetting partners, structuring deals, briefing creators, disclosure | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `investor-materials` | Create and update pitch decks, one-pagers, investor memos, accelerator applications, financial models, and fundraising materials. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
 | `launch` | When the user wants to plan a product launch, feature announcement, or release strategy. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
-| `lead-intelligence` | AI-native lead intelligence and outreach pipeline. | [affaan-m/ecc](https://github.com/affaan-m/ecc) | APOLLO_API_KEY, EXA_API_KEY |
+| `lead-intelligence` | AI-native lead intelligence and outreach pipeline. | [affaan-m/ecc](https://github.com/affaan-m/ecc) | APOLLO_API_KEY, EXA_API_KEY; X developer keys for the X part |
 | `lead-magnets` | When the user wants to create, plan, or optimize a lead magnet for email capture or lead generation. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `marketing-campaign` | End-to-end marketing campaign planning and execution. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
 | `marketing-council` | When the user wants multiple expert perspectives on a marketing question — a simulated board of advisors staffed by legendary marketers (Seth Godin, David Ogilvy, Eugene Schwartz,  | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
@@ -417,7 +417,7 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `signup` | When the user wants to optimize signup, registration, account creation, or trial activation flows. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `sms` | When the user wants to plan, build, or optimize SMS, MMS, or WhatsApp marketing — including welcome flows, abandoned cart texts, post-purchase, win-back, promotional sends, or tran | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `social` | When the user wants help creating, scheduling, or optimizing social media content for LinkedIn, Twitter/X, Instagram, TikTok, or Facebook, or wants to do social listening and engag | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
-| `social-publisher` | Agent-driven scheduling and publishing of social media posts across 13 platforms via SocialClaw. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
+| `social-publisher` | Agent-driven scheduling and publishing of social media posts across 13 platforms via SocialClaw. | [affaan-m/ecc](https://github.com/affaan-m/ecc) | SocialClaw account (SC_API_KEY) |
 
 ## Sales (`sales`, 11)
 
@@ -444,45 +444,45 @@ The [Closer](https://github.com/Jakeschincariol/closer-skill) suite: 11 skills t
 | ★ `ai-seo` | When the user wants to optimize content for AI search engines, get cited by LLMs, or appear in AI-generated answers. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | ★ `seo-audit` | When the user wants to audit, review, or diagnose SEO issues on their site. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `aso` | When the user wants to audit or optimize an App Store or Google Play listing. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
-| `claude-seo-seo-audit` | Run a full-site SEO audit and return a scored, prioritized report. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
+| `claude-seo-seo-audit` | Run a full-site SEO audit and return a scored, prioritized report. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | Python 3.11+ (run the `seo` skill's setup once) |
 | `directory-submissions` | When the user wants to submit their product to startup, SaaS, AI, agent, MCP, no-code, or review directories for backlinks, domain rating, and discovery. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `ecc-seo` | Audit, plan, and implement SEO improvements across technical SEO, on-page optimization, structured data, Core Web Vitals, and content strategy. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
-| `iannuttall-seo` | Free Google Search Console MCP server and CLI for AI agents. | [iannuttall/seo](https://github.com/iannuttall/seo) | Search Console MCP server |
+| `iannuttall-seo` | Free Google Search Console MCP server and CLI for AI agents. | [iannuttall/seo](https://github.com/iannuttall/seo) | Node; `npx seo login` for your Search Console data |
 | `link-building` | When the user wants to earn backlinks or third-party mentions that lift rankings and AI citations. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `programmatic-seo` | When the user wants to create SEO-driven pages at scale using templates and data. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `schema` | When the user wants to add, fix, or optimize schema markup and structured data on their site. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
-| `seo` | Comprehensive SEO analysis for any website or business type. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
-| `seo-agentic` | Audit and fix agent readiness: the Lighthouse Agentic Browsing fraction, accessibility tree for agents, robots.txt and Content-Signal for AI agents, WAF treatment of agent traffic, | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
-| `seo-ahrefs` | Ahrefs API analyst (extension). | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
-| `seo-backlinks` | Analyze a site's backlink profile, anchors, toxic signals, competitors, gaps, and disavow candidates. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
-| `seo-bing` | Bing Webmaster Tools + IndexNow extension. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | BING_WEBMASTER_API_KEY, INDEXNOW_KEY |
-| `seo-cluster` | Cluster keywords by SERP overlap and design hub-and-spoke content architecture with internal links. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
+| `seo` | Comprehensive SEO analysis for any website or business type. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | Python 3.11+ (run its setup once); Pango for PDF reports |
+| `seo-agentic` | Audit and fix agent readiness: the Lighthouse Agentic Browsing fraction, accessibility tree for agents, robots.txt and Content-Signal for AI agents, WAF treatment of agent traffic, | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | Python 3.11+ (`seo` setup); optional free Google key |
+| `seo-ahrefs` | Ahrefs API analyst (extension). | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | Ahrefs paid plan + MCP server |
+| `seo-backlinks` | Analyze a site's backlink profile, anchors, toxic signals, competitors, gaps, and disavow candidates. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | Python 3.11+ (`seo` setup); free Moz API key; optional DataForSEO credit |
+| `seo-bing` | Bing Webmaster Tools + IndexNow extension. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | BING_WEBMASTER_API_KEY; INDEXNOW_KEY (you make it up) |
+| `seo-cluster` | Cluster keywords by SERP overlap and design hub-and-spoke content architecture with internal links. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | Python 3.11+ (`seo` setup) |
 | `seo-competitor-pages` | Generate SEO-optimized competitor comparison and alternatives pages. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
-| `seo-content` | Evaluate page content for usefulness, E-E-A-T, readability, thinness, and AI citation readiness, plus last-mile draft cleanup (AI-typical phrasing and invisible Unicode watermark c | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
+| `seo-content` | Evaluate page content for usefulness, E-E-A-T, readability, thinness, and AI citation readiness, plus last-mile draft cleanup (AI-typical phrasing and invisible Unicode watermark c | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | Python 3.11+ (`seo` setup) |
 | `seo-content-brief` | Generate competitive SEO content briefs with per-section word counts, competitor scoring, keyword placement guidance, and page-type templates. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
-| `seo-dataforseo` | Live SEO data via DataForSEO MCP server: SERP analysis, keyword research (volume, difficulty, intent, trends), backlink profiles, on-page analysis, competitor and content analysis, | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
-| `seo-drift` | SEO drift monitoring: capture baselines of SEO-critical elements, detect changes, and track regressions over time. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
-| `seo-ecommerce` | Analyze ecommerce SEO across product pages, product schema, Shopping visibility, marketplace signals, and keyword gaps. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
-| `seo-firecrawl` | Full-site crawling, scraping, and site mapping via Firecrawl MCP. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | FIRECRAWL_API_KEY |
-| `seo-flow` | FLOW framework integration: evidence-led SEO using the Find → Leverage → Optimize → Win loop. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
-| `seo-geo` | Audit and improve content for AI Overviews and answer engines, including citability, entity clarity, crawler access, brand signals, and passage structure. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
-| `seo-google` | Google SEO APIs: Search Console (Search Analytics, URL Inspection, Sitemaps), PageSpeed Insights v5, CrUX field data with 25-week history, Indexing API v3, and GA4 organic traffic. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | GOOGLE_API_KEY |
-| `seo-hreflang` | Hreflang and international SEO audit, validation, and generation. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
-| `seo-image-gen` | AI image generation for SEO assets: OG/social preview images, blog hero images, schema images, product photography, infographics. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
-| `seo-images` | Image optimization analysis for SEO and performance. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
+| `seo-dataforseo` | Live SEO data via DataForSEO MCP server: SERP analysis, keyword research (volume, difficulty, intent, trends), backlink profiles, on-page analysis, competitor and content analysis, | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | DataForSEO account with credit + MCP server |
+| `seo-drift` | SEO drift monitoring: capture baselines of SEO-critical elements, detect changes, and track regressions over time. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | Python 3.11+ (`seo` setup) |
+| `seo-ecommerce` | Analyze ecommerce SEO across product pages, product schema, Shopping visibility, marketplace signals, and keyword gaps. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | Python 3.11+ (`seo` setup); optional DataForSEO credit |
+| `seo-firecrawl` | Full-site crawling, scraping, and site mapping via Firecrawl MCP. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | Firecrawl MCP server; free sign-in for whole-site crawls |
+| `seo-flow` | FLOW framework integration: evidence-led SEO using the Find → Leverage → Optimize → Win loop. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | Python 3.11+ (`seo` setup; only to refresh its prompts) |
+| `seo-geo` | Audit and improve content for AI Overviews and answer engines, including citability, entity clarity, crawler access, brand signals, and passage structure. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | Python 3.11+ (`seo` setup) |
+| `seo-google` | Google SEO APIs: Search Console (Search Analytics, URL Inspection, Sitemaps), PageSpeed Insights v5, CrUX field data with 25-week history, Indexing API v3, and GA4 organic traffic. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | Google API key; service account for Search Console and Analytics |
+| `seo-hreflang` | Hreflang and international SEO audit, validation, and generation. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | Python 3.11+ (`seo` setup) |
+| `seo-image-gen` | AI image generation for SEO assets: OG/social preview images, blog hero images, schema images, product photography, infographics. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | Google AI Studio key with billing + nanobanana MCP server |
+| `seo-images` | Image optimization analysis for SEO and performance. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | Python 3.11+ (`seo` setup) |
 | `seo-local` | Audit local SEO, including Google Business Profile, NAP consistency, citations, reviews, local schema, location pages, and multi-location structure. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
-| `seo-maps` | Maps intelligence for local SEO: geo-grid rank tracking, GBP profile auditing via API, review intelligence across Google/Tripadvisor/Trustpilot, cross-platform NAP verification, co | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
-| `seo-matomo` | Matomo Reporting API extension. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | MATOMO_API_TOKEN |
-| `seo-page` | Analyze one supplied URL across on-page, content, technical metadata, schema, images, and performance. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
+| `seo-maps` | Maps intelligence for local SEO: geo-grid rank tracking, GBP profile auditing via API, review intelligence across Google/Tripadvisor/Trustpilot, cross-platform NAP verification, co | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | nothing for the basics; DataForSEO credit for rank grids |
+| `seo-matomo` | Matomo Reporting API extension. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | your own Matomo site + MATOMO_API_TOKEN |
+| `seo-page` | Analyze one supplied URL across on-page, content, technical metadata, schema, images, and performance. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | Python 3.11+ (`seo` setup) |
 | `seo-plan` | Strategic SEO planning for new or existing websites. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
-| `seo-profound` | Profound LLM citation tracker (extension). | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | PROFOUND_API_KEY |
-| `seo-programmatic` | Programmatic SEO planning and analysis for pages generated at scale from data sources. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
-| `seo-schema` | Detect, validate, or generate Schema.org JSON-LD for a supplied page or entity. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
-| `seo-seranking` | SE Ranking AI visibility analyst (extension). | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | SERANKING_API_KEY |
-| `seo-sitemap` | Analyze existing XML sitemaps or generate new ones with industry templates. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
-| `seo-sxo` | Diagnose search-experience and intent mismatches using SERP page types, user stories, and persona scoring. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
-| `seo-technical` | Audit technical SEO across crawlability, indexability, security, URLs, mobile, Core Web Vitals, rendering, structured data, and IndexNow. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
-| `seo-unlighthouse` | Multi-page Lighthouse audit via the MIT-licensed Unlighthouse CLI. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |  |
+| `seo-profound` | Profound LLM citation tracker (extension). | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | Profound Enterprise contract + API key |
+| `seo-programmatic` | Programmatic SEO planning and analysis for pages generated at scale from data sources. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | Python 3.11+ (`seo` setup) |
+| `seo-schema` | Detect, validate, or generate Schema.org JSON-LD for a supplied page or entity. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | Python 3.11+ (`seo` setup) |
+| `seo-seranking` | SE Ranking AI visibility analyst (extension). | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | SE Ranking account + SERANKING_API_KEY |
+| `seo-sitemap` | Analyze existing XML sitemaps or generate new ones with industry templates. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | Python 3.11+ (`seo` setup) |
+| `seo-sxo` | Diagnose search-experience and intent mismatches using SERP page types, user stories, and persona scoring. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | Python 3.11+ (`seo` setup) |
+| `seo-technical` | Audit technical SEO across crawlability, indexability, security, URLs, mobile, Core Web Vitals, rendering, structured data, and IndexNow. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | Python 3.11+ (`seo` setup) |
+| `seo-unlighthouse` | Multi-page Lighthouse audit via the MIT-licensed Unlighthouse CLI. | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | Node 18+; Python 3.11+ (`seo` setup) |
 | `site-architecture` | When the user wants to plan, map, or restructure their website's page hierarchy, navigation, URL structure, or internal linking. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 
 ## Paid ads (`ads`, 37)
@@ -501,9 +501,9 @@ The [Closer](https://github.com/Jakeschincariol/closer-skill) suite: 11 skills t
 | `ads-create` | Create source-grounded paid-ad campaign concepts, messaging, copy, creative briefs, and production plans from a validated brand profile, campaign objective, platform requirements,  | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
 | `ads-creative` | Audit paid-ad copy, images, video, hooks, concepts, format coverage, platform-native fit, message match, creative fatigue, accessibility, and policy across supported platforms. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
 | `ads-dna` | Extract a public-safe brand and offer profile for paid advertising from an authorized website and operator input. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
-| `ads-generate` | Generate paid-ad image assets from a validated creative brief and brand profile using an explicitly configured image provider. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
+| `ads-generate` | Generate paid-ad image assets from a validated creative brief and brand profile using an explicitly configured image provider. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) | an image service with a key or credits |
 | `ads-google` | Audit Google Ads measurement, Search, Shopping, Performance Max, Demand Gen, YouTube-linked inventory, keywords and search terms, negative-keyword generation or review, creative as | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
-| `ads-landing` | Audit paid-ad landing pages for message match, mobile experience, performance, accessibility, trust, forms, consent, tracking, security, and conversion friction. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
+| `ads-landing` | Audit paid-ad landing pages for message match, mobile experience, performance, accessibility, trust, forms, consent, tracking, security, and conversion friction. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) | Python 3 + requests (page fetcher) |
 | `ads-launch` | Draft or explicitly apply a paid-ad campaign launch through Claude Ads capability-gated adapters. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
 | `ads-linkedin` | Audit LinkedIn Ads measurement, Insight Tag and conversions, professional audiences, lead generation, ABM, creative, bidding, budgets, pacing, automation, and policy. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
 | `ads-math` | Calculate and model paid-media CPA, CPL, CPC, CPM, ROAS, MER, break-even targets, contribution margin, LTV:CAC, impression-share opportunity, budgets, forecasts, and experiment eco | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
@@ -511,35 +511,35 @@ The [Closer](https://github.com/Jakeschincariol/closer-skill) suite: 11 skills t
 | `ads-microsoft` | Audit Microsoft Advertising measurement, UET, search and audience campaigns, Google imports, syndication, keywords, creative, bidding, budgets, Copilot inventory, and policy. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
 | `ads-monitor` | Monitor paid-ad account pacing, delivery, performance, creative fatigue, tracking, policy, and data quality across supported platforms. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
 | `ads-optimize` | Diagnose and draft or explicitly apply paid-ad optimizations using evidence, financial constraints, experiments, and capability-gated adapters. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
-| `ads-photoshoot` | Generate rights-cleared paid-ad product photography variants from an authorized source image and validated brand profile. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
+| `ads-photoshoot` | Generate rights-cleared paid-ad product photography variants from an authorized source image and validated brand profile. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) | an image service with a key or credits |
 | `ads-pinterest` | Audit Pinterest Ads measurement, Pinterest Tag and Conversions API, catalog and shopping readiness, visual creative, audiences, Performance+ intent, budgets, brand safety, and repo | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
 | `ads-plan` | Create a professional paid-advertising strategy covering objectives, economics, platform selection, campaign architecture, audiences, budget, creative, measurement, experiments, go | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
 | `ads-reddit` | Audit Reddit Ads measurement, campaign structure, community and interest targeting, creative-native fit, catalog advertising, budgets, brand safety, and reporting. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
 | `ads-report` | Render Markdown, HTML, or PDF paid-advertising reports from a validated Claude Ads JSON run bundle. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
 | `ads-research` | Refresh Claude Ads platform, API, policy, regulation, benchmark, issue, pull-request, fork, and repository evidence. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
 | `ads-server-side-tracking` | Audit server-side paid-media measurement including server-side tag management, platform conversion APIs, event taxonomy, browser/server deduplication, consent, hashing, data qualit | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
-| `ads-setup` | Set up a paid-media client, account, data-source, privacy, and mutation-guardrail profile for Claude Ads. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) | optional ad-platform API tokens |
+| `ads-setup` | Set up a paid-media client, account, data-source, privacy, and mutation-guardrail profile for Claude Ads. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) | Python 3.11+; optional ad-platform API tokens |
 | `ads-snapchat` | Audit Snapchat Ads measurement, Snap Pixel and Conversions API, mobile and app campaigns, creative, AR and catalog formats, audiences, budgets, brand safety, and reporting. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
 | `ads-test` | Design and evaluate paid-ad experiments with hypotheses, randomization units, sample-size and duration assumptions, guardrails, platform experiment tools, analysis, and decision ru | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
 | `ads-tiktok` | Audit TikTok Ads measurement, Pixel, mobile-first creative, audiences, Smart+, Shop and commerce campaigns, bidding, budgets, pacing, attribution, and policy. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
 | `ads-validate` | Validate Claude Ads contracts, scoring inputs, run bundles, capabilities, source freshness, safety, installation, uninstall, or release readiness. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
 | `ads-x` | Audit X Ads measurement, X Pixel and Conversions API, campaign objectives, keyword and conversation targeting, creative, budgets, brand safety, app measurement, and reporting. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
 | `ads-youtube` | Audit YouTube Ads campaign setup, video inventory, Shorts, in-stream, CTV, creative, audiences, brand safety, bidding, and measurement. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) |  |
-| `claude-ads-ads` | Operate professional paid advertising across Google, Meta, YouTube, LinkedIn, TikTok, Microsoft, Apple, Amazon, Reddit, Pinterest, Snapchat, and X. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) | optional ad-platform API tokens |
+| `claude-ads-ads` | Operate professional paid advertising across Google, Meta, YouTube, LinkedIn, TikTok, Microsoft, Apple, Amazon, Reddit, Pinterest, Snapchat, and X. | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) | Python 3.11+; optional ad-platform API tokens |
 
 ## Research (`research`, 11)
 
 | Skill | What it does | Source | Needs |
 |---|---|---|---|
-| ★ `deep-research` | Produce cited research reports from multiple web sources using firecrawl and exa MCP tools — plan sub-questions, search and deep-read sources, then synthesize findings with inline  | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
+| ★ `deep-research` | Produce cited research reports from multiple web sources using firecrawl and exa MCP tools — plan sub-questions, search and deep-read sources, then synthesize findings with inline  | [affaan-m/ecc](https://github.com/affaan-m/ecc) | optional Exa or Firecrawl MCP server |
 | ★ `last30days` | Research what people actually say about any topic in the last 30 days. | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | Python 3; optional keys for more sources |
-| `agent-reach` | Read and search platform content when built-in web tools cannot retrieve it; manage channels and sessions. | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | uv + Agent Reach CLI from GitHub; [setup](tools/SETUP.md#agent-reach) |
+| `agent-reach` | Read and search platform content when built-in web tools cannot retrieve it; manage Agent Reach channels and sessions. | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | uv + Agent Reach CLI (official GitHub package; see tools/SETUP.md) |
 | `best-skills` | Daily cross-platform rankings of AI agent skills (skills.sh, ClawHub, Tencent SkillHub, GitHub, X/HN/Bluesky). | [LinklyAI/best-skills](https://github.com/LinklyAI/best-skills) |  |
 | `competitor-profiling` | When the user wants to research, profile, or analyze competitors from their URLs. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `competitors` | When the user wants to create competitor comparison or alternative pages for SEO and buyer-facing use. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `customer-research` | When the user wants to conduct, analyze, or synthesize customer research. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
-| `documentation-lookup` | Use up-to-date library and framework docs via Context7 MCP instead of training data. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
-| `gods-eye-view` | God's Eye View: a live 3D globe of public signals (flights, ships, satellites, cameras, quakes, fires, weather) that Claude can drive through its MCP server. | [bilawalsidhu/gods-eye-view](https://github.com/bilawalsidhu/gods-eye-view) | git + Node.js 24.14+ (or Pinokio); optional keys; [setup](tools/SETUP.md#gods-eye-view-live-3d-world-globe-for-your-agents) |
+| `documentation-lookup` | Use up-to-date library and framework docs via Context7 MCP instead of training data. | [affaan-m/ecc](https://github.com/affaan-m/ecc) | Context7 MCP server (https://mcp.context7.com/mcp; free) |
+| `gods-eye-view` | God's Eye View: a live 3D globe of public signals (flights, ships, satellites, cameras, quakes, fires, weather) that Claude can drive through its MCP server. | [bilawalsidhu/gods-eye-view](https://github.com/bilawalsidhu/gods-eye-view) | git + Node.js 24.14+ (or Pinokio); optional keys; MCP via claude mcp add (see tools/SETUP.md) |
 | `market-research` | Conduct market research, competitive analysis, investor due diligence, and industry intelligence with source attribution and decision-oriented summaries. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
 | `research` | Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. | [mattpocock/skills](https://github.com/mattpocock/skills) |  |
 
@@ -547,34 +547,34 @@ The [Closer](https://github.com/Jakeschincariol/closer-skill) suite: 11 skills t
 
 | Skill | What it does | Source | Needs |
 |---|---|---|---|
-| ★ `learn` | Use this skill when the user wants intellectual understanding — learning how or why something works, not getting a task done or soliciting Claude's judgment. | Anthropic · supplied by owner |  |
-| ★ `study-guide-builder` | Turns course materials (lecture slides, notes, PDFs, textbook chapters, syllabi, past exams, problem sets, recordings' transcripts) into a study guide shaped to the learner's prefe | supplied by owner | Python 3 |
+| ★ `learn` | Use this skill when the user wants intellectual understanding — learning how or why something works, not getting a task done or soliciting Claude's judgment. | Anthropic (supplied) |  |
+| ★ `study-guide-builder` | Turns course materials (lecture slides, notes, PDFs, textbook chapters, syllabi, past exams, problem sets, recordings' transcripts) into a study guide shaped to the learner's preferences plus a dated study plan up to the exam. | jeiujl (supplied) | Python 3 |
 
 ## Automation & browser agents (`automation`, 22)
 
 | Skill | What it does | Source | Needs |
 |---|---|---|---|
 | ★ `agent-system-blueprints` | Design a done-for-you AI agent system for a client from 11 worked blueprints (sales, marketing, social, ads, finance, research, store, trades office, company brain) and their shared patterns. | jeiujl (written for this library) |  |
-| ★ `agent-browser` | Browser automation CLI for AI agents. | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | npm i -g agent-browser |
+| ★ `agent-browser` | Browser automation CLI for AI agents. | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | agent-browser CLI (`npm i -g agent-browser && agent-browser install`) |
 | ★ `n8n-workflow-patterns` | Proven workflow architectural patterns from real n8n workflows. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) |  |
-| ★ `scrapling` | Scrape public web pages politely with Scrapling: HTTP fetcher, adaptive selectors that survive redesigns, a CLI that saves pages as Markdown, spiders that obey robots.txt, and an MCP server. No logins, no anti-bot bypass. | [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) | Python 3.10+ and `scrapling[fetchers]==0.5.2`; [setup](tools/SETUP.md#scrapling-polite-web-scraping-for-your-agents) |
-| `browser-qa` | Run automated post-deploy UI verification with a browser automation MCP (claude-in-chrome, Playwright, or Puppeteer): console-error and Core Web Vitals smoke checks, form and auth- | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
+| ★ `scrapling` | Scrape public web pages politely with Scrapling: HTTP fetcher, adaptive selectors that survive redesigns, a CLI that saves pages as Markdown, spiders that obey robots.txt, and an MCP server. No logins, no anti-bot bypass. | [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) | Python 3.10+ and scrapling[fetchers]==0.5.2 (pip); optional browser and MCP server (see tools/SETUP.md) |
+| `browser-qa` | Run automated post-deploy UI verification with a browser automation MCP (claude-in-chrome, Playwright, or Puppeteer): console-error and Core Web Vitals smoke checks, form and auth- | [affaan-m/ecc](https://github.com/affaan-m/ecc) | a browser the agent can control (Claude in Chrome or Playwright) |
 | `browser-use` | Direct browser control via CDP for web interaction: automation, scraping, testing, screenshots, and site/app work. | [browser-use/browser-use](https://github.com/browser-use/browser-use) | browser-use CLI (uv tool install browser-use) |
 | `dogfood` | Systematically explore and test a web application to find bugs, UX issues, and other problems. | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | agent-browser CLI |
-| `n8n-agents` | Design n8n AI agents the right way. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | n8n-mcp server (N8N_API_KEY) |
+| `n8n-agents` | Design n8n AI agents the right way. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | n8n-mcp server; your n8n address and N8N_API_KEY |
 | `n8n-binary-and-data` | Handle files and binary data in n8n correctly. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) |  |
 | `n8n-code-javascript` | Write JavaScript code in n8n Code nodes. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) |  |
 | `n8n-code-python` | Write Python in n8n Code nodes (native Python, `language` pythonNative, n8n 2.x). | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) |  |
 | `n8n-code-tool` | Write JavaScript or Python for the n8n Custom Code Tool (@n8n/n8n-nodes-langchain.toolCode) — the AI-agent-callable tool, NOT the workflow Code node. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) |  |
 | `n8n-error-handling` | Wire n8n error handling so failures are loud, structured, and recoverable. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) |  |
 | `n8n-expression-syntax` | Validate n8n expression syntax and fix common errors. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) |  |
-| `n8n-mcp-tools-expert` | Expert guide for using n8n-mcp MCP tools effectively. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | n8n-mcp server (N8N_API_KEY) |
-| `n8n-multi-instance` | Use when an n8n-mcp account targets more than one n8n instance — i.e. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) |  |
-| `n8n-node-configuration` | Operation-aware node configuration guidance. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | n8n-mcp server (N8N_API_KEY) |
-| `n8n-self-hosting` | Deploy a production self-hosted n8n end-to-end to a fresh Linux VM over SSH, using Docker Compose behind a Caddy reverse proxy with automatic HTTPS. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) |  |
+| `n8n-mcp-tools-expert` | Expert guide for using n8n-mcp MCP tools effectively. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | n8n-mcp server (free; N8N_API_KEY only for your own workflows) |
+| `n8n-multi-instance` | Use when an n8n-mcp account targets more than one n8n instance — i.e. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | n8n-mcp connected to two or more n8n servers |
+| `n8n-node-configuration` | Operation-aware node configuration guidance. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | n8n-mcp server (free; no key for lookups) |
+| `n8n-self-hosting` | Deploy a production self-hosted n8n end-to-end to a fresh Linux VM over SSH, using Docker Compose behind a Caddy reverse proxy with automatic HTTPS. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | a Linux server with SSH and a domain |
 | `n8n-subworkflows` | Build reusable, composable n8n sub-workflows. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | n8n-mcp server (N8N_API_KEY) |
-| `n8n-validation-expert` | Interpret validation errors and guide fixing them. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | n8n-mcp server (N8N_API_KEY) |
-| `qa` | QA-test a website or web app and return a 1-5 quality score (5 = flawless, 1 = broken) with evidence. | [browser-use/browser-use](https://github.com/browser-use/browser-use) | uv + browser-use (it offers to install uv) |
+| `n8n-validation-expert` | Interpret validation errors and guide fixing them. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | n8n-mcp server (free; no key for pasted workflows) |
+| `qa` | QA-test a website or web app and return a 1-5 quality score (5 = flawless, 1 = broken) with evidence. | [browser-use/browser-use](https://github.com/browser-use/browser-use) | Browser Use Cloud account + key; uv |
 | `using-n8n-mcp-skills` | Use when building, editing, validating, testing, or debugging an n8n workflow through the n8n-mcp MCP server — designing a flow, configuring a node, writing an expression or Code n | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | n8n-mcp server (N8N_API_KEY) |
 
 ## Desktop control (`desktop`, 10)
@@ -584,9 +584,9 @@ Let the agent use your computer. `agent-desktop` operates any app through its ac
 | Skill | What it does | Source | Needs |
 |---|---|---|---|
 | ★ `agent-desktop` | Operate desktop apps on macOS, Windows, and Linux through native accessibility trees with agent-desktop. | [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | agent-desktop CLI (`-SetupAgentDesktop`) |
-| `agent-desktop-windows` | Windows setup and troubleshooting for agent-desktop: PowerShell refs, interactive sessions, UIPI, foreground-safe routes, and verification. | [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | agent-desktop CLI (`-SetupAgentDesktop`) |
-| `agent-desktop-macos` | macOS setup and troubleshooting for agent-desktop: accessibility permissions, native element identity, application-owned surfaces, and headless refusals. | [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | agent-desktop CLI (`-SetupAgentDesktop`) |
-| `agent-desktop-linux` | Linux setup and troubleshooting for agent-desktop: the AT-SPI bus, toolkit identity, X11 versus Wayland, capture consent, and headless refusals. | [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | agent-desktop CLI (`-SetupAgentDesktop`) |
+| `agent-desktop-windows` | Windows setup and troubleshooting for agent-desktop: PowerShell refs, interactive sessions, UIPI, foreground-safe routes, and verification. | [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | a Windows PC + agent-desktop CLI (`-SetupAgentDesktop`) |
+| `agent-desktop-macos` | macOS setup and troubleshooting for agent-desktop: accessibility permissions, native element identity, application-owned surfaces, and headless refusals. | [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | a Mac + agent-desktop CLI (`--setup-agent-desktop`) |
+| `agent-desktop-linux` | Linux setup and troubleshooting for agent-desktop: the AT-SPI bus, toolkit identity, X11 versus Wayland, capture consent, and headless refusals. | [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | a Linux desktop + agent-desktop CLI (`--setup-agent-desktop`) |
 | `desktop-commander-overview` | Use for Desktop Commander MCP capabilities — persistent shells and REPLs, long-running processes, filesystem beyond the workspace, structured files (.xlsx, .docx, .pdf, images) and | [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) | Desktop Commander MCP server |
 | `terminal` | Use Desktop Commander for terminal and command-line work, especially anything that needs a shell whose state persists across turns: Python/Node REPLs, database shells, dev servers  | [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) | Desktop Commander MCP server |
 | `computer-health-check` | Run a comprehensive, read-only health check on the user's computer and return a scored chat summary with prioritized, plain-English recommendations and safe cleanup suggestions. | [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) | Desktop Commander MCP server |
@@ -610,7 +610,7 @@ Your Obsidian vault as the shared memory of every AI agent you use (Karpathy's "
 | Skill | What it does | Source | Needs |
 |---|---|---|---|
 | ★ `copywriting` | When the user wants to write, rewrite, or improve marketing copy for any page, including homepage, landing pages, pricing pages, feature pages, about pages, or product pages. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
-| ★ `false-flag-humanizer` | Use when someone's own human-written essay, report, or assignment was flagged as AI-generated (or they expect it to be) by a detector such as GPTZero, Turnitin, ZeroGPT, Scribbr, C | supplied by owner | Python 3 |
+| ★ `false-flag-humanizer` | Use when someone's own human-written essay, report, or assignment was flagged as AI-generated (or they expect it to be) by a detector such as GPTZero, Turnitin, ZeroGPT, Scribbr, Copyleaks, QuillBot, or Grammarly. | jeiujl (supplied) | Python 3 |
 | ★ `humanizer` | Rewrite AI-sounding text so it reads like the writer without changing what it says. | [blader/humanizer](https://github.com/blader/humanizer) |  |
 | ★ `writing-plans` | Use when you have a spec or requirements for a multi-step task, before touching code | [obra/superpowers](https://github.com/obra/superpowers) |  |
 | `antislop-copywriting` | Copy and text skill for antislop. | [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) |  |
@@ -643,7 +643,7 @@ Your Obsidian vault as the shared memory of every AI agent you use (Karpathy's "
 |---|---|---|---|
 | ★ `library-router` | Finds the best skill or agent in this library for a task and reads only the 1-3 that fit, so the rest of the library costs nothing until it's needed. | jeiujl (written for this library) | This repo cloned on the same computer (the installer fills in its location) |
 | ★ `find-skills` | Helps users discover and install agent skills when they ask questions like "how do I do X", "find a skill for X", "is there a skill that can...", or express interest in extending c | [vercel-labs/skills](https://github.com/vercel-labs/skills) |  |
-| ★ `skill-creator` | Create new skills, modify and improve existing skills, and measure skill performance. | [anthropics/skills](https://github.com/anthropics/skills) |  |
+| ★ `skill-creator` | Create new skills, modify and improve existing skills, and measure skill performance. | [anthropics/skills](https://github.com/anthropics/skills) | pip install pyyaml |
 | `academy-guide` | Stop and check this skill before finishing any reply to a question about how to use Claude or a Claude product — it recommends matching courses, tutorials, and use cases from Claud | [anthropics/skills](https://github.com/anthropics/skills) |  |
 | `claude-api` | - Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration. | [anthropics/skills](https://github.com/anthropics/skills) |  |
 | `discernment-nudge` | After you give a substantive answer or draft that the user may act on — advice or recommendations, drafted artifacts such as goals, plans, pitches, proposals, or emails, estimates  | [anthropics/skills](https://github.com/anthropics/skills) |  |
@@ -651,7 +651,7 @@ Your Obsidian vault as the shared memory of every AI agent you use (Karpathy's "
 | `mcp-builder` | Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. | [anthropics/skills](https://github.com/anthropics/skills) |  |
 | `prompt-optimizer` | Analyze draft prompts, detect intent and missing context, match ECC commands, skills, and agents, and output a ready-to-paste optimized prompt with diagnosis and rationale — adviso | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
 | `setup-matt-pocock-skills` | Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. | [mattpocock/skills](https://github.com/mattpocock/skills) |  |
-| `skill-improver` | Runs an autonomous review-and-fix improvement loop over a Claude Code skill until a review comes back clean, with a cross-round findings ledger, escalation when fixes stop convergi | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
+| `skill-improver` | Runs an autonomous review-and-fix improvement loop over a Claude Code skill until a review comes back clean, with a cross-round findings ledger, escalation when fixes stop convergi | [trailofbits/skills](https://github.com/trailofbits/skills) | Claude Code + the plugin-dev plugin; uv |
 | `subagent-driven-development` | Use when executing implementation plans with independent tasks in the current session | [obra/superpowers](https://github.com/obra/superpowers) |  |
 | `using-agent-skills` | Discovers and invokes agent skills. | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) |  |
 | `wizard` | Generate an interactive bash wizard that walks a human through steps only they can perform. | [mattpocock/skills](https://github.com/mattpocock/skills) |  |

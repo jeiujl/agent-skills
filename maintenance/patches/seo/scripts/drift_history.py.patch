@@ -1,0 +1,28 @@
+Print a command that works here: it named a path that isn't in this library.
+
+--- a/seo/scripts/drift_history.py
++++ b/seo/scripts/drift_history.py
+@@ -12,11 +12,13 @@
+ import json
+ import os
+ import sys
++from urllib.parse import quote
+ 
+ SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
+ sys.path.insert(0, SCRIPTS_DIR)
+ 
+ from drift_baseline import DB_PATH, init_db, normalize_url, url_hash  # noqa: E402
++from runtime import launcher_command  # noqa: E402
+ 
+ 
+ def get_history(url: str, limit: int = 20) -> dict:
+@@ -120,7 +122,8 @@
+ 
+     if not result["baselines"]:
+         print(f"\nNo baselines found for {result['url']}.", file=sys.stderr)
+-        print("Run `python scripts/drift_baseline.py <url>` to capture the first baseline.", file=sys.stderr)
++        page = quote(result["url"], safe=":/?&=%+,;@~#[]")  # nothing a shell would act on
++        print(f"To capture the first one, run: {launcher_command('run', 'drift_baseline.py', page)}", file=sys.stderr)
+ 
+ 
+ if __name__ == "__main__":

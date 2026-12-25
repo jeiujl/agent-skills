@@ -5,13 +5,15 @@ description: "Run a source-grounded paid-advertising audit for one or more of Go
 
 # Paid Advertising Audit
 
+This skill's folder is `${CLAUDE_SKILL_DIR}`. If you see a variable there and not a path, your agent doesn't fill it in: use the full path of the folder this SKILL.md is in. Do the same for `CLAUDE_SKILL_DIR` in the reference files, where it is never filled in. Shared references and tools are in the `claude-ads-ads` skill, installed next to this one; run the Python tools as `PYTHONPATH="${CLAUDE_SKILL_DIR}/../claude-ads-ads/scripts" python3 -m claude_ads_core <command>`. The named workers (`audit-google`, `research-worker` and so on) are agents, installed with `./install.sh --agents core,ads` in the agent-skills folder (Windows: `.\install.ps1 -Agents core,ads`). Without them, start a general-purpose agent per slice, or do the slices one after another yourself.
+
 Produce a versioned JSON audit bundle first, then render human deliverables from
 that bundle. Never aggregate prose-only worker reports or claim coverage for a
 platform whose required worker, sources, inputs, or controls are missing.
 
 ## Procedure
 
-1. Read the main `ads` operating contract and thinking framework.
+1. Read `${CLAUDE_SKILL_DIR}/../claude-ads-ads/SKILL.md`, the main operating contract and thinking framework.
 2. Create a run manifest with business context, date window, currency, timezone,
    requested platforms, scopes, available data, and privacy classification.
 3. Normalize exports, screenshots, manual metrics, or authenticated reads into an

@@ -221,6 +221,17 @@ def history(data, contact_id=None, deal_id=None):
     return sorted(out, key=lambda a: a["date"])
 
 
+def file_name(data, deal):
+    """The customer's name, for a file about this deal. Only the customer's oldest deal gets it: a later one
+    gets its own id, so that it never replaces the first one's file."""
+    def customer(d):
+        c = find(data["contacts"], d["contact_id"]) or {}
+        return slug(c.get("company") or c.get("name") or "")
+    name = customer(deal)
+    oldest = min((d for d in data["deals"] if customer(d) == name), key=lambda d: d.get("created") or "")
+    return name if oldest is deal else slug(deal["id"])
+
+
 def last_touch(data, deal):
     acts = history(data, deal_id=deal["id"]) or history(data, contact_id=deal["contact_id"])
     return acts[-1]["date"][:10] if acts else deal.get("created")

@@ -27,9 +27,9 @@ Unified design skill: brand, tokens, UI, logo, CIP, slides, banners, social phot
 
 | Task | Sub-skill | Details |
 |------|-----------|---------|
-| Brand identity, voice, assets | `brand` | Bundled sibling skill |
-| Tokens, specs, CSS vars | `design-system` | Bundled sibling skill |
-| shadcn/ui, Tailwind, code | `ui-styling` | Bundled sibling skill |
+| Brand identity, voice, assets | `uupm-brand` | Bundled sibling skill |
+| Tokens, specs, CSS vars | `uupm-design-system` | Bundled sibling skill |
+| shadcn/ui, Tailwind, code | `uupm-ui-styling` | Bundled sibling skill |
 | Logo creation, AI generation | Logo (built-in) | `references/logo-design.md` |
 | CIP mockups, deliverables | CIP (built-in) | `references/cip-design.md` |
 | Presentations, pitch decks | Slides (built-in) | `references/slides.md` |
@@ -224,7 +224,7 @@ python3 scripts/icon/generate.py --prompt "user profile" --sizes "16,24,32,48" -
 
 ## Social Photos (Built-in)
 
-Multi-platform social image design: HTML/CSS → screenshot export. Uses the bundled `ui-ux-pro-max`, `brand`, and `design-system` skills; screenshot export runs through Chrome headless, Playwright, or Puppeteer (see the reference).
+Multi-platform social image design: HTML/CSS → screenshot export. Uses the bundled `ui-ux-pro-max`, `uupm-brand`, and `uupm-design-system` skills; screenshot export runs through Chrome headless, Playwright, or Puppeteer (see the reference).
 
 Load `references/social-photos-design.md` for sizes, templates, best practices.
 
@@ -233,7 +233,7 @@ Load `references/social-photos-design.md` for sizes, templates, best practices.
 1. **Orchestrate** — Track the steps below with the runtime's native task list; parallel subagents for independent work
 2. **Analyze** — Parse prompt: subject, platforms, style, brand context, content elements
 3. **Ideate** — 3-5 concepts, present via `AskUserQuestion`
-4. **Design** — bundled `brand` → `design-system` → `ui-ux-pro-max` skills; HTML per idea × size
+4. **Design** — bundled `uupm-brand` → `uupm-design-system` → `ui-ux-pro-max` skills; HTML per idea × size
 5. **Export** — Chrome headless, Playwright, or Puppeteer screenshot at exact px (2x device scale factor where the tool supports it; see the reference)
 6. **Verify** — Open the exported PNGs in an available browser or image viewer and inspect them; fix layout/styling issues and re-export
 7. **Report** — Summary to `plans/reports/` with design decisions
@@ -258,9 +258,9 @@ Load `references/social-photos-design.md` for sizes, templates, best practices.
 
 ### New Design System
 
-1. **Brand** (brand skill) → Define colors, typography, voice
-2. **Tokens** (design-system skill) → Create semantic token layers
-3. **Implement** (ui-styling skill) → Configure Tailwind, shadcn/ui
+1. **Brand** (`uupm-brand` skill) → Define colors, typography, voice
+2. **Tokens** (`uupm-design-system` skill) → Create semantic token layers
+3. **Implement** (`uupm-ui-styling` skill) → Configure Tailwind, shadcn/ui
 
 ## References
 

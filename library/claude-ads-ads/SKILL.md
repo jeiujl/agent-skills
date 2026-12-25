@@ -5,6 +5,8 @@ description: "Operate professional paid advertising across Google, Meta, YouTube
 
 # Claude Ads
 
+This skill's folder is `${CLAUDE_SKILL_DIR}`. If you see a variable there and not a path, your agent doesn't fill it in: use the full path of the folder this SKILL.md is in. Do the same for `CLAUDE_SKILL_DIR` in the reference files, where it is never filled in. The `claude_ads_core` Python tools are in its `scripts/` folder: run them as `PYTHONPATH="${CLAUDE_SKILL_DIR}/scripts" python3 -m claude_ads_core <command>` (PowerShell: `$env:PYTHONPATH="${CLAUDE_SKILL_DIR}\scripts"; py -3 -m claude_ads_core <command>`). Most need nothing extra; the PDF tool needs `pip install -r "${CLAUDE_SKILL_DIR}/requirements.txt"` and, on Windows, also the Pango library (see WeasyPrint's installation page); without it, make the HTML report and print it to PDF from the browser. Image generation also needs the provider's package (`openai`, `google-genai` or `replicate`) and your key. The browser tools (landing-page analysis, screenshots) also need `playwright install chromium` and a signed egress attestation; `fetch_page.py` needs neither. The named workers (`audit-google`, `research-worker` and so on) are agents, installed with `./install.sh --agents core,ads` in the agent-skills folder (Windows: `.\install.ps1 -Agents core,ads`). Without them, start a general-purpose agent per slice, or do the slices one after another yourself.
+
 Act as the conductor for a source-grounded paid-media operating system. Keep
 internal routing concise, load only the platform and workflow material needed,
 and make every completion claim traceable to evidence produced in the run.
@@ -149,8 +151,8 @@ creative review, tracking, finance, or compliance only when they can proceed
 independently. Keep requirement interpretation, architecture decisions, scoring,
 and final acceptance in the conductor context.
 
-Use `agents/research-worker.md` for a bounded source, license, issue, pull-request,
-or repository slice. Use `agents/skill-reviewer.md` for a fresh-context review of
+Use the `research-worker` agent for a bounded source, license, issue, pull-request,
+or repository slice. Use a fresh agent for a review of
 routing, progressive disclosure, prompt contracts, and safety boundaries.
 
 Every task packet specifies:
@@ -330,7 +332,7 @@ never hardcode `~/.claude`. Load only what the request needs:
 - `references/status-contract.md`: deterministic `/ads status` and `/ads next` evidence and priority rules.
 - `references/prompt-patterns.md`: worked routing, worker, evidence, mutation, and
   partial-failure examples for subtle cases.
-- `claude_ads_core/schemas/v1/`: strict workflow and orchestration contracts;
+- `scripts/claude_ads_core/schemas/v1/`: strict workflow and orchestration contracts;
   load only the schema for the artifact being produced or checked.
 - Platform audit and creative-spec references only for active platforms.
 - Workflow sub-skills only for the selected command.

@@ -1,0 +1,43 @@
+Read and write text as UTF-8: Windows would use its own code page.
+
+--- a/patching-bugs/scripts/records.py
++++ b/patching-bugs/scripts/records.py
+@@ -123,8 +123,8 @@
+     if not re.fullmatch(r"[a-z-]+", kind):
+         raise RecordError(f"invalid record kind: {kind}")
+     try:
+-        schema = json.loads((SCHEMA_DIR / f"{kind}.schema.json").read_text())
+-        record = json.loads(path.read_text())
++        schema = json.loads((SCHEMA_DIR / f"{kind}.schema.json").read_text(encoding="utf-8"))
++        record = json.loads(path.read_text(encoding="utf-8"))
+     except (OSError, json.JSONDecodeError) as exc:
+         raise RecordError(f"cannot load {path}: {exc}") from exc
+     validate(record, schema)
+@@ -190,7 +190,8 @@
+         json.dumps(
+             {"schema_version": 1, "files": _file_hashes(directory)}, indent=2, sort_keys=True
+         )
+-        + "\n"
++        + "\n",
++        encoding="utf-8",
+     )
+     return path
+ 
+@@ -199,7 +200,7 @@
+     """Reject changed, missing, or extra step files."""
+     path = directory / "manifest.json"
+     try:
+-        manifest = json.loads(path.read_text())
++        manifest = json.loads(path.read_text(encoding="utf-8"))
+     except (OSError, json.JSONDecodeError) as exc:
+         raise RecordError(f"cannot load {path}: {exc}") from exc
+     if set(manifest) != {"schema_version", "files"} or manifest["schema_version"] != 1:
+@@ -221,7 +222,7 @@
+     try:
+         local = relative.relative_to(step).as_posix()
+         directory = run_dir / step
+-        manifest = json.loads((directory / "manifest.json").read_text())["files"]
++        manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))["files"]
+         path = run_dir / relative
+         if local not in manifest or not path.is_file() or path.is_symlink():
+             return None

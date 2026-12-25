@@ -1,0 +1,176 @@
+Finds the skills folder from its own location and the settings file through CLAUDE_CONFIG_DIR, checks for the skill before it asks for the key, reads settings files as UTF-8, starts npx servers through cmd, and no longer names files that aren't in this library. No longer sets FIELD_CONFIG_PATH: that file switched off the server's own filter and broke the connection. Downloads the server without starting it.
+
+--- a/seo/extensions/dataforseo/install.ps1
++++ b/seo/extensions/dataforseo/install.ps1
+@@ -11,13 +11,11 @@
+ Write-Host ""
+ 
+ # Check prerequisites
+-$SeoSkillDir = "$env:USERPROFILE\.claude\skills\seo"
+-if (-not (Test-Path $SeoSkillDir)) {
+-    Write-Host "[X] Claude SEO is not installed." -ForegroundColor Red
+-    Write-Host "  Install it first: irm https://raw.githubusercontent.com/AgriciDaniel/claude-seo/main/install.ps1 | iex"
+-    exit 1
+-}
+-Write-Host "[OK] Claude SEO detected" -ForegroundColor Green
++$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
++# This script sits in <skills folder>\seo\extensions\dataforseo.
++$SkillDir = Join-Path ([System.IO.Path]::GetFullPath((Join-Path $ScriptDir "../../.."))) "seo-dataforseo"
++if (-not (Test-Path "$SkillDir\SKILL.md")) { throw "Add the seo-dataforseo skill first (in the agent-skills folder): .\install.ps1 -Add seo-dataforseo" }
++Write-Host "[OK] Found skill: $SkillDir" -ForegroundColor Green
+ 
+ $nodeCmd = Get-Command -Name node -ErrorAction SilentlyContinue
+ if ($null -eq $nodeCmd) {
+@@ -41,6 +39,10 @@
+ Write-Host "[OK] npx detected" -ForegroundColor Green
+ 
+ # Prompt for credentials
++if ($Host.Name -eq "ConsoleHost" -and [Console]::IsInputRedirected) { throw "This script asks for your login. Run it yourself in a PowerShell window." }
++Write-Host ""
++Write-Host "This connects Claude Code. For Codex, follow the Codex section in"
++Write-Host "  $ScriptDir\docs\DATAFORSEO-SETUP.md"
+ Write-Host ""
+ Write-Host "DataForSEO API credentials required." -ForegroundColor Yellow
+ Write-Host "Sign up at: https://app.dataforseo.com/register"
+@@ -61,84 +63,68 @@
+     exit 1
+ }
+ 
+-# Determine source directory
+-$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+-if (Test-Path "$ScriptDir\skills\seo-dataforseo\SKILL.md") {
+-    $SourceDir = $ScriptDir
+-} elseif (Test-Path "$ScriptDir\extensions\dataforseo\skills\seo-dataforseo\SKILL.md") {
+-    $SourceDir = "$ScriptDir\extensions\dataforseo"
+-} else {
+-    Write-Host "[X] Cannot find extension source files." -ForegroundColor Red
+-    Write-Host "  Run this script from the claude-seo repo."
+-    exit 1
+-}
+-
+-# Set paths
+-$SkillDir = "$env:USERPROFILE\.claude\skills\seo-dataforseo"
+-$AgentDir = "$env:USERPROFILE\.claude\agents"
+ # MCP servers live in ~/.claude.json (the file `claude mcp add` writes).
+ # NOT ~/.claude/settings.json - `mcpServers` is not a key Claude Code reads
+ # there, so entries written to settings.json silently never load.
+-$McpConfigFile = "$env:USERPROFILE\.claude.json"
+-$FieldConfigPath = "$SeoSkillDir\dataforseo-field-config.json"
++# With CLAUDE_CONFIG_DIR set, Claude Code keeps the file in that folder.
++$McpConfigFile = Join-Path $(if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { $env:USERPROFILE }) ".claude.json"
+ 
+-# Install skill
++# Merge MCP config into ~/.claude.json with Node, which reads and writes it the
++# way Claude Code does. ConvertFrom-Json would change other settings: Windows
++# PowerShell 5.1 garbles non-English text, and it stops when two project paths
++# differ only in upper and lower case (C:/ and c:/), which is common in this file.
+ Write-Host ""
+-Write-Host "-> Installing DataForSEO skill..." -ForegroundColor Yellow
+-New-Item -ItemType Directory -Force -Path $SkillDir | Out-Null
+-if (-not (Test-Path "$SkillDir\SKILL.md")) { throw "Add the seo-dataforseo skill first (in the agent-skills folder): .\install.ps1 -Add seo-dataforseo" }
+-
+-# Install agent
+-Write-Host "-> Installing DataForSEO agent..." -ForegroundColor Yellow
+-
+-# Install field config
+-Write-Host "-> Installing field config..." -ForegroundColor Yellow
+-Copy-Item -Force "$SourceDir\field-config.json" $FieldConfigPath
+-
+-# Merge MCP config into ~/.claude.json
+ Write-Host "-> Configuring MCP server..." -ForegroundColor Yellow
+-
+-$settingsContent = if (Test-Path $McpConfigFile) { Get-Content $McpConfigFile -Raw | ConvertFrom-Json } else { [pscustomobject]@{} }
+-if (-not $settingsContent.mcpServers) { $settingsContent | Add-Member -NotePropertyName mcpServers -NotePropertyValue ([pscustomobject]@{}) -Force }
+-$settingsContent.mcpServers | Add-Member -NotePropertyName 'dataforseo' -NotePropertyValue @{
+-    command = 'npx'
+-    args = @('-y', 'dataforseo-mcp-server@2.8.10')
+-    env = @{
+-        DATAFORSEO_USERNAME = $DfseUsername
+-        DATAFORSEO_PASSWORD = $DfsePassword
+-        ENABLED_MODULES = 'SERP,KEYWORDS_DATA,ONPAGE,DATAFORSEO_LABS,BACKLINKS,DOMAIN_ANALYTICS,BUSINESS_DATA,CONTENT_ANALYSIS,AI_OPTIMIZATION'
+-        FIELD_CONFIG_PATH = $FieldConfigPath
+-    }
+-} -Force
+-# Write atomically: stage to a temp file in the same directory, then swap
+-# it into place, so a crash mid-write never leaves ~/.claude.json truncated
+-# or half-written (it is shared with Claude Code and other installers).
+-# -Depth 100 (not the ConvertTo-Json default of 2) so an existing
+-# ~/.claude.json with deeply nested config round-trips intact.
+-$TempConfigFile = Join-Path (Split-Path -Parent $McpConfigFile) ".claude.json.$([guid]::NewGuid().ToString('N')).tmp"
+-$jsonText = $settingsContent | ConvertTo-Json -Depth 100
+-# Write without a byte-order mark: on Windows PowerShell 5.1, Set-Content -Encoding UTF8
+-# emits a BOM and Node's JSON.parse rejects it, which would make ~/.claude.json unreadable.
+-[System.IO.File]::WriteAllText($TempConfigFile, $jsonText, (New-Object System.Text.UTF8Encoding $false))
+-Move-Item -Path $TempConfigFile -Destination $McpConfigFile -Force
++$js = @'
++const fs = require('fs'), path = require('path');
++const file = process.argv[2];
++let data = {};
++if (fs.existsSync(file)) {
++  try { data = JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '')); }
++  catch (e) { console.error('x ' + file + ' is not valid JSON. Nothing was changed; fix it and rerun.'); process.exit(1); }
++}
++data.mcpServers = data.mcpServers || {};
++data.mcpServers['dataforseo'] = {
++  command: 'cmd',  // Claude Code asks for this wrapper around npx on Windows
++  args: ['/c', 'npx', '-y', 'dataforseo-mcp-server@2.8.10'],
++  env: {
++    DATAFORSEO_USERNAME: process.env.CLAUDE_SEO_USERNAME,
++    DATAFORSEO_PASSWORD: process.env.CLAUDE_SEO_SECRET,
++    ENABLED_MODULES: 'SERP,KEYWORDS_DATA,ONPAGE,DATAFORSEO_LABS,BACKLINKS,DOMAIN_ANALYTICS,BUSINESS_DATA,CONTENT_ANALYSIS,AI_OPTIMIZATION'
++  }
++};
++// Write to a temp file and swap it in, so a crash never leaves a half-written file.
++const tmp = file + '.' + process.pid + '.tmp';
++try {
++  fs.mkdirSync(path.dirname(file), { recursive: true });
++  fs.writeFileSync(tmp, JSON.stringify(data, null, 2), { mode: 0o600 });
++  fs.renameSync(tmp, file);
++} catch (e) { fs.rmSync(tmp, { force: true }); console.error('x ' + e.message); process.exit(1); }
++'@
++$env:CLAUDE_SEO_USERNAME = $DfseUsername
++$env:CLAUDE_SEO_SECRET = $DfsePassword
++try {
++    $js | node - $McpConfigFile
++    # A native command's non-zero exit does not throw, even with Stop.
++    if ($LASTEXITCODE -ne 0) { throw "Nothing was saved (node exited $LASTEXITCODE). See the message above." }
++} finally { Remove-Item Env:CLAUDE_SEO_SECRET, Env:CLAUDE_SEO_USERNAME -ErrorAction SilentlyContinue }
+ # Restrict the credential-bearing settings file to the current user only.
+ try {
+     icacls $McpConfigFile /inheritance:r /grant:r "${env:USERNAME}:F" | Out-Null
+ } catch {
+     Write-Host "  Note: could not restrict ~/.claude.json ACL; review manually." -ForegroundColor Yellow
+ }
+-Write-Host "  [OK] MCP server configured in ~/.claude.json" -ForegroundColor Green
++Write-Host "  [OK] MCP server configured in $McpConfigFile" -ForegroundColor Green
+ 
+-# Pre-warm npx package
+-Write-Host "-> Pre-downloading dataforseo-mcp-server..." -ForegroundColor Yellow
+-try {
+-    & npx -y dataforseo-mcp-server@2.8.10 --help 2>&1 | Out-Null
+-} catch {
+-    # Ignore errors from pre-warm
+-}
++# Pre-warm npx package without starting the server, which waits for input forever.
++# Continue: with Stop, 5.1 ends the script when npx prints a warning.
++Write-Host "-> Pre-downloading dataforseo-mcp-server (your login is already saved)..." -ForegroundColor Yellow
++$ErrorActionPreference = "Continue"
++& npx --yes --package=dataforseo-mcp-server@2.8.10 -- node -e 0 *> $null
++if ($LASTEXITCODE -ne 0) { Write-Host "  ! The download failed. Claude Code tries again when it starts the server." -ForegroundColor Yellow }
+ 
+ Write-Host ""
+-Write-Host "[OK] DataForSEO extension installed successfully!" -ForegroundColor Green
++Write-Host "[OK] DataForSEO is set up in Claude Code." -ForegroundColor Green
+ Write-Host ""
+ Write-Host "Usage:" -ForegroundColor Cyan
+ Write-Host "  1. Start Claude Code:  claude"
+@@ -148,5 +134,7 @@
+ Write-Host "     /seo dataforseo backlinks example.com"
+ Write-Host "     /seo dataforseo ai-mentions your brand"
+ Write-Host ""
+-Write-Host "All 23 commands: see extensions\dataforseo\README.md"
+-Write-Host "To uninstall: .\extensions\dataforseo\uninstall.ps1"
++Write-Host "All commands: see $SkillDir\SKILL.md"
++Write-Host ""
++Write-Host "Check that the server starts (a wrong password only shows on the first request):"
++Write-Host "  claude mcp list"

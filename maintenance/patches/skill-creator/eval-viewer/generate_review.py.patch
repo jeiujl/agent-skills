@@ -1,0 +1,36 @@
+Find the prompt when eval_metadata.json is two folders up, and don't stop when only some tests have an eval_id. The page showed nothing when an output contained "</script>".
+
+--- a/skill-creator/eval-viewer/generate_review.py
++++ b/skill-creator/eval-viewer/generate_review.py
+@@ -61,7 +61,8 @@
+     """Recursively find directories that contain an outputs/ subdirectory."""
+     runs: list[dict] = []
+     _find_runs_recursive(workspace, workspace, runs)
+-    runs.sort(key=lambda r: (r.get("eval_id", float("inf")), r["id"]))
++    # Numbers, then names, then runs without an id: Python can't compare them with each other
++    runs.sort(key=lambda r: (r["eval_id"] is None, isinstance(r["eval_id"], str), r["eval_id"] or 0, r["id"]))
+     return runs
+ 
+ 
+@@ -88,7 +89,11 @@
+     eval_id = None
+ 
+     # Try eval_metadata.json
+-    for candidate in [run_dir / "eval_metadata.json", run_dir.parent / "eval_metadata.json"]:
++    for candidate in [
++        run_dir / "eval_metadata.json",
++        run_dir.parent / "eval_metadata.json",
++        run_dir.parent.parent / "eval_metadata.json",  # <eval>/<config>/run-N/
++    ]:
+         if candidate.exists():
+             try:
+                 metadata = json.loads(candidate.read_text(encoding="utf-8"))
+@@ -276,7 +281,7 @@
+     if benchmark:
+         embedded["benchmark"] = benchmark
+ 
+-    data_json = json.dumps(embedded)
++    data_json = json.dumps(embedded).replace("<", "\\u003c")  # "</script>" in an output would end the page here
+ 
+     return template.replace("/*__EMBEDDED_DATA__*/", f"const EMBEDDED_DATA = {data_json};")
+ 

@@ -45,6 +45,19 @@ Notes: an app running as administrator can only be controlled from an agent runn
 ### Remote Control (cloud sessions using a folder on your PC)
 In the Claude desktop app: Settings → Claude Code → **Remote Control**, then share specific folders (not your whole user folder). A Claude Code session in the cloud can then ask to work in that folder, and you approve each request. It only works while the desktop app is running, and may not be available on every account.
 
+## SEO tools (claude-seo)
+
+The `seo` skill and the 32 around it (`seo-technical`, `seo-drift`, `seo-schema` and so on) share a set of Python tools: a page fetcher, a before/after comparison, schema and sitemap checks, a PDF report. They are in the `seo` skill and need a one-time setup:
+
+1. **Python 3.11 to 3.14** ([python.org](https://www.python.org/downloads/); on Windows tick "Add python.exe to PATH").
+2. Install the skill: `.\install.ps1 -Add seo-technical` (any of them brings `seo` along).
+3. In Claude Code, ask: *"Run the SEO skill's setup."* Claude runs `scripts/claude-seo setup`, which puts the Python packages in a folder of their own, so nothing else on your computer changes. **Do this again after an update** if a tool says its packages are out of date.
+4. Only for PDF reports: the free library **Pango**. Mac: `brew install pango`. Windows: follow [WeasyPrint's steps](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#windows). Without it, ask for the report as HTML.
+
+Everything that needs no account works after that. The add-ons in `seo/extensions/` (Ahrefs, DataForSEO, Firecrawl, Bing Webmaster, Matomo, SE Ranking, Profound, Google image generation) each need your own account and key. Run the add-on's `install.ps1` (Mac / Linux: `install.sh`) in your own terminal and type the key there. Never paste a key into a chat. On Windows, the image one has no `install.ps1`: its guide, `seo/extensions/banana/docs/BANANA-SETUP.md`, shows the one command to run. The scripts connect Claude Code; each guide in `docs/` has the lines to add for Codex.
+
+**Set up Ahrefs or DataForSEO before December 24, 2026?** Run its setup script once more. The old one saved the Ahrefs key under a name the server doesn't read, and gave DataForSEO a file that broke its connection.
+
 ## Central brain (Obsidian)
 
 One Obsidian vault, kept in a private git repo, that every agent reads from and writes to: Claude Code, Codex, the Claude desktop app, cloud sessions, any other model. It follows Karpathy's ["LLM wiki"](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) pattern: raw sources go in `05 Raw/` and are never edited, agents keep the linked notes (projects, repos, sessions, clients, tools, knowledge) current, and the vault's own `AGENTS.md` holds the rules. You read it in Obsidian (graph view, canvas, dashboards).

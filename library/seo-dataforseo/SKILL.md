@@ -19,6 +19,8 @@ metadata:
 
 # DataForSEO: Live SEO Data (Extension)
 
+This skill's folder is `${CLAUDE_SKILL_DIR}`. If you see a variable there and not a path, your agent doesn't fill it in: use the full path of the folder this SKILL.md is in. Do the same for `CLAUDE_SKILL_DIR` in the reference files, where it is never filled in. The shared SEO tools are in the `seo` skill, which is installed next to this one. Before their first use, tell the user and run `"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" setup` once: it installs Python packages into a folder of its own (Python 3.11 to 3.14). The setup script asks for an account key, so the user runs it in their own terminal. Never ask for a key in chat.
+
 Live search data via the DataForSEO MCP server. Provides real-time SERP results
 (organic + images), keyword metrics, backlink profiles, on-page analysis, content
 analysis, business listings, AI visibility checking, and LLM mention tracking
@@ -28,8 +30,9 @@ across 9 API modules with 79+ MCP tools.
 
 This skill requires the DataForSEO extension to be installed:
 ```bash
-./extensions/dataforseo/install.sh
+${CLAUDE_SKILL_DIR}/../seo/extensions/dataforseo/install.sh
 ```
+On Windows, in PowerShell: `powershell -ExecutionPolicy Bypass -File "${CLAUDE_SKILL_DIR}\..\seo\extensions\dataforseo\install.ps1"`
 
 **Check availability:** Before using any DataForSEO tool, verify the MCP server
 is connected by checking if `serp_organic_live_advanced` or any DataForSEO tool
@@ -48,7 +51,7 @@ DataForSEO charges per API call. Be efficient:
 
 **Before every DataForSEO MCP call**, run cost estimation:
 ```
-"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run dataforseo_costs.py check <endpoint> [--count N]
+"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" run dataforseo_costs.py check <endpoint> [--count N]
 ```
 
 - If `"status": "approved"` → proceed with the API call
@@ -57,7 +60,7 @@ DataForSEO charges per API call. Be efficient:
 
 **After each API call completes**, log the cost:
 ```
-"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run dataforseo_costs.py log <endpoint> <actual_cost>
+"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" run dataforseo_costs.py log <endpoint> <actual_cost>
 ```
 
 **User commands for cost management:**
@@ -381,7 +384,7 @@ Additional DataForSEO MCP tools are available for internal use but do not have d
 
 When DataForSEO MCP tools are available, other claude-seo skills can leverage live data:
 
-- **seo-audit**: Spawn `seo-dataforseo` agent for real SERP, backlink, on-page, and listings data
+- **claude-seo-seo-audit**: Spawn `seo-dataforseo` agent for real SERP, backlink, on-page, and listings data
 - **seo-technical**: Use `on_page_instant_pages` / `on_page_lighthouse` for real crawl data, `domain_analytics_technologies_domain_technologies` for stack detection
 - **seo-content**: Use `kw_data_google_ads_search_volume`, `dataforseo_labs_bulk_keyword_difficulty`, `dataforseo_labs_search_intent` for real keyword metrics, `content_analysis_summary` for content quality
 - **seo-page**: Use `serp_organic_live_advanced` for real SERP positions, `backlinks_summary` for link data
@@ -391,7 +394,7 @@ When DataForSEO MCP tools are available, other claude-seo skills can leverage li
 
 ## Error Handling
 
-- **MCP server not connected**: Report that DataForSEO extension is not installed or MCP server is unreachable. Suggest running `./extensions/dataforseo/install.sh`
+- **MCP server not connected**: Report that DataForSEO extension is not installed or MCP server is unreachable. Suggest running `${CLAUDE_SKILL_DIR}/../seo/extensions/dataforseo/install.sh`
 - **API authentication failed**: Report invalid credentials. Suggest checking DataForSEO API login/password in MCP config
 - **Rate limit exceeded**: Report the limit hit and suggest waiting before retrying
 - **No results returned**: Report "no data found" for the query rather than guessing. Suggest broadening the query or checking location/language codes

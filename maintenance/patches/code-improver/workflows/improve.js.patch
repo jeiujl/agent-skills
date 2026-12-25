@@ -1,0 +1,36 @@
+Accept Windows paths, and quote the target in the git command, so paths with spaces work.
+
+--- a/code-improver/workflows/improve.js
++++ b/code-improver/workflows/improve.js
+@@ -129,6 +129,8 @@
+   return new RegExp(`^${esc}$`)
+ }
+ const inScope = (path, regexes) => regexes.some((r) => r.test(path))
++// `/repo`, or `C:/repo` / `C:\repo` on Windows.
++const isAbsolute = (path) => /^(\/|[A-Za-z]:[\\/])/.test(path || '')
+ 
+ const ledger = {
+   version: 1,
+@@ -551,7 +553,7 @@
+ 
+ 2. Find the enclosing plugin: walk up from the target directory looking for \`.claude-plugin/plugin.json\`. Report its directory and its "version" field, or empty strings if there is none. When there is a plugin, also find the manifest that repeats its version: look for \`.claude-plugin/marketplace.json\` at the root of the repository containing the target (step 3 resolves that root) and, if it exists and holds an entry whose "source" names this plugin's directory, report that file's path relative to the repository root as marketplace_file. Empty string if there is no such file or no entry for this plugin.
+ 
+-3. Establish the git baseline: run \`git -C ${TARGET} rev-parse --show-toplevel\`. If the target is NOT inside a git repository, initialize one — the loop's scope guard and fix verification depend on a diffable baseline:
++3. Establish the git baseline: run \`git -C "${TARGET}" rev-parse --show-toplevel\`. If the target is NOT inside a git repository, initialize one — the loop's scope guard and fix verification depend on a diffable baseline:
+    - Choose the root: the current working directory if the target path is under it, otherwise the plugin directory (or the target's parent).
+    - Run \`git init\` there, then commit everything as the baseline snapshot with an explicit identity so no junk identity leaks from the machine:
+      \`git -c user.name='code-improver-baseline' -c user.email='code-improver@trailofbits.com' commit\` (after \`git add -A\`).
+@@ -581,11 +583,11 @@
+ 
+ if (!baseline) throw new Error('the baseline phase returned nothing; the loop cannot run without a git snapshot')
+ if (!baseline.ok) throw new Error(`baseline failed: ${baseline.error || 'no reason reported'}`)
+-if (!baseline.git_root || !baseline.git_root.startsWith('/')) {
++if (!isAbsolute(baseline.git_root)) {
+   throw new Error(`baseline reported a non-absolute git root (\`${baseline.git_root}\`); the scope guard cannot work without one`)
+ }
+ if (!baseline.head_sha) throw new Error('baseline reported no HEAD sha; there is nothing to diff fixes against')
+-if (!baseline.out_dir || !baseline.out_dir.startsWith('/')) {
++if (!isAbsolute(baseline.out_dir)) {
+   throw new Error(`baseline reported a non-absolute artifact directory (\`${baseline.out_dir}\`)`)
+ }
+ 

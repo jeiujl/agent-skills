@@ -11,7 +11,7 @@ output: ADS-STRATEGY-REPORT.pdf
 # PDF Ad Strategy Report Generator
 
 ## Skill Purpose
-Generate a polished, client-ready PDF advertising strategy report using the ReportLab Python library. This skill scans the current working directory for all ads output files, extracts scores, audience personas, campaign structure, budget allocation, and competitive intelligence, compiles them into structured JSON, and produces a professional PDF with a cover page featuring an Ad Readiness Score gauge, audience persona cards, campaign funnel diagram, budget allocation chart, competitive positioning map, creative direction summary, and a prioritized 90-day action plan.
+Generate a polished, client-ready PDF advertising strategy report using the ReportLab Python library. This skill scans the current working directory for all ads output files, extracts scores, audience personas, campaign structure, ad copy and budget allocation, compiles them into structured JSON, and produces a professional PDF with a cover page with an Ad Readiness Score gauge, a score dashboard, audience personas, the campaign structure, ad copy samples, the budget with projections, and a 90-day action plan.
 
 ## When to Use
 - User wants a PDF version of the ad strategy report (not just Markdown)
@@ -31,16 +31,15 @@ Generate a polished, client-ready PDF advertising strategy report using the Repo
 
 ## How to Execute
 
-### Step 1: Check for PDF Generation Script
+### Step 1: Check the PDF tool
 
-First, check if the dedicated PDF generation script exists:
+The script is `scripts/generate_ads_pdf.py` in the ai-ads-strategist folder: `~/.claude/skills/ai-ads-strategist/` in Claude Code, `~/.agents/skills/ai-ads-strategist/` in Codex. It needs one Python package:
 
 ```bash
-ls ~/.claude/skills/ai-ads-strategist/scripts/generate_ads_pdf.py 2>/dev/null
+python3 -c "import reportlab" || pip install reportlab
 ```
 
-**If the script exists:** Use it directly (skip to Step 4).
-**If the script does not exist:** Generate the PDF inline using ReportLab (follow all steps).
+(On Windows the command is usually `python`, not `python3`.)
 
 ### Step 2: Collect All Available Data
 
@@ -76,198 +75,78 @@ ls ADS-*.md 2>/dev/null
 - Top ad copy and hooks
 - Action items and timelines
 
-### Step 3: Structure the JSON Data
+### Step 3: Write the JSON data file
 
-Compile all extracted data into a structured JSON object for the PDF generator:
+Save the extracted data as `ads-report-data.json` in the current directory, with exactly these keys. Leave out a key you have no data for: that section of the PDF then says "Not yet analyzed". Never fill a gap with a guess, an example or a typical number.
+
+A score is a number from 0 to 100 (`72`, `72.5`, `"72/100"` and `"72%"` all work). 0 prints as 0/100, grade F, so leave `score` out when there is no score. The cover shows `url` only when there is no `company_name`.
 
 ```json
 {
-  "report_metadata": {
-    "business_name": "[Business Name]",
-    "website_url": "[URL]",
-    "industry": "[Industry]",
-    "report_date": "[YYYY-MM-DD]",
-    "generated_by": "AI Ads Strategist"
+  "company_name": "[Business Name]",
+  "url": "[URL]",
+  "date": "[Month D, YYYY]",
+  "overall_score": 0,
+  "executive_summary": "[3 to 5 sentences: the verdict, the critical findings and the quick wins]",
+  "categories": {
+    "Audience Clarity": {"score": 0, "weight": "25%"},
+    "Creative Quality": {"score": 0, "weight": "20%"},
+    "Funnel Architecture": {"score": 0, "weight": "20%"},
+    "Competitive Position": {"score": 0, "weight": "15%"},
+    "Budget Efficiency": {"score": 0, "weight": "20%"}
   },
-  "ad_readiness_score": {
-    "composite_score": 0,
-    "audience_clarity": {"score": 0, "weight": 25, "findings": []},
-    "creative_quality": {"score": 0, "weight": 20, "findings": []},
-    "funnel_architecture": {"score": 0, "weight": 20, "findings": []},
-    "competitive_position": {"score": 0, "weight": 15, "findings": []},
-    "budget_efficiency": {"score": 0, "weight": 20, "findings": []}
-  },
-  "audience_personas": [
-    {
-      "name": "[Persona Name]",
-      "age_range": "[Age Range]",
-      "role_title": "[Role/Title]",
-      "pain_points": [],
-      "motivations": [],
-      "platforms": [],
-      "targeting_params": {}
-    }
+  "personas": [
+    {"name": "[Persona]", "demographics": "[Age, role, income]", "platforms": "[Platforms]", "targeting": "[Targeting settings]"}
   ],
-  "campaign_structure": {
-    "funnel_stages": [],
-    "campaigns": [],
-    "retargeting_flows": []
-  },
-  "budget_allocation": {
-    "total_monthly_budget": 0,
-    "platform_split": {},
-    "funnel_stage_split": {},
-    "projected_metrics": {
-      "estimated_impressions": 0,
-      "estimated_clicks": 0,
-      "estimated_conversions": 0,
-      "projected_cpa": 0,
-      "projected_roas": 0
-    }
-  },
-  "competitive_intelligence": {
-    "competitors_analyzed": [],
-    "positioning_gaps": [],
-    "messaging_opportunities": []
-  },
-  "top_ad_copy": {
-    "best_hooks": [],
-    "top_headlines": [],
-    "best_ctas": []
+  "targeting_recommendations": ["[Recommendation]"],
+  "funnel_stages": [
+    {"stage": "TOFU (Awareness)", "objective": "[Goal]", "budget_pct": "[%]", "platforms": "[Platforms]", "ad_types": "[Formats]", "kpis": "[Metrics]"}
+  ],
+  "ad_samples": [
+    {"platform": "[Platform]", "headline": "[Headline]", "primary_text": "[Body copy]", "cta": "[Button]"}
+  ],
+  "budget_allocation": [
+    {"platform": "[Platform]", "allocation": "[%]", "monthly": "[$ per month]"}
+  ],
+  "projections": {
+    "total_budget": "[$ per month]", "impressions": "[Range]", "clicks": "[Range]", "ctr": "[Range]",
+    "conversions": "[Range]", "cpa": "[Range]", "roas": "[Range]", "revenue_estimate": "[Range]"
   },
   "action_plan": {
-    "week_1": [],
-    "week_2_4": [],
-    "month_2_3": []
-  },
-  "critical_findings": [],
-  "quick_wins": []
+    "Week 1": ["[Action, who does it, where]"],
+    "Weeks 2 to 4": ["[Action]"],
+    "Months 2 and 3": ["[Action]"]
+  }
 }
 ```
 
+Projections must come from the user's own account data or from a source you can name in the summary. If you have neither, leave `projections` out.
+
 ### Step 4: Generate the PDF
 
-Run the PDF generation script with the compiled JSON data:
-
 ```bash
-python3 ~/.claude/skills/ai-ads-strategist/scripts/generate_ads_pdf.py
+python3 ~/.claude/skills/ai-ads-strategist/scripts/generate_ads_pdf.py ads-report-data.json ADS-STRATEGY-REPORT.pdf
 ```
 
-If the script does not exist, generate it inline. The script must produce a PDF with these sections:
+In Codex use `~/.agents/skills/` instead of `~/.claude/skills/`.
 
-#### PDF Structure and Pages
+Always pass the data file. `--demo` makes a sample about an invented company with invented numbers, marked as a sample; never send that one to a client.
 
-**Page 1: Cover Page**
-- Report title: "Advertising Strategy Report"
-- Business name and logo placeholder
-- Website URL
-- Report date
-- "Prepared by AI Ads Strategist"
-- Ad Readiness Score gauge (large, centered) — color-coded:
-  - 80-100: Green (#059669)
-  - 60-79: Blue (#2563EB)
-  - 40-59: Yellow (#D97706)
-  - 20-39: Orange (#EA580C)
-  - 0-19: Red (#DC2626)
+The script stops and says where the problem is if a score isn't from 0 to 100, a section has the wrong shape, or there is a key it doesn't know (inside a section too), so no data is lost silently. Correct the data file and run it again; don't drop data to get past the message. After writing the PDF it lists the sections and scores marked "Not yet analyzed": tell the user which ones.
 
-**Page 2: Executive Summary**
-- Ad Readiness Score breakdown (5 categories with individual scores)
-- Horizontal bar chart showing each category score vs maximum
-- 3 critical findings (bulleted, bold)
-- 3 quick wins (bulleted, with estimated impact)
-- Overall verdict statement
+Helvetica, the PDF's font, has only Western European letters. The script takes other characters (Cyrillic, Japanese, emoji) from a font on this computer. If no font has them, the PDF shows a box and the script prints a warning that names them. It also warns about Arabic, Hebrew, Indian and Thai writing, which it can't lay out properly. Tell the user about these warnings.
 
-**Page 3: Audience Analysis**
-- Audience Clarity Score: X/100
-- Persona cards (2-3 personas), each containing:
-  - Persona name and demographic summary
-  - Top 3 pain points
-  - Top 3 motivations
-  - Preferred platforms
-  - Targeting parameters summary
-- Platform presence chart (bar chart by platform)
+The PDF has seven pages or more:
 
-**Page 4: Creative Direction**
-- Creative Quality Score: X/100
-- Top 5 hooks with platform recommendations
-- Best headline/copy examples (3-5)
-- Creative format recommendations table
-- A/B testing priorities
+1. Cover: business name, date, Ad Readiness Score gauge and grade, executive summary.
+2. Score dashboard: a bar chart and a table of the category scores.
+3. Audience personas and targeting recommendations.
+4. Campaign structure by funnel stage.
+5. Ad copy samples.
+6. Budget by platform and projected monthly metrics, labelled as estimates.
+7. 90-day action plan.
 
-**Page 5: Campaign Architecture**
-- Funnel Architecture Score: X/100
-- Funnel diagram (visual flow):
-  ```
-  AWARENESS → CONSIDERATION → CONVERSION → RETENTION
-  [Campaign]    [Campaign]     [Campaign]    [Campaign]
-  [Budget %]    [Budget %]     [Budget %]    [Budget %]
-  ```
-- Campaign structure table (campaign name, objective, audience, platform)
-- Retargeting flow description
-
-**Page 6: Competitive Positioning**
-- Competitive Position Score: X/100
-- Competitor comparison table (name, estimated spend, key message, gap)
-- Positioning opportunities (bulleted)
-- Messaging differentiation recommendations
-
-**Page 7: Budget Allocation**
-- Budget Efficiency Score: X/100
-- Pie chart: Platform budget allocation
-- Bar chart: Funnel stage budget allocation
-- Projected metrics table:
-  | Metric | Month 1 | Month 2 | Month 3 |
-  |--------|---------|---------|---------|
-  | Spend | $X | $X | $X |
-  | Impressions | X | X | X |
-  | Clicks | X | X | X |
-  | Conversions | X | X | X |
-  | CPA | $X | $X | $X |
-  | ROAS | Xx | Xx | Xx |
-- Scaling roadmap (when to increase budget and by how much)
-
-**Page 8: 90-Day Action Plan**
-- Color-coded priority table:
-  - Week 1 (Red/Urgent): Immediate setup actions
-  - Weeks 2-4 (Orange/Important): Launch and initial optimization
-  - Month 2-3 (Blue/Strategic): Scale and expand
-- Each action item includes: task, owner, platform, estimated impact
-- Key milestones and check-in points
-
-**Page 9: Appendix (if data available)**
-- Full keyword list (if `/ads keywords` was run)
-- Complete ad copy library (if `/ads copy` was run)
-- Landing page audit summary (if `/ads landing` was run)
-- A/B testing plan (if `/ads testing` was run)
-
-#### PDF Design Specifications
-
-**Layout:**
-- Page size: Letter (8.5" x 11")
-- Margins: 0.75" all sides
-- Header: Business name (left), page number (right)
-- Footer: "Generated by AI Ads Strategist" (center)
-
-**Colors:**
-- Primary: #1E3A5F (dark navy — headers, titles)
-- Secondary: #2563EB (blue — accents, highlights, links)
-- Background: #F8FAFC (light gray — section backgrounds)
-- Text: #1F2937 (dark gray — body text)
-- Success: #059669 (green — positive scores, strengths)
-- Warning: #D97706 (amber — medium scores, caution)
-- Danger: #DC2626 (red — low scores, critical issues)
-
-**Typography:**
-- Headings: Helvetica-Bold, 16pt (h1), 13pt (h2), 11pt (h3)
-- Body: Helvetica, 10pt
-- Tables: Helvetica, 9pt
-- Captions: Helvetica, 8pt, gray
-
-**Charts (ReportLab Drawing):**
-- Score gauge: Arc/donut chart with score number centered
-- Bar charts: Horizontal bars with value labels
-- Pie charts: With percentage labels and legend
-- Funnel diagram: Trapezoid shapes with labels
+Put competitor findings in the executive summary, or deliver them as the Markdown file next to the PDF: the PDF has no page of its own for them.
 
 ### Step 5: Post-Generation
 
@@ -292,8 +171,8 @@ Not all skills may have been run before generating the PDF. Handle gracefully:
 | Data Available | Behavior |
 |---------------|----------|
 | Full strategy run (all 5 agents) | Generate complete report with all pages |
-| Partial data (some agents) | Generate report with available sections, mark missing sections as "Not Yet Analyzed" |
-| Only quick snapshot | Generate a mini-report (cover + executive summary + action plan) |
+| Partial data (some agents) | Generate the report; the script marks the missing sections "Not yet analyzed" |
+| Only quick snapshot | Generate the report from the snapshot; most sections will say "Not yet analyzed", so suggest the full strategy run first |
 | No data files found | Inform user to run `/ads strategy <url>` first |
 
 **Minimum required data:** At least one `ADS-*.md` file must exist. If none are found, display:
@@ -310,15 +189,9 @@ The final output is a single PDF file: `ADS-STRATEGY-REPORT.pdf`
 Saved to the current working directory alongside the Markdown source files.
 
 ## Important Rules
-- Always check for existing data files before generating — never create a PDF with empty/placeholder data
-- The PDF must be client-presentable without any editing
-- Score gauges must use color coding to make performance instantly visible
-- Charts must have clear labels — no unlabeled axes or legends
-- If the script fails, provide the exact error message and suggest installing ReportLab: `pip3 install reportlab`
-- The cover page score gauge is the most important visual — it must be prominent and accurate
-- Budget projections must be labeled as estimates, not guarantees
-- Always include the 90-day action plan — it is the most actionable section for clients
-- Page numbers and headers/footers must be consistent across all pages
-- If data is partial, clearly mark which sections have full data vs estimates
-- The PDF filename should always be `ADS-STRATEGY-REPORT.pdf` for consistency
-- File size should be under 5 MB — optimize chart rendering if needed
+- Always check for existing data files before generating. Never create a PDF with empty, example or guessed data.
+- Open the finished PDF and check it before calling it client-ready: the names, the scores and every number must match the source files.
+- If the script fails, show the exact error message. If reportlab is missing: `pip install reportlab`.
+- Budget projections are estimates, not guarantees. The PDF says so; say so in your message too.
+- Include the 90-day action plan whenever the source files have one. It is the section clients act on.
+- The PDF filename is always `ADS-STRATEGY-REPORT.pdf`.

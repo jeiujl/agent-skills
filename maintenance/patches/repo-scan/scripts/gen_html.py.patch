@@ -1,0 +1,85 @@
+Name each page after its .md file (every page overwrote report.html), keep report text from ending the page's script, and warn about modules without a verdict.
+
+--- a/repo-scan/scripts/gen_html.py
++++ b/repo-scan/scripts/gen_html.py
+@@ -5,7 +5,7 @@
+ 用法:
+   python gen_html.py <report.md> [-o output.html] [--open]
+ 
+-无 -o 时默认输出到 report.md 同目录下的 report.html。
++无 -o 时默认输出到 report.md 同目录下的同名 .html（index.md 的卡片按此文件名链接）。
+ --open 自动用浏览器打开。
+ """
+ 
+@@ -15,6 +15,7 @@
+ import re
+ import sys
+ import platform
++import shutil
+ import subprocess
+ 
+ from parsers import parse_report, parse_index_report
+@@ -25,6 +26,11 @@
+ INDEX_TEMPLATE_PATH = os.path.join(SCRIPT_DIR, '..', 'templates', 'index.html')
+ DUAL_TEMPLATE_PATH = os.path.join(SCRIPT_DIR, '..', 'templates', 'dual-scan.html')
+ 
++# Windows 上输出被重定向时默认不是 UTF-8，打印中文会报错
++for _stream in (sys.stdout, sys.stderr):
++    if hasattr(_stream, 'reconfigure'):
++        _stream.reconfigure(encoding='utf-8', errors='backslashreplace')
++
+ 
+ def load_human_decisions(report_dir):
+     """读取 human-decisions.json（如存在），返回 dict 或 None"""
+@@ -51,7 +57,8 @@
+         template = f.read()
+ 
+     # 序列化 REPORT 为 JS (ensure_ascii=False 保持中文)
+-    report_json = json.dumps(report, ensure_ascii=False, indent=2)
++    # < 写成 \\u003c：报告文本里的 </script> 或 <!-- 不会提前结束脚本
++    report_json = json.dumps(report, ensure_ascii=False, indent=2).replace('<', '\\u003c')
+ 
+     # 替换模板中 __REPORT_BEGIN__ ... __REPORT_END__ 之间的内容
+     # 注意：用 lambda 而非字符串替换，避免 re.sub 把 JSON 中的 \\ 处理成 \
+@@ -138,8 +145,10 @@
+                 os.startfile(abs_path)
+             elif platform.system() == 'Darwin':
+                 subprocess.run(['open', abs_path])
+-            else:
++            elif shutil.which('xdg-open'):
+                 subprocess.run(['xdg-open', abs_path])
++            else:
++                print(f'没有可用的浏览器命令，请手动打开: {abs_path}')
+         return
+ 
+     if is_index:
+@@ -151,13 +160,16 @@
+         print(f'  依赖拓扑: {len(report["topology"])} 条')
+         print(f'  修正判决: {len(report["revisions"])} 条')
+     else:
+-        output = args.output or os.path.join(report_dir, 'index.html' if is_filename_index else 'report.html')
++        output = args.output or os.path.splitext(os.path.abspath(args.report))[0] + '.html'
+         print(f'解析报告: {args.report}')
+         report = parse_report(args.report)
+         print(f'  项目: {report["title"]}')
+         print(f'  模块: {len(report["modules"])} 个')
+         print(f'  定级表: {len(report["triage"])} 行')
+         print(f'  三方依赖: {len(report["thirdPartyDeps"])} 个')
++        no_verdict = [m['name'] for m in report['modules'] if not m['verdict']]
++        if no_verdict:
++            print(f'  警告: 以下模块没有识别到判决: {", ".join(no_verdict)}')
+ 
+     # 合并人工决策（如存在）
+     hd = load_human_decisions(report_dir)
+@@ -185,8 +197,10 @@
+             os.startfile(abs_path)
+         elif platform.system() == 'Darwin':
+             subprocess.run(['open', abs_path])
+-        else:
++        elif shutil.which('xdg-open'):
+             subprocess.run(['xdg-open', abs_path])
++        else:
++            print(f'没有可用的浏览器命令，请手动打开: {abs_path}')
+ 
+ if __name__ == '__main__':
+     main()

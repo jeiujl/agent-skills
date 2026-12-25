@@ -11,6 +11,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 INDEX="$ROOT/index.tsv"
 CORE="$ROOT/profiles/core.txt"
+REQUIRES="$ROOT/profiles/requires.tsv"
 AGENT_INDEX="$ROOT/agents/index.tsv"
 AGENT_CORE="$ROOT/profiles/agents-core.txt"
 CLAUDE_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills"
@@ -146,8 +147,9 @@ case "$TARGET" in
   *) echo "--target must be claude, codex or both" >&2; exit 1 ;;
 esac
 
-core_names() { grep -v '^#' "$CORE" | sed '/^$/d'; }
-field() { awk -F'\t' -v n="$1" -v c="$2" 'NR > 1 && $1 == n { print $c; exit }' "$INDEX"; }
+# The lists may have Windows line endings too, in a clone made before .gitattributes
+core_names() { tr -d '\r' < "$CORE" | grep -v '^#' | sed '/^$/d'; }
+field() { awk -F'\t' -v n="$1" -v c="$2" '{ sub(/\r$/, "") } NR > 1 && $1 == n { print $c; exit }' "$INDEX"; }
 
 if [ "$DO_LIST" = 1 ]; then
   core="$(core_names)"
@@ -159,10 +161,10 @@ if [ "$DO_LIST" = 1 ]; then
   exit 0
 fi
 
-agent_core_ids() { grep -v '^#' "$AGENT_CORE" | sed '/^$/d'; }
+agent_core_ids() { tr -d '\r' < "$AGENT_CORE" | grep -v '^#' | sed '/^$/d'; }
 
 if [ "$DO_LIST_AGENTS" = 1 ]; then
-  awk -F'\t' -v d="$LIST_AGENTS" 'NR == FNR { if ($0 !~ /^#/ && $0 != "") core[$0] = 1; next }
+  awk -F'\t' -v d="$LIST_AGENTS" '{ sub(/\r$/, "") } NR == FNR { if ($0 !~ /^#/ && $0 != "") core[$0] = 1; next }
     FNR > 1 && (d == "" || $2 == d) { printf "%s %-48s %-20s %s\n", ($1 in core ? "*" : " "), $1, $2, $4; n++ }
     END { printf "\n%d agents (* = core)\n", n }' "$AGENT_CORE" "$AGENT_INDEX"
   exit 0
@@ -183,21 +185,56 @@ expand() {
   done | awk '!seen[$0]++'
 }
 
+# Some skills use files from another skill's folder (profiles/requires.tsv): add those too
+with_required() {
+  awk -F'\t' '
+    function add(name, list, count, i) {
+      if (name in seen) return
+      seen[name] = 1; print name
+      count = split(need[name], list, ",")
+      for (i = 1; i <= count; i++) add(list[i])
+    }
+    { sub(/\r$/, "") }
+    NR == FNR { if ($0 !~ /^#/) need[$1] = $2; next }
+    { add($1) }' "$REQUIRES" -
+}
+
+# A plain run also refreshes what was added earlier, as far as the library still has it
+installed_before() {
+  [ "$DEFAULT_RUN" = 1 ] && [ -f "$1/$MANIFEST" ] || return 0
+  awk -F'\t' '{ sub(/\r$/, "") } NR == FNR { known[$1] = 1; next } $1 in known { print $1 }' "$INDEX" <(managed "$1")
+}
+
+# After a removal: name the skills left behind without one they need
+warn_orphans() {
+  [ -f "$1/$MANIFEST" ] || return 0
+  awk -F'\t' '{ sub(/\r$/, "") }
+    NR == FNR { if ($0 !~ /^#/ && $2 != "") need[$1] = $2; next }
+    { have[$1] = 1 }
+    END { for (s in have) { n = split(need[s], list, ","); for (i = 1; i <= n; i++) if (!(list[i] in have)) print s, list[i] } }' \
+    "$REQUIRES" <(managed "$1") | sort | while read -r skill gone; do
+    echo "  ! $skill needs $gone, which isn't installed any more (./install.sh --add $skill puts it back)"
+  done
+}
+
 # Turn divisions and agent names into index rows: id <tab> division <tab> codex name
 expand_agents() {
   for token in "$@"; do
     if [ "$token" = core ]; then
-      awk -F'\t' 'NR == FNR { if ($0 !~ /^#/ && $0 != "") core[$0] = 1; next }
+      awk -F'\t' '{ sub(/\r$/, "") } NR == FNR { if ($0 !~ /^#/ && $0 != "") core[$0] = 1; next }
         FNR > 1 && ($1 in core) { print $1 "\t" $2 "\t" $3 }' "$AGENT_CORE" "$AGENT_INDEX"
       continue
     fi
-    awk -F'\t' -v t="$token" 'NR > 1 && (t == "all" || $1 == t || $2 == t || $3 == t) { found = 1; print $1 "\t" $2 "\t" $3 }
+    awk -F'\t' -v t="$token" '{ sub(/\r$/, "") } NR > 1 && (t == "all" || $1 == t || $2 == t || $3 == t) { found = 1; print $1 "\t" $2 "\t" $3 }
       END { exit !found }' "$AGENT_INDEX" ||
       echo "  ! no agent or division called '$token' (see ./install.sh --list-agents)" >&2
   done | awk '!seen[$0]++'
 }
 
-is_managed() { [ -f "$1/$MANIFEST" ] && grep -qxF "$2" "$1/$MANIFEST"; }
+# install.ps1 on Windows writes this list with Windows line endings and a mark at the start
+managed() { LC_ALL=C tr -d '\r\357\273\277' < "$1/$MANIFEST"; }
+
+is_managed() { [ -f "$1/$MANIFEST" ] && managed "$1" | grep -xF "$2" > /dev/null; }
 
 mark_managed() {
   is_managed "$1" "$2" || echo "$2" >> "$1/$MANIFEST"
@@ -205,12 +242,12 @@ mark_managed() {
 
 unmark() {
   [ -f "$1/$MANIFEST" ] || return 0
-  grep -vxF "$2" "$1/$MANIFEST" > "$1/$MANIFEST.tmp" || true
+  managed "$1" | grep -vxF "$2" > "$1/$MANIFEST.tmp" || true
   mv "$1/$MANIFEST.tmp" "$1/$MANIFEST"
 }
 
 managed_count() {
-  if [ -f "$1/$MANIFEST" ]; then sed '/^$/d' "$1/$MANIFEST" | wc -l | tr -d ' '; else echo 0; fi
+  if [ -f "$1/$MANIFEST" ]; then managed "$1" | sed '/^$/d' | wc -l | tr -d ' '; else echo 0; fi
 }
 
 # Skills without a licence that allows copying them here are downloaded from
@@ -268,11 +305,13 @@ install_one() {
   else
     src="$ROOT/library/$name"
   fi
+  mark_managed "$dir" "$name" # before copying: the next run then repairs one that stopped half-way
   rm -rf "${dir:?}/$name"
   cp -R "$src" "$dir/$name"
   if [ ! -f "$dir/$name/SKILL.md" ]; then
     echo "  ! Couldn't install $name: its SKILL.md is missing after copying" >&2
     rm -rf "${dir:?}/$name"
+    unmark "$dir" "$name"
     return 0
   fi
   # Some skills ship a Windows version of SKILL.md; only install.ps1 uses it
@@ -282,7 +321,6 @@ install_one() {
     esc="$(printf '%s' "$ROOT" | sed 's/[&|\\]/\\&/g')"
     sed "s|{{AGENT_SKILLS_ROOT}}|$esc|g" "$dir/$name/SKILL.md" > "$dir/$name/SKILL.md.tmp" && mv "$dir/$name/SKILL.md.tmp" "$dir/$name/SKILL.md"
   fi
-  mark_managed "$dir" "$name"
   echo "  + $name"
 }
 
@@ -309,7 +347,7 @@ sync_agents() {
   if [ "$RESET" = 1 ] || [ ${#AGENT_DROP[@]} -gt 0 ]; then
     local drop_files=""
     if [ "$RESET" = 1 ] || printf '%s\n' "${AGENT_DROP[@]}" | grep -qx all; then
-      [ -f "$dir/$MANIFEST" ] && drop_files="$(cat "$dir/$MANIFEST")"
+      [ -f "$dir/$MANIFEST" ] && drop_files="$(managed "$dir")"
     else
       drop_files="$(expand_agents "${AGENT_DROP[@]}" | while IFS="$(printf '\t')" read -r id div codex; do agent_file "$dir" "$id" "$div" "$codex"; done)"
     fi
@@ -344,7 +382,7 @@ sync_agents() {
         echo "$current" | grep -qxF "$file" && continue
         if [ "$DRY_RUN" = 0 ]; then rm -f "${dir:?}/$file"; unmark "$dir" "$file"; fi
         removed=$((removed + 1))
-      done < <(cat "$dir/$MANIFEST")
+      done < <(managed "$dir")
     fi
   fi
   [ "$added$updated$removed" = 000 ] || echo "  agents: +$added new, $updated refreshed, -$removed removed"
@@ -366,13 +404,14 @@ for dir in ${DIRS[@]+"${DIRS[@]}"}; do
   echo "$dir"
   [ "$DRY_RUN" = 1 ] || mkdir -p "$dir"
   if [ "$RESET" = 1 ] && [ -f "$dir/$MANIFEST" ]; then
-    while read -r name; do remove_one "$dir" "$name"; done < <(cat "$dir/$MANIFEST")
+    while read -r name; do remove_one "$dir" "$name"; done < <(managed "$dir")
   fi
   if [ ${#DROP[@]} -gt 0 ]; then
     while read -r name; do remove_one "$dir" "$name"; done < <(expand "${DROP[@]}")
+    [ "$DRY_RUN" = 1 ] || [ ${#WANT[@]} -gt 0 ] || warn_orphans "$dir"
   fi
   if [ ${#WANT[@]} -gt 0 ]; then
-    while read -r name; do install_one "$dir" "$name"; done < <(expand "${WANT[@]}")
+    while read -r name; do install_one "$dir" "$name"; done < <({ expand "${WANT[@]}"; installed_before "$dir"; } | with_required)
   fi
   echo "  $(managed_count "$dir") skills from this library installed here"
 done

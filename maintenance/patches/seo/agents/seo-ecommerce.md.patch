@@ -1,0 +1,13 @@
+The parse_html.py command left out --url.
+
+--- a/seo/agents/seo-ecommerce.md
++++ b/seo/agents/seo-ecommerce.md
+@@ -20,7 +20,7 @@
+ 
+ 1. Detect e-commerce signals: product schema, price elements, add-to-cart buttons,
+    shopping cart, product grids, Shopify/WooCommerce/Magento markers
+-2. Analyze product pages with `"${SEO_DIR}/scripts/claude-seo" run render_page.py <URL> --mode auto` and `"${SEO_DIR}/scripts/claude-seo" run parse_html.py <URL>`
++2. Analyze product pages with `"${SEO_DIR}/scripts/claude-seo" run render_page.py <URL> --mode auto` and `"${SEO_DIR}/scripts/claude-seo" run parse_html.py --url <URL> --json`
+ 3. Validate Product schema against Google's required and recommended fields
+ 4. If DataForSEO credentials available, fetch marketplace data via
+    `"${SEO_DIR}/scripts/claude-seo" run dataforseo_merchant.py`

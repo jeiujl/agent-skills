@@ -1,0 +1,57 @@
+Print a command that works here: it named a path that isn't in this library.
+
+--- a/seo/scripts/backlinks_auth.py
++++ b/seo/scripts/backlinks_auth.py
+@@ -28,6 +28,7 @@
+     sys.path.insert(0, _SCRIPTS_DIR)
+ try:
+     import url_safety  # noqa: F401
++    from runtime import launcher_command
+ except ImportError as _import_exc:
+     # Hard fail: a private-IP/loopback fallback that omits SSRF checks is
+     # worse than no validation at all. The previous fallback shipped in
+@@ -233,8 +234,8 @@
+             result["verified"] = False
+             result["note"] = (
+                 "Moz credentials are configured but not live-verified by --check. "
+-                "Run a Moz command such as `python scripts/moz_api.py metrics "
+-                "example.com --json` to test quota and permissions."
++                "To test quota and permissions, run: "
++                f"{launcher_command('run', 'moz_api.py', 'metrics', 'example.com', '--json')}"
+             )
+         else:
+             result["error"] = (
+@@ -277,7 +278,8 @@
+             result["verified"] = False
+             result["note"] = (
+                 "Keywords Everywhere credentials are configured but not live-verified by --check. "
+-                "Run `python scripts/keywordseverywhere_api.py rank example.com --json` to test."
++                "To test them, run: "
++                f"{launcher_command('run', 'keywordseverywhere_api.py', 'rank', 'example.com', '--json')}"
+             )
+         else:
+             result["error"] = (
+@@ -451,9 +453,9 @@
+   Provides: Domain Authority, Page Authority, Spam Score, link counts,
+             referring domains, anchor text distribution (any domain).
+   Rate limit: 1 request per 10 seconds.
+-  Note: `--check moz` reports whether credentials are configured; run
+-        `python scripts/moz_api.py metrics example.com --json` for a live
+-        permission/quota test.
++  Note: `--check moz` reports whether credentials are configured. For a
++        live permission/quota test, run:
++        """ + launcher_command("run", "moz_api.py", "metrics", "example.com", "--json") + """
+ 
+ TIER 2: + BING WEBMASTER TOOLS API (free, verified sites)
+ -----------------------------------------------------------
+@@ -505,8 +507,8 @@
+             anchor text, competitor gap analysis, link velocity.
+ 
+ VERIFY CONFIGURATION:
+-  python scripts/backlinks_auth.py --check
+-  python scripts/backlinks_auth.py --tier
++  """ + launcher_command("run", "backlinks_auth.py", "--check") + """
++  """ + launcher_command("run", "backlinks_auth.py", "--tier") + """
+   `--check` is configuration-only for Moz/Bing and does not claim live
+   verification unless a specific API query has been run.
+ """)

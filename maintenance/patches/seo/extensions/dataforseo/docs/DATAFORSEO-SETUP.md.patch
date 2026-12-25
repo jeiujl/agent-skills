@@ -1,0 +1,63 @@
+Commands and paths that work in this library, how to remove the connection, and how to set it up for Codex.
+
+--- a/seo/extensions/dataforseo/docs/DATAFORSEO-SETUP.md
++++ b/seo/extensions/dataforseo/docs/DATAFORSEO-SETUP.md
+@@ -1,7 +1,7 @@
+ # DataForSEO Account Setup
+ 
+ > **In this library** the `seo-dataforseo` skill is already installed, so its setup script only asks for your key and connects the service. Run it yourself, in your own terminal:
+-> `bash ~/.claude/skills/seo/extensions/dataforseo/install.sh` (Windows PowerShell: `powershell -ExecutionPolicy Bypass -File "$HOME\.claude\skills\seo\extensions\dataforseo\install.ps1"`). There is no uninstall script here: remove the server with `claude mcp remove`, and the skill with this library's installer.
++> `bash ~/.claude/skills/seo/extensions/dataforseo/install.sh` (Windows PowerShell: `powershell -ExecutionPolicy Bypass -File "$HOME\.claude\skills\seo\extensions\dataforseo\install.ps1"`). If you added the skills for Codex only, they are in `~/.agents/skills` instead of `~/.claude/skills`: change that part of the commands on this page. There is no uninstall script here: remove the server with `claude mcp remove dataforseo`, and remove the skill with this library's installer.
+ 
+ Step-by-step guide to getting DataForSEO API credentials for the Claude SEO extension.
+ 
+@@ -52,19 +52,23 @@
+   "mcpServers": {
+     "dataforseo": {
+       "command": "npx",
+-      "args": ["-y", "dataforseo-mcp-server"],
++      "args": ["-y", "dataforseo-mcp-server@2.8.10"],
+       "env": {
+         "DATAFORSEO_USERNAME": "<account-username>",
+         "DATAFORSEO_PASSWORD": "your-api-password",
+-        "ENABLED_MODULES": "SERP,KEYWORDS_DATA,ONPAGE,DATAFORSEO_LABS,BACKLINKS,DOMAIN_ANALYTICS,BUSINESS_DATA,CONTENT_ANALYSIS,AI_OPTIMIZATION",
+-        "FIELD_CONFIG_PATH": "/path/to/dataforseo-field-config.json"
++        "ENABLED_MODULES": "SERP,KEYWORDS_DATA,ONPAGE,DATAFORSEO_LABS,BACKLINKS,DOMAIN_ANALYTICS,BUSINESS_DATA,CONTENT_ANALYSIS,AI_OPTIMIZATION"
+       }
+     }
+   }
+ }
+ ```
+ 
+-Replace the username, password, and FIELD_CONFIG_PATH with your actual values.
++Replace the username and password with your actual values. On Windows, use
++`"command": "cmd"` and `"args": ["/c", "npx", "-y", "dataforseo-mcp-server@2.8.10"]`.
++
++Don't add `FIELD_CONFIG_PATH`. Older versions of the installer did, and the
++file it pointed to only switched off the server's own filter. If you set
++DataForSEO up before, run the installer again to remove it.
+ 
+ ## 5. Verify Installation
+ 
+@@ -74,4 +78,20 @@
+ /seo dataforseo serp test query
+ ```
+ 
+-If you see search results, the extension is working correctly.
++If you see search results, the extension is working correctly. If not, run
++`claude mcp list` in your terminal to see whether the server starts.
++
++## Codex
++
++The setup script connects Claude Code only. For Codex, add this to
++`~/.codex/config.toml` yourself, then restart Codex:
++
++```toml
++[mcp_servers.dataforseo]
++command = "npx"
++args = ["-y", "dataforseo-mcp-server@2.8.10"]
++env = { DATAFORSEO_USERNAME = "<account-username>", DATAFORSEO_PASSWORD = "your-api-password", ENABLED_MODULES = "SERP,KEYWORDS_DATA,ONPAGE,DATAFORSEO_LABS,BACKLINKS,DOMAIN_ANALYTICS,BUSINESS_DATA,CONTENT_ANALYSIS,AI_OPTIMIZATION" }
++startup_timeout_sec = 60
++```
++
++`codex mcp list` then shows `dataforseo`. It hides the values under `env`.

@@ -3,10 +3,12 @@ name: seo-matomo
 description: Matomo Reporting API extension. Self-hosted or Matomo Cloud analytics as a GA4 alternative or complement. Organic traffic, landing pages, device / country breakdowns, referrers, search keywords. Triggers on "Matomo", "self-hosted analytics", "analytics ohne Google", "GA4 alternative", "Matomo Reporting", "Piwik".
 metadata:
   version: "2.5.0"
-compatibility: "Requires a Matomo instance URL and API token in ~/.config/claude-seo/matomo.json (0600), or MATOMO_URL / MATOMO_API_TOKEN / MATOMO_SITE_ID in the environment. Run extensions/matomo/install.sh to configure."
+compatibility: "Requires a Matomo instance URL and API token in ~/.config/claude-seo/matomo.json (0600), or MATOMO_URL / MATOMO_API_TOKEN / MATOMO_SITE_ID in the environment. Run the seo skill's extensions/matomo/install.sh to configure."
 ---
 
 # seo-matomo
+
+This skill's folder is `${CLAUDE_SKILL_DIR}`. If you see a variable there and not a path, your agent doesn't fill it in: use the full path of the folder this SKILL.md is in. Do the same for `CLAUDE_SKILL_DIR` in the reference files, where it is never filled in. The shared SEO tools are in the `seo` skill, which is installed next to this one. Before their first use, tell the user and run `"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" setup` once: it installs Python packages into a folder of its own (Python 3.11 to 3.14). The setup script asks for an account key, so the user runs it in their own terminal. Never ask for a key in chat.
 
 Self-hosted analytics surface. Use Matomo as a privacy-first GA4 alternative
 when you own your analytics data, want zero Google dependency, or operate
@@ -15,7 +17,7 @@ against Matomo Cloud and self-hosted instances.
 
 ## Prerequisites
 
-- Run `extensions/matomo/install.sh` or `install.ps1`.
+- Run `${CLAUDE_SKILL_DIR}/../seo/extensions/matomo/install.sh` or `install.ps1`.
 - A Matomo instance URL (https://analytics.example.com).
 - A Matomo API `token_auth` with `view` access on the sites you analyze.
 - (Optional) A default `idSite` to avoid passing `--site-id` on every call.
@@ -24,13 +26,13 @@ against Matomo Cloud and self-hosted instances.
 
 | Command | Underlying script |
 |---|---|
-| `/seo matomo check` | `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run matomo_auth.py --check` |
-| `/seo matomo organic [site-id]` | `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run matomo_report.py organic --site-id <id>` |
-| `/seo matomo top-pages` | `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run matomo_report.py top-pages` |
-| `/seo matomo device` | `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run matomo_report.py device` |
-| `/seo matomo country` | `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run matomo_report.py country` |
-| `/seo matomo referrers` | `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run matomo_report.py referrers` |
-| `/seo matomo keywords` | `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run matomo_report.py keywords` |
+| `/seo matomo check` | `"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" run matomo_auth.py --check` |
+| `/seo matomo organic [site-id]` | `"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" run matomo_report.py organic --site-id <id>` |
+| `/seo matomo top-pages` | `"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" run matomo_report.py top-pages` |
+| `/seo matomo device` | `"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" run matomo_report.py device` |
+| `/seo matomo country` | `"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" run matomo_report.py country` |
+| `/seo matomo referrers` | `"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" run matomo_report.py referrers` |
+| `/seo matomo keywords` | `"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" run matomo_report.py keywords` |
 
 All commands accept `--days` (default 28), `--limit`, `--site-id`, and
 `--json`. The site ID falls back to `MATOMO_SITE_ID` from settings.
@@ -55,7 +57,7 @@ All commands accept `--days` (default 28), `--limit`, `--site-id`, and
 - For AI Overview / GEO citability work, route to `seo-geo`. Matomo
   offers no LLM-specific signals.
 - During `/seo audit`, the orchestrator spawns the `seo-matomo` agent
-  (analogous to `seo-google`) whenever `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run matomo_auth.py
+  (analogous to `seo-google`) whenever `"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" run matomo_auth.py
   --check` succeeds. Both agents can be active simultaneously when the
   user has both GA4 and Matomo configured.
 
@@ -77,7 +79,7 @@ allowlist covers only the top-level instance URL; redirect targets and every
 other host stay fail-closed, and cloud metadata addresses are refused even
 when listed. Never suggest disabling the guard or editing `url_safety.py`:
 the allowlist is the supported route. Details in
-`extensions/matomo/docs/MATOMO-SETUP.md` and SECURITY.md.
+`${CLAUDE_SKILL_DIR}/../seo/extensions/matomo/docs/MATOMO-SETUP.md`.
 
 ## Error Handling
 
@@ -89,8 +91,8 @@ the allowlist is the supported route. Details in
   `MATOMO_URL` is pointing at a redirector rather than at the Reporting API.
   Ask the user for the URL their instance actually serves the API from.
 - Missing credentials: report which env vars / config keys are unset and
-  remind the user to run `extensions/matomo/install.sh` or
-  `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run matomo_auth.py --setup`.
+  remind the user to run `${CLAUDE_SKILL_DIR}/../seo/extensions/matomo/install.sh` or
+  `"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" run matomo_auth.py --setup`.
 - HTTP 401/403 from Matomo: the token lacks view access for the given
   site. Verify the token scope in Matomo Administration -> Personal ->
   Security -> API Tokens. The skill never logs the token.

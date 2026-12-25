@@ -1,0 +1,21 @@
+Count the expectations when a grading has no summary: it said "0 of 0".
+
+--- a/skill-creator/eval-viewer/viewer.html
++++ b/skill-creator/eval-viewer/viewer.html
+@@ -870,8 +870,15 @@
+       content.classList.remove("open");
+       document.getElementById("grades-arrow").classList.remove("open");
+ 
+-      const summary = grading.summary || {};
+       const expectations = grading.expectations || [];
++      // Without a summary, count the expectations, as aggregate_benchmark.py does
++      const passedCount = expectations.filter(e => e.passed).length;
++      const summary = grading.summary || {
++        passed: passedCount,
++        failed: expectations.length - passedCount,
++        total: expectations.length,
++        pass_rate: expectations.length ? passedCount / expectations.length : null,
++      };
+ 
+       let html = '<div style="padding: 1rem;">';
+ 

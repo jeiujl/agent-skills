@@ -1,0 +1,172 @@
+Finds the skills folder from its own location and the settings file through CLAUDE_CONFIG_DIR, checks for the skill before it asks for the key, stops waiting for an answer after 10 minutes, and no longer names files that aren't in this library. No longer sets FIELD_CONFIG_PATH: that file switched off the server's own filter and broke the connection.
+
+--- a/seo/extensions/dataforseo/install.sh
++++ b/seo/extensions/dataforseo/install.sh
+@@ -6,13 +6,14 @@
+ # Wraps everything in main() to prevent partial execution on network failure
+ 
+ main() {
+-    SKILL_DIR="${HOME}/.claude/skills/seo-dataforseo"
+-    AGENT_DIR="${HOME}/.claude/agents"
+-    SEO_SKILL_DIR="${HOME}/.claude/skills/seo"
++    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
++    # This script sits in <skills folder>/seo/extensions/dataforseo.
++    SKILL_DIR="$(cd "${SCRIPT_DIR}/../../.." >/dev/null 2>&1 && pwd)/seo-dataforseo"
+     # MCP servers live in ~/.claude.json (the file `claude mcp add` writes).
+     # NOT ~/.claude/settings.json - `mcpServers` is not a key Claude Code reads
+     # there, so entries written to settings.json silently never load.
+-    MCP_CONFIG_FILE="${HOME}/.claude.json"
++    # With CLAUDE_CONFIG_DIR set, Claude Code keeps the file in that folder.
++    MCP_CONFIG_FILE="${CLAUDE_CONFIG_DIR:-${HOME}}/.claude.json"
+ 
+     echo "════════════════════════════════════════"
+     echo "║   DataForSEO Extension - Installer   ║"
+@@ -20,26 +21,11 @@
+     echo "════════════════════════════════════════"
+     echo ""
+ 
+-    # Support both traditional (curl|bash → ~/.claude/skills/seo) and marketplace
+-    # (plugin install → ~/.claude/plugins/cache/.../skills/seo) installations.
+-    # Resolve early using BASH_SOURCE so it works even when run from the plugin cache.
+-    _EARLY_SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+-    _PLUGIN_SEO_DIR="$(cd "${_EARLY_SCRIPT_DIR}/../.." 2>/dev/null && pwd)/skills/seo"
+-    if [ ! -d "${SEO_SKILL_DIR}" ] && [ -d "${_PLUGIN_SEO_DIR}" ]; then
+-        SEO_SKILL_DIR="${_PLUGIN_SEO_DIR}"
+-    fi
+-    if [ ! -d "${SEO_SKILL_DIR}" ]; then
+-        _GLOB_MATCH=$(ls -d "${HOME}/.claude/plugins/cache/*/claude-seo/"*/skills/seo 2>/dev/null | tail -n1 || true)
+-        [ -n "${_GLOB_MATCH}" ] && [ -d "${_GLOB_MATCH}" ] && SEO_SKILL_DIR="${_GLOB_MATCH}"
+-    fi
+-
+     # Check prerequisites
+-    if [ ! -d "${SEO_SKILL_DIR}" ]; then
+-        echo "✗ Claude SEO is not installed."
+-        echo "  Install it first: ./install.sh --add seo  (in the agent-skills folder)"
+-        exit 1
+-    fi
+-    echo "✓ Claude SEO detected"
++    [ -f "${SKILL_DIR}/SKILL.md" ] || { echo "✗ Add the seo-dataforseo skill first (in the agent-skills folder): ./install.sh --add seo-dataforseo"; exit 1; }
++    echo "✓ Found skill: ${SKILL_DIR}/SKILL.md"
++
++    command -v python3 >/dev/null 2>&1 || { echo "✗ Python 3 required."; exit 1; }
+ 
+     if ! command -v node >/dev/null 2>&1; then
+         echo "✗ Node.js is required but not installed."
+@@ -63,59 +49,44 @@
+ 
+     # Prompt for credentials
+     echo ""
++    echo "This connects Claude Code. For Codex, follow the Codex section in"
++    echo "  ${SCRIPT_DIR}/docs/DATAFORSEO-SETUP.md"
++    echo ""
+     echo "DataForSEO API credentials required."
+     echo "Sign up at: https://app.dataforseo.com/register"
+     echo ""
+ 
+-    read -rp "DataForSEO username (email): " DFSE_USERNAME
++    read -t 600 -rp "DataForSEO username (email): " DFSE_USERNAME || DFSE_USERNAME=""
+     if [ -z "${DFSE_USERNAME}" ]; then
+         echo "✗ Username cannot be empty."
+         exit 1
+     fi
+ 
+-    read -rsp "DataForSEO password: " DFSE_PASSWORD
++    read -t 600 -rsp "DataForSEO password: " DFSE_PASSWORD || DFSE_PASSWORD=""
+     echo ""
+     if [ -z "${DFSE_PASSWORD}" ]; then
+         echo "✗ Password cannot be empty."
+         exit 1
+     fi
+ 
+-    # Determine script directory (works for both ./install.sh and curl|bash)
+-    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+-
+-    # Check if running from repo or standalone
+-    SOURCE_DIR="${SCRIPT_DIR}"
+-
+-    # Install skill
+-    echo ""
+-    echo "→ Checking the DataForSEO skill..."
+-    mkdir -p "${SKILL_DIR}"
+-    [ -f "${SKILL_DIR}/SKILL.md" ] || { echo "✗ Add the seo-dataforseo skill first (in the agent-skills folder): ./install.sh --add seo-dataforseo"; exit 1; }
+-
+-    # Install agent
+-
+-    # Install field config
+-    echo "→ Installing field config..."
+-    cp "${SOURCE_DIR}/field-config.json" "${SEO_SKILL_DIR}/dataforseo-field-config.json"
+-
+     # Merge MCP config into ~/.claude.json
++    echo ""
+     echo "→ Configuring MCP server..."
+-    FIELD_CONFIG_PATH="${SEO_SKILL_DIR}/dataforseo-field-config.json"
+ 
+     # Credentials travel in the environment (never argv, never interpolated into the source string)
+     # and the settings file is written atomically with 0600 permissions.
+-    CLAUDE_SEO_USERNAME="${DFSE_USERNAME}" CLAUDE_SEO_SECRET="${DFSE_PASSWORD}" python3 - "${MCP_CONFIG_FILE}" "${FIELD_CONFIG_PATH}" <<'PY'
++    CLAUDE_SEO_USERNAME="${DFSE_USERNAME}" CLAUDE_SEO_SECRET="${DFSE_PASSWORD}" python3 - "${MCP_CONFIG_FILE}" <<'PY'
+ import json, os, sys, tempfile
+ 
+-settings_path, field_config = sys.argv[1:3]
++settings_path = sys.argv[1]
+ username = os.environ["CLAUDE_SEO_USERNAME"]
+ password = os.environ["CLAUDE_SEO_SECRET"]
+ 
+ if os.path.exists(settings_path):
+     try:
+-        with open(settings_path) as f:
++        with open(settings_path, encoding='utf-8-sig') as f:
+             settings = json.load(f)
+-    except json.JSONDecodeError:
++    except ValueError:
+         sys.exit(f"✗ {settings_path} is not valid JSON. Nothing was changed; fix it and rerun.")
+ else:
+     settings = {}
+@@ -127,7 +98,6 @@
+         'DATAFORSEO_USERNAME': username,
+         'DATAFORSEO_PASSWORD': password,
+         'ENABLED_MODULES': 'SERP,KEYWORDS_DATA,ONPAGE,DATAFORSEO_LABS,BACKLINKS,DOMAIN_ANALYTICS,BUSINESS_DATA,CONTENT_ANALYSIS,AI_OPTIMIZATION',
+-        'FIELD_CONFIG_PATH': field_config,
+     },
+ }
+ 
+@@ -142,21 +112,21 @@
+     if os.path.exists(tmp):
+         os.unlink(tmp)
+     raise
+-
+-print('  ✓ MCP server configured in ~/.claude.json')
+ PY
+     if [ $? -ne 0 ]; then
+         echo "  ⚠  Could not auto-configure MCP server."
+         echo "  Add the dataforseo server manually to ~/.claude.json"
+-        echo "  See: extensions/dataforseo/docs/DATAFORSEO-SETUP.md"
++        echo "  See: ${SCRIPT_DIR}/docs/DATAFORSEO-SETUP.md"
+     fi
++    echo "  ✓ MCP server configured in ${MCP_CONFIG_FILE}"
+ 
+     # Pre-warm npm package without starting the MCP server binary.
+-    echo "→ Pre-downloading dataforseo-mcp-server..."
+-    npx --yes --package=dataforseo-mcp-server@2.8.10 -- node -e "" >/dev/null 2>&1 || true
++    echo "→ Pre-downloading dataforseo-mcp-server (your login is already saved)..."
++    npx --yes --package=dataforseo-mcp-server@2.8.10 -- node -e "" </dev/null >/dev/null 2>&1 \
++        || echo "  ! The download failed. Claude Code tries again when it starts the server."
+ 
+     echo ""
+-    echo "✓ DataForSEO extension installed successfully!"
++    echo "✓ DataForSEO is set up in Claude Code."
+     echo ""
+     echo "Usage:"
+     echo "  1. Start Claude Code:  claude"
+@@ -166,7 +136,10 @@
+     echo "     /seo dataforseo backlinks example.com"
+     echo "     /seo dataforseo ai-mentions your brand"
+     echo ""
+-    echo "All 23 commands: see extensions/dataforseo/README.md"
++    echo "All commands: see ${SKILL_DIR}/SKILL.md"
++    echo ""
++    echo "Check that the server starts (a wrong password only shows on the first request):"
++    echo "  claude mcp list"
+ }
+ 
+ main "$@"

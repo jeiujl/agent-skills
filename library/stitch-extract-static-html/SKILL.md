@@ -42,7 +42,13 @@ Launches headless Chrome, captures the fully rendered DOM, and produces a self-c
 ### Prerequisites
 
 - App running locally (e.g., `npm run dev`)
-- Node.js with `puppeteer` available (check: `node -e "require('puppeteer')"`)
+- Node.js with `puppeteer` installed in your app's folder (check there: `node -e "require('puppeteer')"`). If it is missing, run `npm install --no-save puppeteer` there.
+
+Run all commands below in your app's folder: the scripts use the packages installed there. `<SKILL_DIR>` is the folder this file is in; put the path in quotes if it has spaces. In PowerShell, write each command on one line, without the `\`:
+
+```powershell
+npx tsx "<SKILL_DIR>/scripts/snapshot.ts" --url http://localhost:5173 --output .stitch/home.html --wait 2000
+```
 
 ### Workflow
 
@@ -128,7 +134,7 @@ Launches headless Chrome, captures the fully rendered DOM, and produces a self-c
 | Cookie banner in output | `--remove-fixed` |
 | Page requires login | Use `--auth-script ./auth.ts` (see Auth-Gated Pages below) |
 | Charts/graphs show as blank boxes | Use `--inline-canvas` to serialize `<canvas>` to base64 `<img>` |
-| `Cannot find module 'puppeteer'` | `npm install -g puppeteer` |
+| `Cannot find module 'puppeteer'` | Run `npm install --no-save puppeteer` in your app's folder, then run the script from that folder |
 
 ### Auth-Gated Pages
 
@@ -215,7 +221,10 @@ Use when you need to **interact with the page** (click buttons, fill forms, navi
 
 ### Quick Reference
 
+In your app's folder:
+
 ```bash
+npm install --no-save @babel/parser @babel/traverse
 npx tsx <SKILL_DIR>/scripts/extract_inline_html.ts \
   --index-css src/css/App.css \
   --extra-css index.html \

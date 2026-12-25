@@ -1,0 +1,13 @@
+Read and write text as UTF-8: Windows would use its own code page.
+
+--- a/patching-bugs/regression-hunt/scripts/registry.py
++++ b/patching-bugs/regression-hunt/scripts/registry.py
+@@ -99,7 +99,7 @@
+     fd, name = tempfile.mkstemp(prefix=".registry-", dir=root)
+     temporary = Path(name)
+     try:
+-        with os.fdopen(fd, "w") as stream:
++        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+             json.dump(data, stream, indent=2, sort_keys=True)
+             stream.write("\n")
+             stream.flush()

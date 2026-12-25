@@ -63,6 +63,8 @@ def format_brief(brief):
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # Windows can't print these symbols otherwise
     parser = argparse.ArgumentParser(
         description="Search CIP design guidelines",
         formatter_class=argparse.RawDescriptionHelpFormatter,

@@ -16,6 +16,8 @@ metadata:
 
 # Search Experience Optimization (SXO)
 
+This skill's folder is `${CLAUDE_SKILL_DIR}`. If you see a variable there and not a path, your agent doesn't fill it in: use the full path of the folder this SKILL.md is in. Do the same for `CLAUDE_SKILL_DIR` in the reference files, where it is never filled in. The shared SEO tools are in the `seo` skill, which is installed next to this one. Before their first use, tell the user and run `"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" setup` once: it installs Python packages into a folder of its own (Python 3.11 to 3.14).
+
 SXO bridges the gap between SEO (what Google rewards) and UX (what users need).
 Traditional SEO audits check technical health. SXO asks: "Does this page deserve
 to rank for this keyword based on what Google is actually rewarding in the SERP?"
@@ -40,8 +42,8 @@ well-optimized it is.
 
 ### Step 1: Target Acquisition
 
-1. Fetch the target URL via `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run render_page.py <URL> --mode auto` (SPA-aware and SSRF-safe)
-2. Parse with `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run parse_html.py <URL>` to extract: title, H1, meta description,
+1. Fetch the target URL via `"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" run render_page.py <URL> --mode auto` (SPA-aware and SSRF-safe)
+2. Parse with `"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" run parse_html.py --url <URL> --json` to extract: title, H1, meta description,
    headings hierarchy, word count, schema markup, CTAs, media elements
 3. If no keyword provided, extract primary keyword from title tag + H1 overlap
 4. Validate keyword is non-empty before proceeding
@@ -241,7 +243,7 @@ The SXO score is **separate** from the main SEO Health Score.
 ## Quality Checklist
 
 Before delivering results, verify:
-- [ ] Target URL was fetched via `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run render_page.py <URL> --mode auto` (not raw curl/fetch)
+- [ ] Target URL was fetched via `"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" run render_page.py <URL> --mode auto` (not raw curl/fetch)
 - [ ] Page type classification uses taxonomy from references
 - [ ] At least 5 SERP results were analyzed
 - [ ] User stories cite specific SERP signals as evidence

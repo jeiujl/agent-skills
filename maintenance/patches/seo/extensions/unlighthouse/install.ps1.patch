@@ -1,0 +1,28 @@
+Finds the skills folder from its own location, accepts either Python launcher, and says so when the download fails.
+
+--- a/seo/extensions/unlighthouse/install.ps1
++++ b/seo/extensions/unlighthouse/install.ps1
+@@ -1,12 +1,16 @@
+ # agent-skills: changed so it only sets up the key and the connection. The skill itself comes from the library.
+ $ErrorActionPreference = "Stop"
+-if (-not (Get-Command python -ErrorAction SilentlyContinue)) { throw "Python 3 required" }
++if (-not (Get-Command py, python -ErrorAction SilentlyContinue)) { throw "Python 3 required" }
+ if (-not (Get-Command npx -ErrorAction SilentlyContinue))    { throw "Node 18+ / npx required" }
+-$SkillDir = Join-Path $HOME ".claude/skills"
+-if (-not (Test-Path (Join-Path $SkillDir "seo"))) { throw "claude-seo not installed" }
+ $SourceDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+-$SkillTarget = Join-Path $SkillDir "seo-unlighthouse"
+-New-Item -ItemType Directory -Path $SkillTarget -Force | Out-Null
+-if (-not (Test-Path (Join-Path $SkillTarget "SKILL.md"))) { throw "Add the seo-unlighthouse skill first (in the agent-skills folder): .\install.ps1 -Add seo-unlighthouse" }
++# This script sits in <skills folder>\seo\extensions\unlighthouse.
++$SkillDir = [System.IO.Path]::GetFullPath((Join-Path $SourceDir "../../.."))
++if (-not (Test-Path (Join-Path $SkillDir "seo-unlighthouse/SKILL.md"))) { throw "Add the seo-unlighthouse skill first (in the agent-skills folder): .\install.ps1 -Add seo-unlighthouse" }
++# Continue: with Stop, 5.1 ends the script when npx prints a warning.
++$ErrorActionPreference = "Continue"
++Write-Host "Downloading unlighthouse (for both Claude Code and Codex)..."
+ & npx --yes --package=unlighthouse@0.13.5 unlighthouse-ci --help *> $null
+-Write-Host "Done."
++if ($LASTEXITCODE -ne 0) { Write-Host "[X] The download failed. Check your internet connection and run this again." -ForegroundColor Red; exit 1 }
++Write-Host "Done. Try: /seo unlighthouse https://example.com"
++Write-Host "Check that it runs (prints a version number):"
++Write-Host "  npx --yes --package=unlighthouse@0.13.5 unlighthouse-ci --version"

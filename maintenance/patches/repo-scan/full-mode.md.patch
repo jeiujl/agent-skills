@@ -1,0 +1,26 @@
+The second opinion ran Codex and Claude with their safety checks switched off. It only needs to read, so those two flags are gone. Also: the HTML page has no full-level section, so hand over the .md too.
+
+--- a/repo-scan/full-mode.md
++++ b/repo-scan/full-mode.md
+@@ -469,7 +469,6 @@
+   -s read-only \
+   -C "{project_dir}" \
+   --skip-git-repo-check \
+-  --dangerously-bypass-approvals-and-sandbox \
+   -o "{scan-output}/.dual-scan-result.txt" \
+   < "{scan-output}/.dual-scan-prompt.txt"
+ ```
+@@ -478,7 +477,6 @@
+ ```bash
+ claude -p \
+   --allowedTools "Read,Glob,Grep" \
+-  --dangerously-skip-permissions \
+   < "{scan-output}/.dual-scan-prompt.txt" \
+   > "{scan-output}/.dual-scan-result.txt"
+ ```
+@@ -555,4 +553,4 @@
+ - `full` 是独立模式，不需要先执行 standard 或 deep
+ - `full` 包含 `deep` 的所有检查项，额外增加：全文件覆盖 + 横向对比
+ - `full` 的判决冒泡和 HTML 生成机制复用 `deep` 的流程
+-- `full` 分析结果标注 `FULL` 徽章（紫色加金边），与 `DEEP` 徽章区分
++- HTML 页面不包含 `## Full 级全量分析` 章节，请把 .md 报告一并交给用户

@@ -1,0 +1,83 @@
+Accept the pinned package version, which it reported as a fault. Say that the key itself is not tested.
+
+--- a/seo/extensions/banana/scripts/validate_setup.py
++++ b/seo/extensions/banana/scripts/validate_setup.py
+@@ -14,12 +14,15 @@
+ 
+ import argparse
+ import json
++import os
+ import shutil
+ import sys
+ from pathlib import Path
+ 
+-SETTINGS_PATH = Path.home() / ".claude.json"
++# With CLAUDE_CONFIG_DIR set, Claude Code keeps the file in that folder.
++SETTINGS_PATH = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home()) / ".claude.json"
+ MCP_NAME = "nanobanana-mcp"
++MCP_PACKAGE = "@ycse/nanobanana-mcp"
+ OUTPUT_DIR = Path.home() / "Documents" / "nanobanana_generated"
+ 
+ 
+@@ -59,10 +62,10 @@
+ 
+     # 2. Load and parse settings
+     try:
+-        with open(SETTINGS_PATH) as f:
++        with open(SETTINGS_PATH, encoding="utf-8-sig") as f:
+             settings = json.load(f)
+         results.append(check("~/.claude.json is valid JSON", True))
+-    except json.JSONDecodeError as e:
++    except ValueError as e:
+         results.append(check("~/.claude.json is valid JSON", False, str(e)))
+         return 1
+ 
+@@ -74,16 +77,17 @@
+     if has_mcp:
+         mcp = servers[MCP_NAME]
+ 
+-        # 4. Command is npx
++        # 4. Command is npx (on Windows wrapped as: cmd /c npx)
++        args = mcp.get("args", [])
++        command = mcp.get("command", "(missing)")
+         results.append(check(
+             "Command is 'npx'",
+-            mcp.get("command") == "npx",
+-            mcp.get("command", "(missing)"),
++            command == "npx" or (command == "cmd" and args[:2] == ["/c", "npx"]),
++            command,
+         ))
+ 
+-        # 5. Package is correct
+-        args = mcp.get("args", [])
+-        has_pkg = "@ycse/nanobanana-mcp" in args
++        # 5. Package is correct, with or without a version
++        has_pkg = any(a == MCP_PACKAGE or str(a).startswith(MCP_PACKAGE + "@") for a in args)
+         results.append(check(
+             "Package is @ycse/nanobanana-mcp",
+             has_pkg,
+@@ -99,13 +103,9 @@
+             f"...{key[-4:]}" if len(key) > 12 else "(empty or short)",
+         ))
+ 
+-        # 7. Model configured
++        # 7. Model (optional, so not a check)
+         model = env.get("NANOBANANA_MODEL", "")
+-        results.append(check(
+-            "NANOBANANA_MODEL is set",
+-            bool(model),
+-            model or "(not set, will use package default)",
+-        ))
++        print(f"  [INFO] NANOBANANA_MODEL: {model or 'not set, the package default is used'}")
+ 
+     # 8. Node.js/npx available
+     has_npx = shutil.which("npx") is not None
+@@ -132,7 +132,7 @@
+     print(f"Results: {passed}/{total} checks passed")
+ 
+     if passed == total:
+-        print("Status: Ready to generate images!")
++        print("Status: The setup is complete. The API key itself was not tested.")
+         return 0
+     else:
+         print("Status: Some checks failed. Fix the issues above.")

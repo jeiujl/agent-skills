@@ -8,8 +8,8 @@ description: Use when a bug PoC package needs an independent rerun and judgment 
 ## When to Use
 
 Use after `reproduce-bug` has supplied a finding and PoC package. Read the
-[record contract](../../references/records.md).
-Before target commands, follow its [project guidance](../../references/records.md#project-guidance).
+[record contract](../patching-bugs/references/records.md).
+Before target commands, follow its [project guidance](../patching-bugs/references/records.md#project-guidance).
 
 ## When NOT to Use
 
@@ -28,7 +28,7 @@ reproducer's narrative.
    violates the stated invariant. Write `validate.json` as `confirmed`,
    `not_confirmed`, or `inconclusive` with a short reason and agent identity.
 
-   [Validate record schema](../../schemas/validate.schema.json):
+   [Validate record schema](../patching-bugs/schemas/validate.schema.json):
 ```json
 {
   "schema_version": 1,
@@ -40,7 +40,7 @@ reproducer's narrative.
 
 4. Manifest the complete `validate/` directory with
    `uv run --no-project <script> manifest <validate-step-dir>`, then run the
-   [record checker](../../scripts/records.py). Return
+   [record checker](../patching-bugs/scripts/records.py). Return
    the package without editing the PoC or finding.
 
 ## Rationalizations to Reject

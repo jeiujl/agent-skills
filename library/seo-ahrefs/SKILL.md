@@ -3,17 +3,19 @@ name: seo-ahrefs
 description: Ahrefs API analyst (extension). Reads referring domains, backlinks, organic keywords, and content explorer data via the tested @ahrefs/mcp@0.0.11 server. Pairs with seo-backlinks for multi-source confidence weighting.
 metadata:
   version: "2.5.0"
-compatibility: "Tested with @ahrefs/mcp@0.0.11 (installed by extensions/ahrefs/install.sh)."
+compatibility: "Tested with @ahrefs/mcp@0.0.11 (installed by the seo skill's extensions/ahrefs/install.sh)."
 ---
 
 # seo-ahrefs
+
+This skill's folder is `${CLAUDE_SKILL_DIR}`. If you see a variable there and not a path, your agent doesn't fill it in: use the full path of the folder this SKILL.md is in. Do the same for `CLAUDE_SKILL_DIR` in the reference files, where it is never filled in. The shared SEO tools are in the `seo` skill, which is installed next to this one. Before their first use, tell the user and run `"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" setup` once: it installs Python packages into a folder of its own (Python 3.11 to 3.14). The setup script asks for an account key, so the user runs it in their own terminal. Never ask for a key in chat.
 
 Live Ahrefs data via the tested `@ahrefs/mcp@0.0.11` server.
 Package check (2026-07-10): verify the current Ahrefs MCP package source before changing this tested version.
 
 ## Prerequisites
 
-- Run `extensions/ahrefs/install.sh` (Linux/macOS) or `install.ps1` (Windows) before using this skill.
+- Run `${CLAUDE_SKILL_DIR}/../seo/extensions/ahrefs/install.sh` (Linux/macOS) or `install.ps1` (Windows) before using this skill.
 - An Ahrefs API token (https://ahrefs.com/api).
 - Node 18+ on `$PATH` for the MCP server.
 
@@ -46,11 +48,10 @@ provide the install command above.
 
 Ahrefs API usage is metered per unit. Before running a batch (>= 50 URLs):
 
-1. Estimate cost with `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run dataforseo_costs.py` (the cost-tracker module is generic and supports Ahrefs unit accounting).
+1. Estimate the units from the number of calls. Don't use `dataforseo_costs.py`: it counts US dollars against the DataForSEO daily limit.
 2. Surface the estimate to the orchestrator.
-3. Log actual cost after each call.
+3. Keep a running total of the units used.
 
-This is the same workflow the seo-dataforseo skill uses.
 
 ## Security
 

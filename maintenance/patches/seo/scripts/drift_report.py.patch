@@ -1,0 +1,31 @@
+Make the output folder if it isn't there yet. Read files saved by PowerShell.
+
+--- a/seo/scripts/drift_report.py
++++ b/seo/scripts/drift_report.py
+@@ -345,15 +345,15 @@
+         if not os.path.isfile(real_path):
+             print(f"Error: File not found: {args.file}", file=sys.stderr)
+             sys.exit(1)
+-        with open(real_path, "r", encoding="utf-8") as f:
+-            raw = f.read()
++        with open(real_path, "rb") as f:
++            raw = f.read()  # bytes: json finds UTF-8 or UTF-16 (PowerShell's ">") itself
+     else:
+         print("Error: Provide a JSON file path or use --stdin", file=sys.stderr)
+         sys.exit(1)
+ 
+     try:
+         comparison = json.loads(raw)
+-    except json.JSONDecodeError as e:
++    except ValueError as e:
+         print(f"Error: Invalid JSON: {e}", file=sys.stderr)
+         sys.exit(1)
+ 
+@@ -364,6 +364,7 @@
+     html_content = generate_html(comparison)
+ 
+     if args.output:
++        os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
+         with open(args.output, "w", encoding="utf-8") as f:
+             f.write(html_content)
+         print(f"Report saved to {args.output}", file=sys.stderr)

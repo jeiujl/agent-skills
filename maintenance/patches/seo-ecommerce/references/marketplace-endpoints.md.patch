@@ -1,0 +1,13 @@
+The example left out the input file.
+
+--- a/seo-ecommerce/references/marketplace-endpoints.md
++++ b/seo-ecommerce/references/marketplace-endpoints.md
+@@ -110,7 +110,7 @@
+ | Rating | Integer or float | Float rounded to 1 decimal |
+ | Reviews | String or int | Integer |
+ 
+-Use `"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" run dataforseo_normalize.py --module merchant` for automatic normalization.
++Save the response to a file and run `"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" run dataforseo_normalize.py results.json --module merchant` for automatic normalization.
+ 
+ ## Cost Reference
+ 

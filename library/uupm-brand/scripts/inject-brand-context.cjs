@@ -123,7 +123,7 @@ function extractVoice(content) {
     /### Prohibited[\s\S]*?(?=###|##|$)/i
   );
   if (prohibitedMatch) {
-    const terms = prohibitedMatch[0].match(/\|\s*([^|]+)\s*\|/g);
+    const terms = prohibitedMatch[0].match(/^\|[^|\n]+\|/gm);
     if (terms) {
       voice.prohibited = terms
         .map((t) => t.replace(/\|/g, "").trim())

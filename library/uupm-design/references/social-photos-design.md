@@ -1,6 +1,6 @@
 # Social Photos Design Guide
 
-Design social media images via HTML/CSS rendering + screenshot export. Orchestrates the bundled `ui-ux-pro-max`, `brand`, and `design-system` skills; screenshot export runs through Chrome headless, Playwright, or Puppeteer.
+Design social media images via HTML/CSS rendering + screenshot export. Orchestrates the bundled `ui-ux-pro-max`, `uupm-brand`, and `uupm-design-system` skills; screenshot export runs through Chrome headless, Playwright, or Puppeteer.
 
 ## Platform Sizes
 
@@ -57,8 +57,8 @@ Present ideas to user via `AskUserQuestion` for approval before designing.
 
 Use these bundled skills in sequence:
 
-1. **`brand`** — Extract brand colors, fonts, voice from user's project
-2. **`design-system`** — Get design tokens (spacing, typography scale, color palette)
+1. **`uupm-brand`** — Extract brand colors, fonts, voice from user's project
+2. **`uupm-design-system`** — Get design tokens (spacing, typography scale, color palette)
 3. **`ui-ux-pro-max`** — Layout, hierarchy, visual balance; search a different style, palette, or font pairing per concept for design variety.
 
 For each approved idea + each target size, create an HTML file:

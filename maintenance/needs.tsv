@@ -1,0 +1,96 @@
+# What a skill needs beyond the skill itself, shown in the "Needs" column of CATALOG.md.
+# Checked by reading and testing each skill on 2026-12-23 and 24. Applied by maintenance/refresh.py.
+# skill	needs
+ads-generate	an image service with a key or credits
+ads-landing	Python 3 + requests (page fetcher)
+ads-photoshoot	an image service with a key or credits
+ads-setup	Python 3.11+; optional ad-platform API tokens
+agent-browser	agent-browser CLI (`npm i -g agent-browser && agent-browser install`)
+agent-desktop-linux	a Linux desktop + agent-desktop CLI (`--setup-agent-desktop`)
+agent-desktop-macos	a Mac + agent-desktop CLI (`--setup-agent-desktop`)
+agent-desktop-windows	a Windows PC + agent-desktop CLI (`-SetupAgentDesktop`)
+ai-ads-strategist	Python 3 + reportlab (PDF report only)
+anatomy	Node.js 20.10+ and Chrome
+browser-qa	a browser the agent can control (Claude in Chrome or Playwright)
+browser-testing-with-devtools	Chrome + Chrome DevTools MCP server (`npx chrome-devtools-mcp@latest`)
+caveman-manage	Caveman account + signed-in CLI
+caveman-optimize	Caveman account + signed-in CLI
+caveman-setup	Caveman Cloud account (CAVE_API_KEY) + your AI provider's key
+claude-ads-ads	Python 3.11+; optional ad-platform API tokens
+claude-seo-seo-audit	Python 3.11+ (run the `seo` skill's setup once)
+code-improver	Claude Code (it runs a Claude Code workflow); uv
+codeql	CodeQL CLI, jq, uv
+deep-research	optional Exa or Firecrawl MCP server
+design-md	Google Stitch account + MCP server
+devcontainer-setup	Docker + VS Code or the devcontainer CLI
+diagramming-code	uv (it downloads Trailmark)
+documentation-lookup	Context7 MCP server (https://mcp.context7.com/mcp; free)
+email-ops	a Gmail connector
+github-ops	GitHub CLI (gh), signed in
+google-workspace-ops	a Google Drive connector
+iannuttall-seo	Node; `npx seo login` for your Search Console data
+image	a key for one image service, or an image connector
+lead-intelligence	APOLLO_API_KEY, EXA_API_KEY; X developer keys for the X part
+modern-python	uv
+mutation-testing	mewt or muton CLI
+n8n-agents	n8n-mcp server; your n8n address and N8N_API_KEY
+n8n-mcp-tools-expert	n8n-mcp server (free; N8N_API_KEY only for your own workflows)
+n8n-multi-instance	n8n-mcp connected to two or more n8n servers
+n8n-node-configuration	n8n-mcp server (free; no key for lookups)
+n8n-self-hosting	a Linux server with SSH and a domain
+n8n-validation-expert	n8n-mcp server (free; no key for pasted workflows)
+patching-bugs	uv, or Python 3.13+; Mac, Linux or WSL for its regression hunt
+pr-improver	Claude Code + the pr-review-toolkit plugin; uv
+prisma-postgres-setup	optional free Prisma account (to keep the database)
+qa	Browser Use Cloud account + key; uv
+remotion	Google Stitch account + MCP server; Node
+repo-scan	Python 3
+reproduce-bug	uv, or Python 3.13+
+second-opinion	Codex CLI or Antigravity CLI, signed in
+security-scan	Node.js
+semgrep	Semgrep CLI, uv
+semgrep-rule-creator	Semgrep CLI
+seo	Python 3.11+ (run its setup once); Pango for PDF reports
+seo-agentic	Python 3.11+ (`seo` setup); optional free Google key
+seo-ahrefs	Ahrefs paid plan + MCP server
+seo-backlinks	Python 3.11+ (`seo` setup); free Moz API key; optional DataForSEO credit
+seo-bing	BING_WEBMASTER_API_KEY; INDEXNOW_KEY (you make it up)
+seo-cluster	Python 3.11+ (`seo` setup)
+seo-content	Python 3.11+ (`seo` setup)
+seo-dataforseo	DataForSEO account with credit + MCP server
+seo-drift	Python 3.11+ (`seo` setup)
+seo-ecommerce	Python 3.11+ (`seo` setup); optional DataForSEO credit
+seo-firecrawl	Firecrawl MCP server; free sign-in for whole-site crawls
+seo-flow	Python 3.11+ (`seo` setup; only to refresh its prompts)
+seo-geo	Python 3.11+ (`seo` setup)
+seo-google	Google API key; service account for Search Console and Analytics
+seo-hreflang	Python 3.11+ (`seo` setup)
+seo-image-gen	Google AI Studio key with billing + nanobanana MCP server
+seo-images	Python 3.11+ (`seo` setup)
+seo-maps	nothing for the basics; DataForSEO credit for rank grids
+seo-matomo	your own Matomo site + MATOMO_API_TOKEN
+seo-page	Python 3.11+ (`seo` setup)
+seo-profound	Profound Enterprise contract + API key
+seo-programmatic	Python 3.11+ (`seo` setup)
+seo-schema	Python 3.11+ (`seo` setup)
+seo-seranking	SE Ranking account + SERANKING_API_KEY
+seo-sitemap	Python 3.11+ (`seo` setup)
+seo-sxo	Python 3.11+ (`seo` setup)
+seo-technical	Python 3.11+ (`seo` setup)
+seo-unlighthouse	Node 18+; Python 3.11+ (`seo` setup)
+skill-creator	pip install pyyaml
+skill-improver	Claude Code + the plugin-dev plugin; uv
+slack-gif-creator	pip install pillow imageio numpy
+slicing-code-context	uv (it downloads Trailmark)
+social-publisher	SocialClaw account (SC_API_KEY)
+stitch-extract-static-html	Node, Chrome and puppeteer
+stitch-upload-to-stitch	Google Stitch account + key
+supabase	Supabase account (MCP server or CLI sign-in)
+supply-chain-risk-auditor	uv; GitHub CLI sign-in recommended
+taste-application	FAL_KEY + FFmpeg to make new clips
+testing-handbook-generator	uv
+ui-demo	Playwright
+uupm-design	optional GEMINI_API_KEY for images
+validate-bug	uv, or Python 3.13+
+video	a key for an AI video service, or Node for code-made videos
+video-editing	FFmpeg; optional ELEVENLABS_API_KEY

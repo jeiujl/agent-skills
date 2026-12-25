@@ -372,7 +372,7 @@ remotion-render	remote	motion	remotion-dev/skills	6c67adcd9cdbe6eb84d76342da89b2
 remotion-saas	remote	motion	remotion-dev/skills	6c67adcd9cdbe6eb84d76342da89b225f9161cb2	skills/remotion-saas
 remotion-studio	remote	motion	remotion-dev/skills	6c67adcd9cdbe6eb84d76342da89b225f9161cb2	skills/remotion-studio
 remotion-upgrade	remote	motion	remotion-dev/skills	6c67adcd9cdbe6eb84d76342da89b225f9161cb2	skills/remotion-upgrade
-repo-scan	library	workflow	affaan-m/ecc	90606c8315ee09cafc303515c5f33024db6b9882	skills/repo-scan
+repo-scan	library	workflow	haibindev/repo-scan	2742664ebcad1450c208eda0ae45d3c17fad5dd8	.
 reproduce-bug	library	testing	trailofbits/skills	196a9073ab10d35bacf111f945e02c00b2c6883a	plugins/patching-bugs/skills/reproduce-bug
 requesting-code-review	library	testing	obra/superpowers	2ce8aa15d05bd57213e6f746f953aafb7ded7a8b	skills/requesting-code-review
 research	library	research	mattpocock/skills	5beb35b040e3de97e54fa9e386d7e42d15c295c2	skills/engineering/research

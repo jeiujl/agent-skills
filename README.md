@@ -1,9 +1,9 @@
 # Agent skills
 
-A library of **544 agent skills** and **306 agents** for **Claude Code** and **Codex**. The skills come from 47 open-source projects plus a few added by hand, and focus on design and UI/UX, animation, token savers, and coding workflow, plus marketing, sales, SEO, automation and security. The agents are [The Agency](https://github.com/msitarzewski/agency-agents) (specialist personas from frontend developer to brand strategist) plus the ads workers from [claude-ads](https://github.com/AgriciDaniel/claude-ads).
+A library of **546 agent skills** and **306 agents** for **Claude Code** and **Codex**. The skills come from 51 open-source projects plus a few added by hand, and focus on design and UI/UX, animation, token savers, and coding workflow, plus marketing, sales, SEO, automation and security. The agents are [The Agency](https://github.com/msitarzewski/agency-agents) (specialist personas from frontend developer to brand strategist) plus the ads workers from [claude-ads](https://github.com/AgriciDaniel/claude-ads).
 
-- **517** skills are copied in `library/`. **27** more are downloaded from their own repo when you install them, because their licence doesn't allow copying them here.
-- **66** of the best are the **core set** (`profiles/core.txt`), installed by default. The rest wait in the library until you add them.
+- **519** skills are copied in `library/`. **27** more are downloaded from their own repo when you install them, because their licence doesn't allow copying them here.
+- **67** of the best are the **core set** (`profiles/core.txt`), installed by default. The rest wait in the library until you add them.
 - **306 agents** in `agents/`. The **23** best are installed by default (`profiles/agents-core.txt`); the rest stay in the repo (see [Agents](#agents)).
 - **`library-router`** (a core skill) searches the whole library when a task needs a specialist, and reads only the 1-3 skills or agents that fit. So nothing is ever removed, and you only pay for what a task uses.
 - **Desktop control**: the core skill `agent-desktop` lets the agent operate any app on your PC, and `-SetupAgentDesktop` installs the tool it drives (see [Desktop control](#desktop-control)).
@@ -56,9 +56,11 @@ Use a skill name, a category, or a profile. Commas separate several.
 
 The installer only ever replaces or removes skills *it* installed (it keeps a list in each skills folder), so your own skills are safe. If you already have a skill with the same name, it's skipped.
 
-## Why only 66 skills and 23 agents are active
+Some skills use files from another one: the SEO skills share the tools in `seo`, the sales skills share the CRM in `pipeline`. The installer adds those by itself (the list is `profiles/requires.tsv`), so `-Add seo-drift` also installs `seo`.
 
-Every installed skill's and agent's name and description is loaded into every session, so all 544 skills and 306 agents would cost tens of thousands of tokens each time. They'd also make it harder for Claude to pick the right one. So only the best are installed, and everything else stays in the repo:
+## Why only 67 skills and 23 agents are active
+
+Every installed skill's and agent's name and description is loaded into every session, so all 546 skills and 306 agents would cost tens of thousands of tokens each time. They'd also make it harder for Claude to pick the right one. So only the best are installed, and everything else stays in the repo:
 
 - **`library-router`** finds the right specialist on demand. When a task needs one (a Meta ads audit, programmatic SEO, a niche framework), it searches `catalog.json` and `agents/index.tsv`, then reads only the 1-3 that fit. It tells you which one it used, and suggests installing it if you keep needing it.
 - **Add a category** when a project needs it for a while, such as `-Add seo` for an SEO job.
@@ -77,15 +79,22 @@ Every installed skill's and agent's name and description is loaded into every se
 - **Central brain:** `brain-save`, `brain-query`, `brain-ingest`, `brain-lint` (read and write your Obsidian vault of projects, sessions and knowledge; set it up with `-SetupCentralBrain`)
 - **Library:** `library-router` (finds anything else in this library on demand)
 - **Learning & writing:** `learn`, `study-guide-builder`, `humanizer`, `false-flag-humanizer`
-- **Sales (Closer):** `prospector`, `researcher`, `follow-up`, `scheduler`, `sales-coach`, `proposal-writer`, `contract-writer`, `pipeline`, `record-keeper`, `win-back`, `forecaster`. Install or remove these 11 together (`-Add sales` / `-Remove sales`): they share one CRM, and the others need `pipeline` next to them.
+- **Sales (Closer):** `prospector`, `researcher`, `follow-up`, `scheduler`, `sales-coach`, `proposal-writer`, `contract-writer`, `pipeline`, `record-keeper`, `win-back`, `forecaster`. Install or remove these 11 together (`-Add sales` / `-Remove sales`): they share one CRM.
 
-Edit `profiles/core.txt` to change it. Some skills need an extra tool or API key; see the **Needs** column in the catalog (e.g. `graphify` needs its Python package: run `.\install.ps1 -SetupGraphify` or `./install.sh --setup-graphify`).
+Edit `profiles/core.txt` to change it. Some skills need an extra tool or API key; see the **Needs** column in the catalog and [tools/SETUP.md](tools/SETUP.md) (e.g. `graphify` needs its Python package: run `.\install.ps1 -SetupGraphify` or `./install.sh --setup-graphify`).
 
 ## Update
 
 ```bash
 git pull
 ./install.sh            # or .\install.ps1 on Windows: refreshes the skills and agents it installed
+```
+
+**Cloned on Windows before 25 December 2026?** Your copy still has Windows line endings, which break the bash scripts. Run these once in the agent-skills folder, after `git pull` and before the installer. They undo any edits you made to files in this folder, so copy those somewhere else first:
+
+```powershell
+git rm -r -q --cached .
+git reset -q --hard
 ```
 
 A plain run also sets the agents back to the 23 core ones. If you added a division you want to keep, include it each time: `.\install.ps1 -Agents core,ads`.

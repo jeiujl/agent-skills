@@ -442,7 +442,7 @@ For pulling performance data and managing campaigns, see the [tools registry](ht
 ### Workflow: Pull Data, Analyze, Generate
 
 ```bash
-# 1. Pull recent ad performance
+# 1. Pull recent ad performance (this script is in github.com/coreyhaines31/marketingskills, not in this library; or export a report from the ad platform)
 node tools/clis/google-ads.js reports get --type ad_performance --date-range last_30_days
 
 # 2. Analyze output (identify top/bottom performers)

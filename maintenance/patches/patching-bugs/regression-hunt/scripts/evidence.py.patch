@@ -1,0 +1,22 @@
+Read and write text as UTF-8: Windows would use its own code page.
+
+--- a/patching-bugs/regression-hunt/scripts/evidence.py
++++ b/patching-bugs/regression-hunt/scripts/evidence.py
+@@ -32,7 +32,7 @@
+ 
+ def read(root: Path, name: str) -> dict:
+     """Read a JSON object from a confined path."""
+-    value = json.loads(local(root, name).read_text())
++    value = json.loads(local(root, name).read_text(encoding="utf-8"))
+     if not isinstance(value, dict):
+         raise ValueError(f"Expected a JSON object: {name}")
+     return value
+@@ -105,7 +105,7 @@
+     value = manifest(root, name)
+     for dependency in value["dependencies"]:
+         verify(root, dependency)
+-    with target.open("x") as stream:
++    with target.open("x", encoding="utf-8") as stream:
+         json.dump(value, stream, indent=2, sort_keys=True)
+         stream.write("\n")
+ 

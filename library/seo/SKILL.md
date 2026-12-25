@@ -14,15 +14,25 @@ metadata:
 
 **Invocation:** `/seo $1 $2` where `$1` is the command and `$2` is the URL or argument.
 
-**Runtime:** Run bundled Python tools through
-`"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run <script.py>`. That is the single
-canonical form used by every skill and agent. Claude Code expands
-`${CLAUDE_PLUGIN_ROOT}` to the installed plugin directory, so the launcher is
-found without any `PATH` entry; the repository ships no top-level `bin/`
-directory because hosted marketplaces reject one. Repository users run
-`./scripts/claude-seo`; manual installers rewrite the canonical form to
-`"$HOME/.claude/skills/seo/scripts/claude-seo"`. Never invoke bundled scripts
-with a bare Python interpreter.
+**Runtime:** This skill's folder is `${CLAUDE_SKILL_DIR}`. If you see a variable there and not a path, your agent doesn't fill it in: use the full path of the folder this SKILL.md is in. Do the same for `CLAUDE_SKILL_DIR` in the reference files, where it is never filled in.
+
+Run the bundled Python tools only through
+`"${CLAUDE_SKILL_DIR}/scripts/claude-seo" run <script.py>`, never with a bare Python
+interpreter. The other `seo-*` skills use the same launcher. In PowerShell without Git
+Bash, run `py -3 "${CLAUDE_SKILL_DIR}/scripts/runtime.py" run <script.py>`.
+First use: `"${CLAUDE_SKILL_DIR}/scripts/claude-seo" setup` installs the Python packages
+(Python 3.11 to 3.14) into a folder of its own, outside this skill. Tell the user before
+you run it. `doctor` shows what is ready.
+
+PDF reports also need the system library Pango, which `setup` doesn't install (Mac:
+`brew install pango`; Windows: WeasyPrint's MSYS2 steps). Without it, use `--format html`.
+
+If a tool says `Refusing configured HTTP proxy`, this computer goes online through a proxy
+on a private address, and the page tools refuse that on purpose. Don't change the proxy or
+the check. Load the page with your own web fetch tool, save its HTML to a file, and run
+`"${CLAUDE_SKILL_DIR}/scripts/claude-seo" run parse_html.py <file> --url <URL> --json`.
+Tell the user which checks could not run. If you only got text and no HTML, the tags are
+among them.
 
 Comprehensive SEO analysis across all industries (SaaS, local services,
 e-commerce, publishers, agencies). Orchestrates 25 sub-skills (22 core + 1 framework
@@ -69,28 +79,30 @@ extension is also installable (see "Optional Extensions" below).
 
 Run setup only when the user explicitly invokes `/seo setup` or explicitly asks
 to repair dependencies. Execute
-`"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" setup`, report core and Chromium
+`"${CLAUDE_SKILL_DIR}/scripts/claude-seo" setup`, report core and Chromium
 status separately, and do not fall back to global or user package installation.
 For diagnosis, execute
-`"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" doctor --json`; its output
+`"${CLAUDE_SKILL_DIR}/scripts/claude-seo" doctor --json`; its output
 intentionally omits absolute paths and environment values. If any
-`"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run` command reports that setup is
+`"${CLAUDE_SKILL_DIR}/scripts/claude-seo" run` command reports that setup is
 required, suggest `/seo setup` and do not improvise a `pip install`.
 
 ## Orchestration Logic
 
+**If those agents aren't installed** (they aren't by default): start one general-purpose agent per name and give it the full text of the matching brief, `${CLAUDE_SKILL_DIR}/agents/<name>.md`, with `${SEO_DIR}` replaced by the full path of the `seo` skill's folder. Without subagents, work through the briefs one after another yourself.
+
 When the user invokes `/seo audit`, delegate to subagents in parallel:
 1. Detect business type (SaaS, local, ecommerce, publisher, agency, other)
 2. Spawn subagents: seo-technical, seo-content, seo-schema, seo-sitemap, seo-performance, seo-visual, seo-geo, seo-agentic
-3. If Google API credentials detected (`"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run google_auth.py --check`), also spawn seo-google agent
-4. If Matomo credentials detected (`"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run matomo_auth.py --check`), also spawn seo-matomo agent (alternative or complement to seo-google's GA4 reports)
+3. If Google API credentials detected (`"${CLAUDE_SKILL_DIR}/scripts/claude-seo" run google_auth.py --check`), also spawn seo-google agent
+4. If Matomo credentials detected (`"${CLAUDE_SKILL_DIR}/scripts/claude-seo" run matomo_auth.py --check`), also spawn seo-matomo agent (alternative or complement to seo-google's GA4 reports)
 5. If local business detected, also spawn seo-local agent
 6. If local business detected AND DataForSEO MCP available, also spawn seo-maps agent
-7. Spawn seo-backlinks agent for Common Crawl domain-level metrics, adding Moz and Bing data when their credentials are detected (`"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run backlinks_auth.py --check`)
+7. Spawn seo-backlinks agent for Common Crawl domain-level metrics, adding Moz and Bing data when their credentials are detected (`"${CLAUDE_SKILL_DIR}/scripts/claude-seo" run backlinks_auth.py --check`)
 8. If Firecrawl MCP available, use `firecrawl_map` to discover all site URLs before analysis
 9. If content strategy signals detected (blog, pillar pages, topic clusters), also spawn seo-cluster agent
 10. If e-commerce detected, also spawn seo-ecommerce agent
-11. If drift baseline exists for this URL (`"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run drift_history.py <url>`), also spawn seo-drift agent
+11. If drift baseline exists for this URL (`"${CLAUDE_SKILL_DIR}/scripts/claude-seo" run drift_history.py <url>`), also spawn seo-drift agent
 12. Always include seo-sxo in full audits (search experience applies to all sites)
 13. Collect results and generate unified report with SEO Health Score (0-100)
 14. **Synthesize via the 10-principle framework** (see "Synthesis Methodology" below), walk PERCEIVE → ANALYZE → VALIDATE → ACT before bucketing findings into Critical / High / Medium / Low
@@ -98,12 +110,12 @@ When the user invokes `/seo audit`, delegate to subagents in parallel:
 16. **Offer PDF report**: "Generate a professional PDF report? Use `/seo google report full`"
 
 For individual commands, load the relevant sub-skill directly.
-After any analysis command completes, offer to generate a PDF report via `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run google_report.py`.
+After any analysis command completes, offer to generate a PDF report via `"${CLAUDE_SKILL_DIR}/scripts/claude-seo" run google_report.py`.
 
 **Google update history questions** (core, spam, policy, product changes; "is the
 spam update finished?"): answer from the bundled primary-source ledger, not from
 memory or other copies on disk. Run
-`"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run seo_updates.py --kind spam --json`
+`"${CLAUDE_SKILL_DIR}/scripts/claude-seo" run seo_updates.py --kind spam --json`
 (or `--since <yyyy-mm>`; add `--unverified` for third-party claims that are not
 confirmed). If the output reports the ledger as stale, check
 status.search.google.com before stating that a rollout is complete.
@@ -237,7 +249,7 @@ This skill orchestrates 25 sub-skills (22 core + 1 framework integration + 2 ext
 mirrors). The orchestrator itself (`seo`) is the 26th in `skills/`, but does not
 orchestrate itself, so it is not enumerated below.
 
-1. **seo-audit** -- Full website audit with parallel delegation
+1. **claude-seo-seo-audit** -- Full website audit with parallel delegation
 2. **seo-page** -- Deep single-page analysis
 3. **seo-technical** -- Technical SEO (9 categories)
 4. **seo-content** -- E-E-A-T and content quality
@@ -265,8 +277,11 @@ orchestrate itself, so it is not enumerated below.
 
 ### Optional Extensions
 
-The following ship in `extensions/` rather than `skills/` and require a separate
-installer to activate (see each extension's `install.sh`/`install.ps1`):
+These skills need an account or an extra tool. Each has a setup script in
+`${CLAUDE_SKILL_DIR}/extensions/<name>/` (`install.sh`, and `install.ps1` for Windows) that asks for the
+key and connects the service. The user runs it in their own terminal: never ask for a key in chat.
+Only `banana` (images) has no `install.ps1`: on Windows the user runs
+`py -3 "${CLAUDE_SKILL_DIR}/extensions/banana/scripts/setup_mcp.py"`.
 
 All optional extensions are reachable through `/seo` subcommands once
 installed: firecrawl, dataforseo, and image-gen, plus `/seo ahrefs`,
@@ -275,11 +290,11 @@ installed: firecrawl, dataforseo, and image-gen, plus `/seo ahrefs`,
 auto-routes to their descriptions without the `/seo` prefix.
 
 - **seo-firecrawl** -- Full-site crawling and site mapping via Firecrawl MCP. Install
-  via `extensions/firecrawl/install.sh` (Unix) or `extensions/firecrawl/install.ps1`
+  via `${CLAUDE_SKILL_DIR}/extensions/firecrawl/install.sh` (Unix) or `${CLAUDE_SKILL_DIR}/extensions/firecrawl/install.ps1`
   (Windows). Once installed, invoke via `/seo firecrawl <command>`.
 - **seo-matomo** -- Self-hosted or Matomo Cloud Reporting API as a GA4
   alternative or complement. Install via
-  `extensions/matomo/install.sh` (Unix) or `extensions/matomo/install.ps1`
+  `${CLAUDE_SKILL_DIR}/extensions/matomo/install.sh` (Unix) or `${CLAUDE_SKILL_DIR}/extensions/matomo/install.ps1`
   (Windows). Once installed, invoke via `/seo matomo <command>` or rely
   on the audit orchestrator to spawn the seo-matomo agent automatically
   when credentials are present.

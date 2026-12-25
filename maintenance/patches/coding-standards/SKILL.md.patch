@@ -1,0 +1,12 @@
+It named a file that isn't in the project.
+
+--- a/coding-standards/SKILL.md
++++ b/coding-standards/SKILL.md
+@@ -13,7 +13,6 @@
+ 
+ - Use `frontend-patterns` for React, state, forms, rendering, and UI architecture.
+ - Use `backend-patterns` or `api-design` for repository/service layers, endpoint design, validation, and server-specific concerns.
+-- Use `rules/common/coding-style.md` when you need the shortest reusable rule layer instead of a full skill walkthrough.
+ 
+ ## When to Activate
+ 

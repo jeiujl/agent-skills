@@ -13,6 +13,8 @@ metadata:
 
 # SEO Image Gen: AI Image Generation for SEO Assets (Extension)
 
+This skill's folder is `${CLAUDE_SKILL_DIR}`. If you see a variable there and not a path, your agent doesn't fill it in: use the full path of the folder this SKILL.md is in. Do the same for `CLAUDE_SKILL_DIR` in the reference files, where it is never filled in. The setup script asks for an account key, so the user runs it in their own terminal. Never ask for a key in chat.
+
 Generate production-ready images for SEO use cases using Gemini's image generation
 via the banana Creative Director pipeline. Maps SEO needs to optimized domain modes,
 aspect ratios, and resolution defaults.
@@ -24,14 +26,15 @@ the standalone AI image generation skill for Claude Code.
 
 This skill has two components with distinct roles:
 - **SKILL.md** (this file): Handles interactive `/seo image-gen` commands for generating images
-- **Agent** (`agents/seo-image-gen.md`): Audit-only analyst spawned during `/seo audit` to assess existing OG/social images and produce a generation plan (never auto-generates)
+- **Agent** (`${CLAUDE_SKILL_DIR}/../seo/agents/seo-image-gen.md`): Audit-only analyst spawned during `/seo audit` to assess existing OG/social images and produce a generation plan (never auto-generates)
 
 ## Prerequisites
 
 This skill requires the banana extension to be installed:
 ```bash
-./extensions/banana/install.sh
+${CLAUDE_SKILL_DIR}/../seo/extensions/banana/install.sh
 ```
+On Windows, in PowerShell: `py -3 "${CLAUDE_SKILL_DIR}/../seo/extensions/banana/scripts/setup_mcp.py"`
 
 **Check availability:** Before using any image generation tool, verify the MCP server
 is connected by checking if `gemini_generate_image` or `set_aspect_ratio` tools are
@@ -139,17 +142,17 @@ Approximate costs:
 
 | Error | Resolution |
 |-------|-----------|
-| MCP not configured | Run `./extensions/banana/install.sh` |
+| MCP not configured | Run `${CLAUDE_SKILL_DIR}/../seo/extensions/banana/install.sh` |
 | API key invalid | New key at https://aistudio.google.com/apikey |
 | Rate limited (429) | Wait 60s, retry. Free tier: ~10 RPM / ~500 RPD |
 | `IMAGE_SAFETY` | Rephrase prompt - see `references/prompt-adaptation-safety.md` |
-| MCP unavailable | Configure MCP with `./extensions/banana/install.sh`; claude-seo does not vendor a local generation fallback script |
-| Extension not installed | Show install instructions: `./extensions/banana/install.sh` |
+| MCP unavailable | Configure MCP with `${CLAUDE_SKILL_DIR}/../seo/extensions/banana/install.sh`; claude-seo does not vendor a local generation fallback script |
+| Extension not installed | Show install instructions: `${CLAUDE_SKILL_DIR}/../seo/extensions/banana/install.sh` |
 
 ## Cross-Skill Integration
 
 - **seo-images** (analysis) feeds into **seo-image-gen** (generation): audit results from `/seo images` identify missing or low-quality images; use those findings to drive `/seo image-gen` commands
-- **seo-audit** spawns the seo-image-gen **agent** (not this skill) to analyze OG/social images across the site and produce a prioritized generation plan
+- **claude-seo-seo-audit** spawns the seo-image-gen **agent** (not this skill) to analyze OG/social images across the site and produce a prioritized generation plan
 - **seo-schema** can consume generated images: after generation, suggest `ImageObject` schema markup pointing to the new assets
 
 ## Reference Documentation

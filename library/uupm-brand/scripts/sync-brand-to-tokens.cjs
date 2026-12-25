@@ -60,7 +60,7 @@ const TAILWIND_CONFIGS = [
 // Sibling sub-skill, resolved from this file's location so it works in every
 // install context (plugin cache, project or --global CLI install), not only
 // when the process runs from a project root that contains .claude/skills/.
-const GENERATE_TOKENS_SCRIPT = path.resolve(__dirname, '..', '..', 'design-system', 'scripts', 'generate-tokens.cjs');
+const GENERATE_TOKENS_SCRIPT = path.resolve(__dirname, '..', '..', 'uupm-design-system', 'scripts', 'generate-tokens.cjs');
 
 /**
  * Find project files that already act as design-token sources.
@@ -286,11 +286,12 @@ function updateDesignTokens(tokens, colors) {
   tokens.primitive.color = primitiveColors;
 
   // Update ALL semantic color references
-  if (tokens.semantic?.color) {
+  if (tokens.semantic?.color && primitiveColors[colors.primary.name]) {
     const sem = tokens.semantic.color;
     const p = colors.primary.name;
-    const s = colors.secondary.name;
-    const a = colors.accent.name;
+    // A role without a color of its own uses the primary one, or the CSS would point at a scale that isn't there
+    const s = primitiveColors[colors.secondary.name] ? colors.secondary.name : p;
+    const a = primitiveColors[colors.accent.name] ? colors.accent.name : p;
 
     // Primary variants
     sem.primary = { "$value": `{primitive.color.${p}.500}`, "$type": "color" };
@@ -374,8 +375,10 @@ function main() {
   // Read existing tokens
   const tokensPath = path.resolve(projectRoot, DESIGN_TOKENS_JSON);
   let tokens = {};
-  if (fs.existsSync(tokensPath)) {
-    tokens = JSON.parse(fs.readFileSync(tokensPath, 'utf-8'));
+  const starterPath = path.join(path.dirname(GENERATE_TOKENS_SCRIPT), '..', 'templates', 'design-tokens-starter.json');
+  const startFrom = fs.existsSync(tokensPath) ? tokensPath : starterPath; // the starter has --color-primary and the like
+  if (fs.existsSync(startFrom)) {
+    tokens = JSON.parse(fs.readFileSync(startFrom, 'utf-8'));
   }
 
   // Update tokens
@@ -406,7 +409,7 @@ function main() {
       console.error('⚠️  Failed to regenerate CSS:', e.message);
     }
   } else {
-    console.warn(`⚠️  design-system sub-skill not found at ${generateScript}; ${DESIGN_TOKENS_CSS} not regenerated`);
+    console.warn(`⚠️  uupm-design-system skill not found at ${generateScript}; ${DESIGN_TOKENS_CSS} not regenerated`);
   }
 
   console.log('\n✨ Brand sync complete!');

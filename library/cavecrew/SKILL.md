@@ -8,6 +8,8 @@ description: >
 
 Cavecrew = three subagent presets that answer in ultracave voice (tool runs: one status line in, one out; nothing between routine calls). Same job as Anthropic defaults (`Explore`, edit-style agents, reviewer); difference is the tool-result they return is compressed, so main context shrinks per delegation.
 
+**If your agent list doesn't show these three**, start a general-purpose agent (a small, fast model is fine) and give it the full text of `agents/<name>.md` from this skill's folder. To have them as real agents in Claude Code, copy those three files into `~/.claude/agents/`.
+
 ## When to use cavecrew vs alternatives
 
 | Task | Use |

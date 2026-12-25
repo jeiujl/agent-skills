@@ -1,0 +1,35 @@
+With --url it waited for input that never came. Say so when the page is an error page, and read pages that aren't UTF-8.
+
+--- a/seo/scripts/parse_html.py
++++ b/seo/scripts/parse_html.py
+@@ -261,14 +261,24 @@
+         if not os.path.isfile(real_path):
+             print(f"Error: File not found: {args.file}", file=sys.stderr)
+             sys.exit(1)
+-        with open(real_path, "r", encoding="utf-8") as f:
++        with open(real_path, "rb") as f:
+             html = f.read()
++    elif args.url:
++        # Don't read stdin here: in an agent's shell it can stay open, and the read would never end.
++        resp = safe_requests_get(args.url, timeout=30, allow_redirects=True)
++        html = decode_response_text(resp)
++        args.url = resp.url
++        if resp.status_code >= 400:
++            print(f"Warning: {args.url} answered HTTP {resp.status_code}. This is its error page.", file=sys.stderr)
+     else:
+-        html = sys.stdin.read()
+-        if not html and args.url:
+-            resp = safe_requests_get(args.url, timeout=30, allow_redirects=True)
+-            html = decode_response_text(resp)
+-            args.url = resp.url
++        html = sys.stdin.buffer.read()
++
++    if isinstance(html, bytes):
++        try:
++            # An agent's own tool saves a page as UTF-8, whatever its meta tag says.
++            html = html.decode("utf-8-sig")
++        except UnicodeDecodeError:
++            pass  # the parser finds the encoding itself
+ 
+     result = parse_html(html, args.url)
+ 

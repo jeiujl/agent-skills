@@ -5,12 +5,14 @@ description: "Audit Reddit Ads measurement, campaign structure, community and in
 
 # Reddit Ads Audit
 
+This skill's folder is `${CLAUDE_SKILL_DIR}`. If you see a variable there and not a path, your agent doesn't fill it in: use the full path of the folder this SKILL.md is in. Do the same for `CLAUDE_SKILL_DIR` in the reference files, where it is never filled in. Shared references and tools are in the `claude-ads-ads` skill, installed next to this one; run the Python tools as `PYTHONPATH="${CLAUDE_SKILL_DIR}/../claude-ads-ads/scripts" python3 -m claude_ads_core <command>`.
+
 ## Procedure
 
-1. Read the main `ads` operating contract and thinking framework.
+1. Read `${CLAUDE_SKILL_DIR}/../claude-ads-ads/SKILL.md`, the main operating contract and thinking framework.
 2. Collect business objective, account age, date window, timezone, currency,
    spend, conversion definition, and available exports or authenticated reads.
-3. Read `ads/references/reddit-audit.md` (resolve it from the plugin root, the directory that holds `ads/` and `skills/`, or from the skills directory in a standalone install) and relevant shared measurement,
+3. Read `${CLAUDE_SKILL_DIR}/../claude-ads-ads/references/reddit-audit.md` and relevant shared measurement,
    benchmark, creative, policy, and scoring references.
 4. Normalize the account data and preserve source lineage.
 5. Evaluate only applicable controls across measurement, campaign structure, audiences, community relevance, creative, catalog readiness, budget, experimentation, and brand safety.

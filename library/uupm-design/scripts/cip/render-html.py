@@ -390,6 +390,8 @@ def generate_html(brand_name, industry, images_dir, output_path=None, style=None
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # Windows can't print these symbols otherwise
     parser = argparse.ArgumentParser(
         description="Generate HTML presentation from CIP mockups",
         formatter_class=argparse.RawDescriptionHelpFormatter,

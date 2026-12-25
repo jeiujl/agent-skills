@@ -4,7 +4,7 @@ Strategic HTML presentation design with Chart.js data visualization, design toke
 
 ## Usage
 
-Activate the `design` skill and specify slides task, e.g. "create a pitch deck".
+Activate the `uupm-design` skill and specify slides task, e.g. "create a pitch deck".
 
 ## Knowledge Base
 

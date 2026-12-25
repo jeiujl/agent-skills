@@ -1,0 +1,24 @@
+Read and write text as UTF-8: Windows would use its own code page.
+
+--- a/patching-bugs/regression-hunt/scripts/report.py
++++ b/patching-bugs/regression-hunt/scripts/report.py
+@@ -340,8 +340,8 @@
+             )
+             + "</ul></section>"
+         )
+-    (output / "report.md").write_text("\n".join(lines) + "\n")
+-    (output / "report.json").write_text(json.dumps(data, indent=2) + "\n")
++    (output / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
++    (output / "report.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+     page = (
+         '<!doctype html><meta charset="utf-8"><meta name="viewport" '
+         'content="width=device-width,initial-scale=1"><title>'
+@@ -354,7 +354,7 @@
+         + "</h1><p>Agent conclusions; pending human review. Hash checks establish integrity, "
+         "not correctness.</p><pre>" + html.escape(summary) + "</pre>" + "".join(sections)
+     )
+-    (output / "index.html").write_text(page)
++    (output / "index.html").write_text(page, encoding="utf-8")
+ 
+ 
+ def main() -> None:

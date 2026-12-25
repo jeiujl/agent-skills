@@ -1,0 +1,41 @@
+Read and write text as UTF-8: Windows would use its own code page.
+
+--- a/patching-bugs/scripts/report_sections.py
++++ b/patching-bugs/scripts/report_sections.py
+@@ -31,7 +31,7 @@
+ 
+ def optional(run_dir: Path, relative: str) -> dict | None:
+     path = run_dir / relative
+-    return json.loads(path.read_text()) if path.is_file() else None
++    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+ 
+ 
+ def stage(path: str) -> str:
+@@ -97,7 +97,7 @@
+         return set()
+     sources = set()
+     for record in (run_dir / "prove").glob("attempt-*/prove.json"):
+-        proof = json.loads(record.read_text())
++        proof = json.loads(record.read_text(encoding="utf-8"))
+         sources.update(
+             f"{record.parent.relative_to(run_dir)}/{case['source']}" for case in proof["cases"]
+         )
+@@ -123,7 +123,7 @@
+     items = []
+     hidden_sources = _hidden_case_sources(run_dir, include_poc)
+     for step in step_directories(run_dir):
+-        manifest = json.loads((step / "manifest.json").read_text())
++        manifest = json.loads((step / "manifest.json").read_text(encoding="utf-8"))
+         for name, digest in sorted(manifest["files"].items()):
+             path = step_file(step, name)
+             if not name.startswith("receipts/"):
+@@ -799,7 +799,8 @@
+         path = run_dir / "patch" / f"attempt-{attempt}" / name
+         if not path.is_file():
+             continue
+-        for label, lines in _diff_chunks(path.read_text(errors="replace").splitlines(), name):
++        diff = path.read_text(encoding="utf-8", errors="replace")
++        for label, lines in _diff_chunks(diff.splitlines(), name):
+             anchor = f"diff-file-{index}"
+             index += 1
+             links.append(f'<li><a href="#{anchor}">{safe(label)}</a></li>')

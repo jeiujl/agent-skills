@@ -1,0 +1,362 @@
+Escape report text. Count each module once, whatever language its verdict is in. Keep names such as web-shop whole. Read the tech stack from the scan and leave it out when unknown: it said "100% C++". Show all class names written on one line, keep "\|" inside a table cell, and split numbered lists. An empty section showed the table of the next one.
+
+--- a/repo-scan/scripts/parsers.py
++++ b/repo-scan/scripts/parsers.py
+@@ -4,11 +4,12 @@
+ 从 markdown 审计报告中提取结构化数据，供 gen_html.py 渲染 HTML。
+ """
+ 
++import html
+ import json
+ import os
+ import re
+ 
+-from i18n import VERDICT_TO_KEY
++from i18n import VERDICT_NAMES, VERDICT_TO_KEY
+ 
+ # ─── markdown 工具 ──────────────────────────────────────────
+ 
+@@ -21,7 +22,8 @@
+     return re.sub(r'`(.+?)`', r'\1', s)
+ 
+ def md_to_html(s):
+-    """简易 markdown → HTML: **bold**, `code`，并对评估关键词着色"""
++    """简易 markdown → HTML: **bold**, `code`，并对评估关键词着色。先转义，报告里的 <...> 按文字显示"""
++    s = html.escape(s, quote=False)
+     s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
+     s = re.sub(r'`(.+?)`', r'<code>\1</code>', s)
+     # 关键词着色 — 单次扫描（最长优先）避免短词嵌套替换长词已生成的 span
+@@ -34,6 +36,7 @@
+     kw_color = ([(kw, '--red') for kw in RED_KW] +
+                 [(kw, '--yellow') for kw in YLW_KW] +
+                 [(kw, '--green') for kw in GRN_KW])
++    kw_color = [(html.escape(kw, quote=False), color) for kw, color in kw_color]
+     kw_color.sort(key=lambda x: -len(x[0]))  # 最长优先，避免短词先匹配
+     color_map = {kw: color for kw, color in kw_color}
+     pattern = '|'.join(re.escape(kw) for kw, _ in kw_color)
+@@ -90,7 +93,7 @@
+     def flush_skipped():
+         nonlocal skipped
+         if skipped > 0:
+-            result.append(f'│   └── ... ({skipped} 个文件省略)')
++            result.append(f'│   └── ... (+{skipped})')
+             skipped = 0
+ 
+     for line in lines:
+@@ -131,7 +134,9 @@
+ 
+ def parse_tree(text):
+     """提取资产总览树，压缩后加 HTML 高亮"""
+-    m = re.search(r'```text\s*\n(.*?)```', text, re.DOTALL)
++    # 优先取「资产总览树」章节里的树；没有时才用预扫描的原始目录树
++    m = (re.search(r'\n## [^\n]*(?:资产总览树|Asset Tree)(?:(?!\n## ).)*?```text\s*\n(.*?)```', text, re.DOTALL)
++         or re.search(r'```text\s*\n(.*?)```', text, re.DOTALL))
+     if not m:
+         return ''
+     raw = m.group(1).rstrip()
+@@ -159,10 +164,12 @@
+     # 按 ### 分割
+     parts = re.split(r'\n### \d+\.\d+\s+', text)
+     for part in parts[1:]:  # 跳过第一个空段
++        part = part.split('\n## ', 1)[0]  # 最后一个模块到本章节末尾为止
+         mod = {}
+         # 标题行: name — description
+         first_line = part.split('\n', 1)[0]
+-        m = re.match(r'(.+?)\s*[—\-]+\s*(.*)', first_line)
++        # 连字符两侧须有空格，否则 web-shop 这样的模块名会被截断
++        m = re.match(r'(.+?)(?:\s*—+\s*|\s+-+\s+)(.*)', first_line)
+         if m:
+             mod['name'] = m.group(1).strip()
+             mod['subtitle'] = m.group(2).strip()
+@@ -189,9 +196,10 @@
+             for n in found:
+                 if n not in names and not n.startswith('/') and not n.startswith('#'):
+                     names.append(n)
+-                    break  # 每行只取第一个类名
++                    if core_match:
++                        break  # 列表形式每行只取第一个类名
+         if names:
+-            mod['coreClasses'] = ' / '.join(f'<code>{n}</code>' for n in names)
++            mod['coreClasses'] = ' / '.join(f'<code>{html.escape(n, quote=False)}</code>' for n in names)
+         else:
+             mod['coreClasses'] = md_to_html(core_raw.strip())
+ 
+@@ -207,35 +215,37 @@
+ 
+         mod['codeSize'] = md_to_html(extract_field(r'\*\*(?:代码体量|Code Size)\*\*[：:]\s*(.+?)(?:\n-\s\*\*|\n\n|$)'))
+ 
+-        # 质量评估 — 只保留「架构合理性」和「历史包袱」，丢弃「代码活跃度」和「定论判决」
++        # 质量评估 — 只保留「架构合理性」和「历史包袱」，丢弃「代码活跃度」和「定论判决」（无法识别的判决保留原文）
++        _verdict_names = '|'.join(re.escape(k) for k in VERDICT_TO_KEY)
+         quality_match = re.search(r'\*\*(?:质量与技术债评估|Quality Assessment)\*\*[：:]\s*\n((?:\s+-.+\n?)+)', part)
+         if quality_match:
+             items = re.findall(r'-\s+(.+)', quality_match.group(1))
+             kept = []
+             for item in items:
+                 # 跳过活跃度行和判决行
+-                if re.search(r'^(?:代码活跃度|活跃度|Activity|定论判决|Verdict)', item.strip()):
++                if re.search(r'^\**(?:代码活跃度|活跃度|Activity|(?:定论判决|Verdict)[\s*：:]*(?:' + _verdict_names + '))', item.strip()):
+                     continue
+                 # 「架构合理性」：去掉前缀标签，保留结论
+                 item = re.sub(r'^(?:架构合理性|Architecture)[：:]\s*', '', item.strip())
+                 # 「历史包袱」：去掉前缀，改为"技术债:"标签
++                prefix = ''
+                 if re.match(r'^(?:历史包袱|Legacy)', item):
+-                    item = re.sub(r'^(?:历史包袱|Legacy)[：:]\s*', '<span style="color:var(--yellow)">Tech Debt:</span> ', item)
+-                kept.append(md_to_html(item))
++                    item = re.sub(r'^(?:历史包袱|Legacy)[：:]\s*', '', item)
++                    prefix = '<span style="color:var(--yellow)">Tech Debt:</span> '
++                kept.append(prefix + md_to_html(item))
+             mod['quality'] = '<br>'.join(kept) if kept else ''
+         else:
+             mod['quality'] = md_to_html(extract_field(r'\*\*(?:质量与技术债评估|Quality Assessment)\*\*[：:]\s*(.+?)(?:\n\n|$)'))
+ 
+         # 判决 — 支持中英文verdict名
+-        _verdict_names = '|'.join(re.escape(k) for k in VERDICT_TO_KEY)
+-        verdict_match = re.search(r'(?:定论判决|Verdict)[：:]\s*\*{0,2}(' + _verdict_names + r')', part)
++        verdict_match = re.search(r'(?:定论判决|Verdict)\*{0,2}[：:]\s*\*{0,2}(' + _verdict_names + r')', part)
+         if verdict_match:
+             mod['verdict'] = strip_bold(verdict_match.group(1)).strip('*').strip()
+         else:
+             mod['verdict'] = ''
+ 
+         # 活跃度
+-        activity_match = re.search(r'(?:代码活跃度|Activity)[：:]\s*(.+?)(?:\n|$)', part)
++        activity_match = re.search(r'(?:代码活跃度|Activity)\*{0,2}[：:]\s*(.+?)(?:\n|$)', part)
+         if activity_match:
+             mod['activity'] = md_to_html(activity_match.group(1).strip())
+         else:
+@@ -257,7 +267,8 @@
+         return [], []
+     start = sec_match.end()
+     # 找下一个章节边界
+-    next_sec = re.search(r'\n---\s*\n|\n## ', text[start:])
++    level = '#{2,3} ' if section_header.startswith('### ') else '## '
++    next_sec = re.search(r'^(?:---\s*$|' + level + ')', text[start:], re.MULTILINE)
+     section_text = text[start:start + next_sec.start()] if next_sec else text[start:]
+ 
+     # 在章节内找表格
+@@ -271,7 +282,7 @@
+     headers = [h.strip() for h in header_line.split('|') if h.strip()]
+     rows = []
+     for line in body.strip().split('\n'):
+-        cells = [clean(c) for c in line.split('|')[1:] if c.strip() or c.strip() == '']
++        cells = [c.strip().replace('\\|', '|') for c in re.split(r'(?<!\\)\|', line)[1:]]
+         while cells and not cells[-1]:
+             cells.pop()
+         if cells:
+@@ -290,11 +301,11 @@
+     # 精读文件清单
+     files_m = re.search(r'### (?:精读文件清单|Files Read)\s*\n((?:(?:\d+\.\s*|[-*]\s*).+\n?)+)', section)
+     if files_m:
+-        deep['files'] = [re.sub(r'^[\d.]+\s*|^[-*]\s*', '', l.strip()) for l in files_m.group(1).strip().split('\n') if l.strip()]
++        deep['files'] = [md_to_html(re.sub(r'^[\d.]+\s*|^[-*]\s*', '', l.strip())) for l in files_m.group(1).strip().split('\n') if l.strip()]
+ 
+     # 各评估子章节
+-    for key, zh in [('threadSafety', '线程安全评估'), ('threadSafety', 'Thread Safety'),
+-                     ('memory', '内存管理评估'), ('memory', 'Memory Management'),
++    for key, zh in [('threadSafety', '并发与线程安全评估'), ('threadSafety', '线程安全评估'), ('threadSafety', 'Thread Safety'),
++                     ('memory', '资源与内存管理评估'), ('memory', '内存管理评估'), ('memory', 'Memory Management'),
+                      ('errorHandling', '错误处理评估'), ('errorHandling', 'Error Handling'),
+                      ('apiConsistency', 'API设计一致性'), ('apiConsistency', 'API 设计一致性'),
+                      ('apiConsistency', 'API Consistency'),
+@@ -310,7 +321,7 @@
+             current = ''
+             for line in raw.split('\n'):
+                 line_stripped = line.strip()
+-                if re.match(r'^[-*]\s+\*\*|^\d+\.\s+\*\*|^[-*]\s+', line_stripped):
++                if re.match(r'^[-*]\s+|^\d+\.\s+', line_stripped):
+                     if current:
+                         items.append(md_to_html(current))
+                     current = re.sub(r'^[-*]\s+|^\d+\.\s+', '', line_stripped)
+@@ -414,11 +425,12 @@
+ 
+ def estimate_stack(modules, text):
+     """从报告推断技术栈占比"""
+-    # 尝试从审计总结中提取
+-    cpp_m = re.search(r'C/C\+\+.*?(\d+)\s*(?:文件|files)', text)
+-    java_m = re.search(r'Java.*?(\d+)\s*(?:文件|files)', text)
+-    ios_m = re.search(r'iOS.*?(\d+)\s*(?:文件|files)', text)
+-    web_m = re.search(r'Web.*?(\d+)\s*(?:文件|files)', text)
++    # 优先读预扫描的「Tech Stack」表（真实文件数），没有时尝试从审计总结中提取
++    table = '| Tech Stack | File Count |' in text
++    cpp_m = re.search(r'\| C/C\+\+ \| (\d+) \|' if table else r'C/C\+\+.*?(\d+)\s*(?:文件|files)', text)
++    java_m = re.search(r'\| Java/Android \| (\d+) \|' if table else r'Java.*?(\d+)\s*(?:文件|files)', text)
++    ios_m = re.search(r'\| iOS \(OC/Swift\) \| (\d+) \|' if table else r'iOS.*?(\d+)\s*(?:文件|files)', text)
++    web_m = re.search(r'\| Web/JS/TS \| (\d+) \|' if table else r'Web.*?(\d+)\s*(?:文件|files)', text)
+ 
+     cpp = int(cpp_m.group(1)) if cpp_m else 0
+     java = int(java_m.group(1)) if java_m else 0
+@@ -427,7 +439,7 @@
+ 
+     total = cpp + java + ios + web
+     if total == 0:
+-        return {'cpp': 100, 'java': 0, 'ios': 0, 'web': 0, 'other': 0}
++        return {}
+ 
+     other = 0
+     cpp_pct = round(cpp / total * 100)
+@@ -485,7 +497,7 @@
+     verdict_colors = {'core': 'green', 'merge': 'yellow', 'rebuild': 'purple', 'retire': 'red'}
+     verdict_labels = {'core': '核心基石', 'merge': '提纯合并', 'rebuild': '重塑提取', 'retire': '彻底淘汰'}
+     for vkey, count in verdicts.items():
+-        stats.append({'label': verdict_labels.get(vkey, vkey), 'value': str(count), 'color': verdict_colors.get(vkey, 'accent')})
++        stats.append({'key': vkey, 'label': verdict_labels.get(vkey, vkey), 'value': str(count), 'color': verdict_colors.get(vkey, 'accent')})
+ 
+     return stats
+ 
+@@ -500,7 +512,7 @@
+     # 验证概况
+     overview = {}
+     for key, zh in [('agreeRate', '(?:判决一致率|Agreement Rate)')]:
+-        om = re.search(re.escape(zh) + r'[：:]\s*(.+?)(?:\n|$)', section)
++        om = re.search(zh + r'[：:]\s*(.+?)(?:\n|$)', section)
+         if om:
+             overview[key] = om.group(1).strip()
+     dual['overview'] = overview
+@@ -510,7 +522,7 @@
+     comp_m = re.search(r'#### 判决对比\s*\n\|.+\|\s*\n\|[-| :]+\|\s*\n((?:\|.+\|\s*\n?)+)', section)
+     if comp_m:
+         for line in comp_m.group(1).strip().split('\n'):
+-            cells = [clean(c) for c in line.split('|')[1:] if c != '']
++            cells = [c.strip().replace('\\|', '|') for c in re.split(r'(?<!\\)\|', line)[1:]]
+             while cells and not cells[-1]:
+                 cells.pop()
+             if len(cells) >= 5:
+@@ -558,7 +570,7 @@
+             line = line.strip()
+             if not line:
+                 continue
+-            mod_m = re.match(r'^#{5}\s+(.+?)(?:\s*[—\-]+\s*(.*))?$', line)
++            mod_m = re.match(r'^#{5}\s+(.+?)(?:(?:\s*—+\s*|\s+-+\s+)(.*))?$', line)
+             if mod_m:
+                 if current_dispute:
+                     disputes.append(current_dispute)
+@@ -689,7 +701,7 @@
+     comp_m = re.search(r'### (?:判决对照表|Verdict Comparison)\s*\n\|.+\|\s*\n\|[-| :]+\|\s*\n((?:\|.+\|\s*\n?)+)', section)
+     if comp_m:
+         for line in comp_m.group(1).strip().split('\n'):
+-            cells = [clean(c) for c in line.split('|')[1:] if c != '']
++            cells = [c.strip().replace('\\|', '|') for c in re.split(r'(?<!\\)\|', line)[1:]]
+             while cells and not cells[-1]:
+                 cells.pop()
+             if len(cells) >= 5:
+@@ -752,7 +764,7 @@
+     corr_m = re.search(r'### (?:修正后判决汇总|Corrected Verdict Summary)\s*\n\|.+\|\s*\n\|[-| :]+\|\s*\n((?:\|.+\|\s*\n?)+)', section)
+     if corr_m:
+         for line in corr_m.group(1).strip().split('\n'):
+-            cells = [clean(c) for c in line.split('|')[1:] if c != '']
++            cells = [c.strip().replace('\\|', '|') for c in re.split(r'(?<!\\)\|', line)[1:]]
+             while cells and not cells[-1]:
+                 cells.pop()
+             if len(cells) >= 3:
+@@ -978,6 +990,34 @@
+ 
+ # ─── index.md 解析器 ─────────────────────────────────────────
+ 
++def count_verdicts(md_path):
++    """统计一份子报告中的判决，返回 {判决名: 数量}"""
++    with open(md_path, 'r', encoding='utf-8') as f:
++        text = f.read()
++    # 从模块描述中统计："定论判决：XXX" 模式
++    _vn_re = '|'.join(re.escape(k) for k in VERDICT_TO_KEY)
++    found = re.findall(r'(?:定论判决|Verdict)\*{0,2}[：:]\s*\*{0,2}(' + _vn_re + r')', text)
++    if not found:
++        # 没有时才看资产定级表的判决列（两处写的是同一批模块，都统计会重复计数）
++        _, rows = parse_md_table(text, r'## (?:三、资产定级表|III\. Asset Triage|Asset Triage)')
++        found = [strip_bold(row[6]).strip('*').strip() for row in rows if len(row) >= 7]
++    verdicts = {k: 0 for k in VERDICT_TO_KEY}
++    for v in found:
++        if v in verdicts:
++            verdicts[v] += 1
++    # 多级目录：index.md 自身没有判决时，汇总它下面的子报告
++    if os.path.basename(md_path) == 'index.md' and not any(verdicts.values()):
++        folder = os.path.dirname(md_path)
++        for entry in sorted(os.listdir(folder)):
++            child = os.path.join(folder, entry)
++            if os.path.isdir(child):
++                child = os.path.join(child, 'index.md')
++            if entry != 'index.md' and child.endswith('.md') and os.path.isfile(child):
++                for v, n in count_verdicts(child).items():
++                    verdicts[v] += n
++    return verdicts
++
++
+ def parse_index_report(md_path):
+     """解析 index.md，返回 INDEX_REPORT dict（用于 index.html 模板）"""
+     with open(md_path, 'r', encoding='utf-8') as f:
+@@ -991,7 +1031,7 @@
+     if m: target = m.group(1).strip()
+     m = re.search(r'\*\*(?:扫描日期|Scan Time|Scan Date)\*\*[：:]\s*(\S+)', text)
+     if m: date = m.group(1).strip()
+-    m = re.search(r'\*\*(?:概述|Description|Sub-projects)\*\*[：:]\s*(.+?)(?:\n|$)', text)
++    m = re.search(r'\*\*(?:概述|Description)\*\*[：:]\s*(.+?)(?:\n|$)', text)
+     if m: desc = m.group(1).strip()
+ 
+     # 如果没有明确头部字段，尝试从路径提取
+@@ -1006,7 +1046,7 @@
+     if m:
+         headers = [h.strip() for h in m.group(1).split('|') if h.strip()]
+         for line in m.group(2).strip().split('\n'):
+-            cells = [clean(c) for c in line.split('|')[1:] if c != '']
++            cells = [c.strip().replace('\\|', '|') for c in re.split(r'(?<!\\)\|', line)[1:]]
+             while cells and not cells[-1]:
+                 cells.pop()
+             if not cells:
+@@ -1075,7 +1115,7 @@
+     if verdict_table_m:
+         verdict_map = {}  # verdict_name → list of module names
+         for line in verdict_table_m.group(1).strip().split('\n'):
+-            cells = [clean(c) for c in line.split('|')[1:] if c != '']
++            cells = [c.strip().replace('\\|', '|') for c in re.split(r'(?<!\\)\|', line)[1:]]
+             while cells and not cells[-1]:
+                 cells.pop()
+             if not cells:
+@@ -1211,22 +1251,7 @@
+                 child_md_path = os.path.join(md_dir, proj['name'] + '.md')
+             if os.path.exists(child_md_path):
+                 try:
+-                    with open(child_md_path, 'r', encoding='utf-8') as cf:
+-                        child_text = cf.read()
+-                    # 从子报告中统计 verdict：搜索 "定论判决：XXX" 模式
+-                    _vn_re = '|'.join(re.escape(k) for k in VERDICT_TO_KEY)
+-                    verdicts = {k: 0 for k in VERDICT_TO_KEY}
+-                    for vm in re.finditer(r'(?:定论判决|Verdict)[：:]\s*\*{0,2}(' + _vn_re + r')', child_text):
+-                        v = vm.group(1)
+-                        if v in verdicts:
+-                            verdicts[v] += 1
+-                    # 也检查资产定级表的判决列
+-                    triage_h_child, triage_rows_child = parse_md_table(child_text, r'## (?:三、资产定级表|III\. Asset Triage|Asset Triage)')
+-                    for row in triage_rows_child:
+-                        if len(row) >= 7:
+-                            v = strip_bold(row[6]).strip('*').strip()
+-                            if v in verdicts:
+-                                verdicts[v] += 1
++                    verdicts = count_verdicts(child_md_path)
+                     if sum(verdicts.values()) > 0:
+                         proj['verdicts'] = verdicts
+                 except Exception:
+@@ -1308,7 +1333,7 @@
+         proj['deepCount'] = 0
+         # 确定子项目对应的目录
+         proj_dir = None
+-        if proj.get('htmlFile'):
++        if os.path.dirname(proj.get('htmlFile', '')):  # 同级的 name.html 不算，否则会扫到所有子项目
+             candidate = os.path.join(md_dir, os.path.dirname(proj['htmlFile']))
+             if os.path.isdir(candidate):
+                 proj_dir = candidate
+@@ -1346,6 +1371,14 @@
+                 proj['hasDeep'] = True
+                 proj['deepCount'] = max(proj.get('deepCount', 0), deep_count)
+ 
++    # ── 判决统计统一为中文键（index.html 按中文键汇总），合并英文名和变体 ──
++    zh_names = dict(zip(['core', 'merge', 'rebuild', 'retire'], VERDICT_NAMES['zh']))
++    for proj in subprojects:
++        merged = {name: 0 for name in VERDICT_NAMES['zh']}
++        for v, n in proj['verdicts'].items():
++            merged[zh_names[VERDICT_TO_KEY[v]]] += n
++        proj['verdicts'] = merged
++
+     # ── 双扫描交叉验证 ──
+     dual_scan = parse_dual_scan_full(text, md_dir)
+ 

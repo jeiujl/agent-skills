@@ -1,0 +1,13 @@
+Don't scan the output of an earlier scan.
+
+--- a/repo-scan/config/ignore-patterns.json
++++ b/repo-scan/config/ignore-patterns.json
+@@ -3,7 +3,7 @@
+ 
+   "noise_dirs": {
+     "_comment": "构建产物/缓存目录，扫描时自动排除",
+-    "common": [".git", ".svn", ".hg", ".vs", ".idea", ".vscode", "__pycache__", "obj", "tmp", "temp"],
++    "common": [".git", ".svn", ".hg", ".vs", ".idea", ".vscode", "__pycache__", "obj", "tmp", "temp", "scan-output"],
+     "cpp": ["Debug", "Release", "x64", "x86", "ipch", "cmake-build-debug", "cmake-build-release", ".vs"],
+     "java_android": [".gradle", "build", "target", ".apt_generated", "generated"],
+     "ios": ["DerivedData", "Pods", ".build", "xcuserdata"],

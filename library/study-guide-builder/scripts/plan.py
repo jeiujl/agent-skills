@@ -44,7 +44,7 @@ def d(s):
 
 
 def load(path):
-    with open(path) as f:
+    with open(path, encoding="utf-8-sig") as f:
         spec = json.load(f)
     spec.setdefault("start", dt.date.today().isoformat())
     spec.setdefault("session_minutes", 50)
@@ -212,12 +212,13 @@ def to_markdown(spec, plan, notes):
         L += ["", "**Warnings**"] + [f"- {n}" for n in notes]
     L += ["", "| Date | # | Course | Activity | Focus | Done |", "|---|---|---|---|---|---|"]
     for p in plan:
-        L.append(f"| {p['date'].strftime('%a %b %d')} | {p['block']} | {p['course']} | {p['activity']} | {p['topics']} | ☐ |")
+        course, topics = (p[k].replace("|", "\\|") for k in ("course", "topics"))  # a bare | would start a new column
+        L.append(f"| {p['date'].strftime('%a %b %d')} | {p['block']} | {course} | {p['activity']} | {topics} | ☐ |")
     return "\n".join(L)
 
 
 def write_csv(path, plan):
-    with open(path, "w", newline="") as f:
+    with open(path, "w", newline="", encoding="utf-8-sig") as f:  # the mark at the start tells Excel it's UTF-8
         w = csv.writer(f)
         w.writerow(["date", "weekday", "block", "course", "activity", "focus", "done"])
         for p in plan:
@@ -256,7 +257,7 @@ def write_ics(path, spec, plan):
             out += [f"DTSTART;VALUE=DATE:{c['exam_date'].strftime('%Y%m%d')}"]
         out += [f"SUMMARY:{esc(c['name'] + ' EXAM')}", "END:VEVENT"]
     out.append("END:VCALENDAR")
-    with open(path, "w", newline="") as f:
+    with open(path, "w", newline="", encoding="utf-8") as f:
         f.write("\r\n".join(out) + "\r\n")
 
 
@@ -266,6 +267,8 @@ def main():
     ap.add_argument("--csv")
     ap.add_argument("--ics")
     a = ap.parse_args()
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles can't print the check boxes otherwise
     spec = load(a.spec)
     plan, notes = build(spec)
     print(to_markdown(spec, plan, notes))

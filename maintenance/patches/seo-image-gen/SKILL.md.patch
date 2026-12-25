@@ -1,0 +1,12 @@
+Name the setup command for Windows too.
+
+--- a/seo-image-gen/SKILL.md
++++ b/seo-image-gen/SKILL.md
+@@ -34,6 +34,7 @@
+ ```bash
+ ${CLAUDE_SKILL_DIR}/../seo/extensions/banana/install.sh
+ ```
++On Windows, in PowerShell: `py -3 "${CLAUDE_SKILL_DIR}/../seo/extensions/banana/scripts/setup_mcp.py"`
+ 
+ **Check availability:** Before using any image generation tool, verify the MCP server
+ is connected by checking if `gemini_generate_image` or `set_aspect_ratio` tools are

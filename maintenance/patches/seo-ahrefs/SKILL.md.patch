@@ -1,0 +1,18 @@
+The cost log counts dollars: units logged there blocked DataForSEO for the day.
+
+--- a/seo-ahrefs/SKILL.md
++++ b/seo-ahrefs/SKILL.md
+@@ -48,11 +48,10 @@
+ 
+ Ahrefs API usage is metered per unit. Before running a batch (>= 50 URLs):
+ 
+-1. Estimate cost with `"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" run dataforseo_costs.py` (the cost-tracker module is generic and supports Ahrefs unit accounting).
++1. Estimate the units from the number of calls. Don't use `dataforseo_costs.py`: it counts US dollars against the DataForSEO daily limit.
+ 2. Surface the estimate to the orchestrator.
+-3. Log actual cost after each call.
++3. Keep a running total of the units used.
+ 
+-This is the same workflow the seo-dataforseo skill uses.
+ 
+ ## Security
+ 

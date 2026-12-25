@@ -1,0 +1,68 @@
+Commands and paths that work in this library, how to remove the connection, and how to set it up for Codex.
+
+--- a/seo/extensions/bing-webmaster/docs/BING-WEBMASTER-SETUP.md
++++ b/seo/extensions/bing-webmaster/docs/BING-WEBMASTER-SETUP.md
+@@ -1,7 +1,7 @@
+ # Bing Webmaster Tools + IndexNow extension setup
+ 
+ > **In this library** the `seo-bing` skill is already installed, so its setup script only asks for your key and connects the service. Run it yourself, in your own terminal:
+-> `bash ~/.claude/skills/seo/extensions/bing-webmaster/install.sh` (Windows PowerShell: `powershell -ExecutionPolicy Bypass -File "$HOME\.claude\skills\seo\extensions\bing-webmaster\install.ps1"`). There is no uninstall script here: remove the server with `claude mcp remove`, and the skill with this library's installer.
++> `bash ~/.claude/skills/seo/extensions/bing-webmaster/install.sh` (Windows PowerShell: `powershell -ExecutionPolicy Bypass -File "$HOME\.claude\skills\seo\extensions\bing-webmaster\install.ps1"`). If you added the skills for Codex only, they are in `~/.agents/skills` instead of `~/.claude/skills`: change that part of the commands on this page. There is no uninstall script here: delete `BING_WEBMASTER_API_KEY`, `INDEXNOW_KEY` and `INDEXNOW_KEY_LOCATION` from the `env` part of `~/.claude/settings.json`, and remove the skill with this library's installer.
+ 
+ ## What this gives you
+ 
+@@ -15,19 +15,29 @@
+ 
+ ## Install
+ 
+-```bash
+-./extensions/bing-webmaster/install.sh
+-.\extensions\bing-webmaster\install.ps1
+-```
+-
+-You'll be prompted for:
++Run the command above. You'll be prompted for:
+ 
+ - Bing Webmaster Tools API key (https://www.bing.com/webmasters/api)
+ - IndexNow host key (any random 32+ char string)
+ - IndexNow keyLocation URL (must serve the key file at that URL)
+ 
+ Both groups can be left blank if you only want one. The installer
+-writes only the env vars you provide.
++writes only the env vars you provide, to the `env` part of
++`~/.claude/settings.json`. Claude Code reads them when a new session starts.
++
++## Codex
++
++The setup script saves the keys for Claude Code only. For Codex, add this to
++`~/.codex/config.toml` yourself, then restart Codex:
++
++```toml
++[shell_environment_policy.set]
++BING_WEBMASTER_API_KEY = "your-key"
++INDEXNOW_KEY = "your-indexnow-key"
++INDEXNOW_KEY_LOCATION = "https://example.com/your-indexnow-key.txt"
++```
++
++If that section is already there, add the lines to it.
+ 
+ ## IndexNow setup checklist
+ 
+@@ -48,17 +58,3 @@
+ engines about changed URLs and can speed discovery, but it does not
+ guarantee indexing speed.
+ 
+-## Uninstall
+-
+-```bash
+-./extensions/bing-webmaster/uninstall.sh
+-```
+-
+-PowerShell manual removal:
+-```powershell
+-Remove-Item -Recurse -Force "$HOME\.claude\skills\seo-bing"
+-notepad "$HOME\.claude\settings.json"
+-```
+-
+-In `settings.json`, remove `BING_WEBMASTER_API_KEY`, `INDEXNOW_KEY`, and
+-`INDEXNOW_KEY_LOCATION` from the top-level `env` object.

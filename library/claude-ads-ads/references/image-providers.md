@@ -85,7 +85,7 @@ capability-discovery system. It must not select, upgrade, or substitute a provid
 or model. After discovery and operator approval, pass both identifiers explicitly:
 
 ```bash
-python scripts/generate_image.py "approved prompt" \
+python3 "${CLAUDE_SKILL_DIR}/scripts/generate_image.py" "approved prompt" \
   --provider "$ADS_IMAGE_PROVIDER" \
   --model "$ADS_IMAGE_MODEL" \
   --data-lifecycle lifecycle.json \

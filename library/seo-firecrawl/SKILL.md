@@ -17,10 +17,13 @@ metadata:
 
 # Firecrawl Extension for Claude SEO
 
+This skill's folder is `${CLAUDE_SKILL_DIR}`. If you see a variable there and not a path, your agent doesn't fill it in: use the full path of the folder this SKILL.md is in. Do the same for `CLAUDE_SKILL_DIR` in the reference files, where it is never filled in. The setup script asks for an account key, so the user runs it in their own terminal. Never ask for a key in chat.
+
 This skill requires the Firecrawl extension to be installed:
 ```bash
-./extensions/firecrawl/install.sh
+${CLAUDE_SKILL_DIR}/../seo/extensions/firecrawl/install.sh
 ```
+On Windows, in PowerShell: `powershell -ExecutionPolicy Bypass -File "${CLAUDE_SKILL_DIR}\..\seo\extensions\firecrawl\install.ps1"`
 
 **Check availability:** Before using any Firecrawl tool, verify the MCP server
 is connected by checking if `firecrawl_scrape` or any Firecrawl tool
@@ -157,7 +160,7 @@ related to a topic without crawling everything.
 
 ## Cross-Skill Integration
 
-### With seo-audit (full audit)
+### With claude-seo-seo-audit (full audit)
 When Firecrawl is available during `/seo audit`:
 1. Use `firecrawl_map` to discover all site URLs
 2. Compare with XML sitemap (seo-sitemap) to find orphan/missing pages
@@ -190,7 +193,7 @@ When Firecrawl is available during `/seo audit`:
 
 | Error | Cause | Resolution |
 |-------|-------|-----------|
-| `FIRECRAWL_API_KEY not set` | MCP not configured | Run `./extensions/firecrawl/install.sh` |
+| `FIRECRAWL_API_KEY not set` | MCP not configured | Run `${CLAUDE_SKILL_DIR}/../seo/extensions/firecrawl/install.sh` |
 | `402 Payment Required` | Credits exhausted | Check usage at firecrawl.dev/app, upgrade plan |
 | `429 Too Many Requests` | Rate limited | Wait 60s, reduce crawl concurrency |
 | `408 Timeout` | Page too slow to render | Increase `timeout`, try without JS rendering |
@@ -199,7 +202,7 @@ When Firecrawl is available during `/seo audit`:
 **Graceful fallback:** If Firecrawl is unavailable, inform the user and suggest:
 1. Use `fetch_page.py` for single-page analysis (no API cost)
 2. Use `WebFetch` tool for basic HTML retrieval
-3. Install Firecrawl: `./extensions/firecrawl/install.sh`
+3. Install Firecrawl: `${CLAUDE_SKILL_DIR}/../seo/extensions/firecrawl/install.sh`
 
 ## Security
 

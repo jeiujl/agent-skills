@@ -26,9 +26,15 @@
  *   --json          Output machine-readable JSON stats to stdout
  */
 
-import puppeteer, { type Browser } from 'puppeteer';
+import type { Browser, PuppeteerNode } from 'puppeteer';
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs';
+
+// Load puppeteer from the project this is run in, not from the skill's folder.
+const load = createRequire(import.meta.url);
+const puppeteerFile = load.resolve('puppeteer', { paths: [process.cwd(), path.dirname(process.argv[1])] });
 
 // ---------------------------------------------------------------------------
 // Types
@@ -282,6 +288,9 @@ async function snapshot(opts: Opts): Promise<void> {
 
     // ----- Launch browser -----
     console.log('🚀 Launching browser...');
+    // import(), not require(): with require() tsx rewrites puppeteer, and page.click() then fails on "__name"
+    const pkg = await import(pathToFileURL(puppeteerFile).href);
+    const puppeteer: PuppeteerNode = pkg.default?.launch ? pkg.default : pkg;
     browser = await puppeteer.launch({
       headless: true,
       args: [
@@ -342,7 +351,7 @@ async function snapshot(opts: Opts): Promise<void> {
       try {
         const path = await import('path');
         const authPath = path.resolve(process.cwd(), opts.authScript);
-        const authModule = await import(authPath);
+        const authModule = await import(pathToFileURL(authPath).href);
         const authFn = authModule.default || authModule;
         if (typeof authFn === 'function') {
           await authFn(page);

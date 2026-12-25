@@ -1,0 +1,13 @@
+Check that the key is set without opening the settings file, which can hold other keys.
+
+--- a/seo-profound/SKILL.md
++++ b/seo-profound/SKILL.md
+@@ -19,7 +19,7 @@
+ 
+ - Run `${CLAUDE_SKILL_DIR}/../seo/extensions/profound/install.sh` or `install.ps1`.
+ - Profound API key.
+-- Before any tool call, check `~/.claude/settings.json` has `env.PROFOUND_API_KEY`.
++- Before any tool call, check that `PROFOUND_API_KEY` is set, without printing it: `[ -n "$PROFOUND_API_KEY" ] && echo set || echo missing` (PowerShell: `if ($env:PROFOUND_API_KEY) { "set" } else { "missing" }`). Don't open `~/.claude/settings.json` to look for it: that file can hold other keys. If it is missing, tell the user to run the installer and open a new session. The installer covers Claude Code; for Codex, `${CLAUDE_SKILL_DIR}/../seo/extensions/profound/docs/PROFOUND-SETUP.md` says what to add.
+ 
+ ## Routing
+ 

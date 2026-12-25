@@ -111,7 +111,7 @@ def record(data, deal_id, approval, when):
     if deal is None:
         return False, "No deal %s" % deal_id
     c = P.find(data["contacts"], deal["contact_id"])
-    path = os.path.join(OUT_DIR, P.slug(c.get("company") or c["name"]) + ".md")
+    path = os.path.join(OUT_DIR, P.file_name(data, deal) + ".md")
     if not os.path.exists(path):
         return False, "Not recorded: no proposal drafted for %s yet." % deal_id
     with open(path, encoding="utf-8") as fh:
@@ -150,9 +150,8 @@ def main(argv=None):
             with open(a.options, encoding="utf-8") as fh:
                 options = json.load(fh)
             md = build(data, deal, options, P.today_arg(a.today))
-            c = P.find(data["contacts"], deal["contact_id"])
             os.makedirs(OUT_DIR, exist_ok=True)
-            path = os.path.join(OUT_DIR, P.slug(c.get("company") or c["name"]) + ".md")
+            path = os.path.join(OUT_DIR, P.file_name(data, deal) + ".md")
             with open(path, "w", encoding="utf-8") as fh:
                 fh.write(md)
             print("Wrote %s. Fill every [Claude: ...] from the call before it goes." % path)

@@ -1,0 +1,41 @@
+Commands and paths that work in this library, how to remove the connection, and how to set it up for Codex.
+
+--- a/seo/extensions/unlighthouse/docs/UNLIGHTHOUSE-SETUP.md
++++ b/seo/extensions/unlighthouse/docs/UNLIGHTHOUSE-SETUP.md
+@@ -1,7 +1,7 @@
+ # Unlighthouse extension setup
+ 
+-> **In this library** the `seo-unlighthouse` skill is already installed, so its setup script only asks for your key and connects the service. Run it yourself, in your own terminal:
+-> `bash ~/.claude/skills/seo/extensions/unlighthouse/install.sh` (Windows PowerShell: `powershell -ExecutionPolicy Bypass -File "$HOME\.claude\skills\seo\extensions\unlighthouse\install.ps1"`). There is no uninstall script here: remove the server with `claude mcp remove`, and the skill with this library's installer.
++> **In this library** the `seo-unlighthouse` skill is already installed, so its setup script only downloads Unlighthouse in advance, for both Claude Code and Codex. It asks for nothing. Run it in your own terminal:
++> `bash ~/.claude/skills/seo/extensions/unlighthouse/install.sh` (Windows PowerShell: `powershell -ExecutionPolicy Bypass -File "$HOME\.claude\skills\seo\extensions\unlighthouse\install.ps1"`). If you added the skills for Codex only, they are in `~/.agents/skills` instead of `~/.claude/skills`: change that part of the commands on this page. There is no uninstall script here: remove the skill with this library's installer.
+ 
+ [Unlighthouse](https://unlighthouse.dev) is an MIT-licensed multi-page
+ Lighthouse runner that produces a single aggregate report. No API
+@@ -9,16 +9,10 @@
+ 
+ ## Install
+ 
+-```bash
+-./extensions/unlighthouse/install.sh
+-.\extensions\unlighthouse\install.ps1
+-```
+-
+-The installer:
++Run the command above. The installer:
+ 
+ 1. Verifies Python 3 + Node 18+.
+ 2. Pre-warms `unlighthouse@0.13.5` via `npx --yes`.
+-3. Copies the `seo-unlighthouse` skill into `~/.claude/skills/`.
+ 
+ No API keys, no settings.json mutation.
+ 
+@@ -41,8 +35,3 @@
+ runs Lighthouse lab tests locally. For trustworthy CWV measurement
+ on production traffic, prefer PSI / CrUX.
+ 
+-## Uninstall
+-
+-```bash
+-./extensions/unlighthouse/uninstall.sh
+-```

@@ -103,10 +103,10 @@ node scripts/validate-tokens.cjs --dir src/
 
 ## Integration
 
-**With brand:** Extract primitives from brand colors/typography
-**With ui-styling:** Component tokens → Tailwind config
+**With uupm-brand:** Extract primitives from brand colors/typography
+**With uupm-ui-styling:** Component tokens → Tailwind config
 
-**Skill Dependencies:** brand, ui-styling
+**Skill Dependencies:** uupm-brand, uupm-ui-styling
 **Primary Agents:** ui-ux-designer, frontend-developer
 
 ## Slide System
@@ -120,7 +120,6 @@ Brand-compliant presentations using design tokens + Chart.js + contextual decisi
 | `docs/brand-guidelines.md` | Brand identity, voice, colors |
 | `assets/design-tokens.json` | Token definitions (primitive→semantic→component) |
 | `assets/design-tokens.css` | CSS variables (import in slides) |
-| `assets/css/slide-animations.css` | CSS animation library |
 
 ### Slide Search (BM25)
 
@@ -162,7 +161,7 @@ python scripts/search-slides.py "cta" --context --position 9 --prev-emotion frus
    b. Query slide-typography.csv → type scale
    c. Query slide-color-logic.csv → color treatment
    d. Query slide-backgrounds.csv → image if needed
-   e. Apply animation class from slide-animations.css
+   e. Apply the animation class that search-slides.py --context names, and write its CSS in the slide
         ↓
 4. Generate HTML with design tokens
         ↓
@@ -225,12 +224,6 @@ color: #FF6B6B;
 font-family: 'Space Grotesk';
 ```
 
-### Reference Implementation
-
-Working example with all features:
-```
-assets/designs/slides/claudekit-pitch-251223.html
-```
 
 ### Command
 

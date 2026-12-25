@@ -5,12 +5,14 @@ description: "Audit TikTok Ads measurement, Pixel, mobile-first creative, audien
 
 # TikTok Ads Audit
 
+This skill's folder is `${CLAUDE_SKILL_DIR}`. If you see a variable there and not a path, your agent doesn't fill it in: use the full path of the folder this SKILL.md is in. Do the same for `CLAUDE_SKILL_DIR` in the reference files, where it is never filled in. Shared references and tools are in the `claude-ads-ads` skill, installed next to this one; run the Python tools as `PYTHONPATH="${CLAUDE_SKILL_DIR}/../claude-ads-ads/scripts" python3 -m claude_ads_core <command>`.
+
 ## Procedure
 
-1. Read the main `ads` operating contract and thinking framework.
+1. Read `${CLAUDE_SKILL_DIR}/../claude-ads-ads/SKILL.md`, the main operating contract and thinking framework.
 2. Collect objective, conversion definition, account and campaign age, geography,
    date window, timezone, currency, spend, targets, and available data sources.
-3. Read `ads/references/tiktok-audit.md` (resolve it from the plugin root, the directory that holds `ads/` and `skills/`, or from the skills directory in a standalone install) and only the relevant shared measurement,
+3. Read `${CLAUDE_SKILL_DIR}/../claude-ads-ads/references/tiktok-audit.md` and only the relevant shared measurement,
    benchmark, creative, automation, policy, and scoring references.
 4. Normalize inputs and retain lineage to each export, screenshot, API result, or
    manual value.

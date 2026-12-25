@@ -1,0 +1,78 @@
+Ask for the key without showing it, and start the server through cmd on Windows.
+
+--- a/seo/extensions/banana/scripts/setup_mcp.py
++++ b/seo/extensions/banana/scripts/setup_mcp.py
+@@ -6,20 +6,21 @@
+ with the user's Google AI API key.
+ 
+ Usage:
+-    python3 setup_mcp.py                    # Interactive (prompts for key)
+-    python3 setup_mcp.py --key YOUR_KEY     # Non-interactive
++    python3 setup_mcp.py                    # Asks for the key without showing it
+     python3 setup_mcp.py --check            # Verify existing setup
+     python3 setup_mcp.py --remove           # Remove MCP config
+     python3 setup_mcp.py --help             # Show usage
+ """
+ 
++import getpass
+ import json
+ import os
+ import sys
+ import tempfile
+ from pathlib import Path
+ 
+-SETTINGS_PATH = Path.home() / ".claude.json"
++# With CLAUDE_CONFIG_DIR set, Claude Code keeps the file in that folder.
++SETTINGS_PATH = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home()) / ".claude.json"
+ MCP_NAME = "nanobanana-mcp"
+ MCP_PACKAGE = "@ycse/nanobanana-mcp@1.1.1"
+ 
+@@ -28,8 +29,11 @@
+     """Load Claude Code ~/.claude.json."""
+     if not SETTINGS_PATH.exists():
+         return {}
+-    with open(SETTINGS_PATH, "r") as f:
+-        return json.load(f)
++    try:
++        with open(SETTINGS_PATH, "r", encoding="utf-8-sig") as f:
++            return json.load(f)
++    except ValueError:
++        sys.exit(f"Error: {SETTINGS_PATH} is not valid JSON. Nothing was changed; fix it and rerun.")
+ 
+ 
+ def save_settings(settings: dict) -> None:
+@@ -102,8 +106,9 @@
+         settings["mcpServers"] = {}
+ 
+     settings["mcpServers"][MCP_NAME] = {
+-        "command": "npx",
+-        "args": ["-y", MCP_PACKAGE],
++        # Claude Code asks for a "cmd /c" wrapper around npx on Windows
++        "command": "cmd" if os.name == "nt" else "npx",
++        "args": (["/c", "npx"] if os.name == "nt" else []) + ["-y", MCP_PACKAGE],
+         "env": {
+             "GOOGLE_AI_API_KEY": api_key,
+         },
+@@ -124,7 +129,8 @@
+         print("Usage: python3 setup_mcp.py [OPTIONS]")
+         print()
+         print("Options:")
+-        print("  --key KEY        Provide API key non-interactively")
++        print("  --key KEY        Give the API key on the command line. It stays in your shell")
++        print("                   history; leave it out and the script asks for the key instead")
+         print("  --check          Verify existing setup")
+         print("  --remove         Remove MCP configuration")
+         print("  --help, -h       Show this help message")
+@@ -157,9 +163,10 @@
+         print("\nGet your free API key at: https://aistudio.google.com/apikey")
+         print()
+         try:
+-            api_key = input("Enter your Google AI API key: ")
++            ask = getpass.getpass if sys.stdin.isatty() else input
++            api_key = ask("Enter your Google AI API key (not shown): ")
+         except (EOFError, KeyboardInterrupt):
+-            print("\nError: No input received. Provide a key with --key or set GOOGLE_AI_API_KEY env var.")
++            print("\nError: No input received. Run this in your own terminal, or set GOOGLE_AI_API_KEY.")
+             sys.exit(1)
+ 
+     setup_mcp(api_key)

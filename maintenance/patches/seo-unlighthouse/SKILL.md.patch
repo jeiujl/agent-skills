@@ -1,0 +1,13 @@
+Name the setup command for Windows too.
+
+--- a/seo-unlighthouse/SKILL.md
++++ b/seo-unlighthouse/SKILL.md
+@@ -19,7 +19,7 @@
+ 
+ ## Prerequisites
+ 
+-- Run `${CLAUDE_SKILL_DIR}/../seo/extensions/unlighthouse/install.sh` (no API key needed).
++- Run `${CLAUDE_SKILL_DIR}/../seo/extensions/unlighthouse/install.sh` (Linux/macOS) or `install.ps1` in the same folder (Windows). No API key needed.
+ - Node 18+ on `$PATH`.
+ 
+ ## Routing

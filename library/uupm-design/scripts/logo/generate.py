@@ -690,6 +690,8 @@ def generate_batch(
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # Windows can't print these symbols otherwise
     parser = argparse.ArgumentParser(
         description="Generate logos using Gemini, Atlas Cloud, or MuAPI"
     )

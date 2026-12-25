@@ -1,0 +1,625 @@
+Charts were missing from the PDF, text from web data went into the page unescaped, and --json printed other text too. A single report said "No critical issues" while its data showed failures, or stopped without an API key. The Excel file showed click rates 100 times too high, empty columns and no audit findings. Read files saved by PowerShell. Write quick wins given as objects as text. Say so when the data holds only errors, and exit 1 when a report could not be made. Count bad field data and critical audit findings as critical.
+
+--- a/seo/scripts/google_report.py
++++ b/seo/scripts/google_report.py
+@@ -14,8 +14,10 @@
+ """
+ 
+ import argparse
++import contextlib
+ import json
+ import os
++import re
+ import sys
+ from datetime import datetime
+ from html import escape
+@@ -33,13 +35,19 @@
+     _CHART_IMPORT_ERROR = exc
+ 
+ try:
+-    from weasyprint import HTML
++    # WeasyPrint prints a banner when a system library is missing; stdout is for --json.
++    with contextlib.redirect_stdout(sys.stderr):
++        from weasyprint import HTML
+     _PDF_IMPORT_ERROR = None
+ except (ImportError, OSError) as exc:
+     HTML = None
+     _PDF_IMPORT_ERROR = exc
+ 
+ 
++# Optional logo for the title page
++GOOGLE_LOGO = Path(__file__).resolve().parent.parent / "charts" / "google_logo.png"
++
++
+ # ─── Brand Colors ────────────────────────────────────────────────────────────
+ 
+ BRAND = {
+@@ -138,6 +146,7 @@
+         "axes.grid": False,
+         "axes.spines.top": False,
+         "axes.spines.right": False,
++        "text.parse_math": False,  # a query such as "$5 or $10" is text, not a formula
+     })
+ 
+ 
+@@ -149,8 +158,8 @@
+     """Raise a runtime error only when a requested report needs charts."""
+     if plt is None or np is None:
+         raise RuntimeError(
+-            "matplotlib and numpy are required for chart generation. "
+-            "Install the report dependencies from requirements.txt."
++            f"No charts were made: matplotlib or numpy could not be loaded ({_CHART_IMPORT_ERROR}). "
++            "Run /seo setup."
+         ) from _CHART_IMPORT_ERROR
+ 
+ 
+@@ -419,6 +428,8 @@
+     patterns (div.section for page-break, float:right for badges,
+     display:table for two-column layouts).
+     """
++    # Inside a CSS string, anything special is written as a CSS escape.
++    domain = re.sub(r"[^\w.:/ -]", lambda m: f"\\{ord(m.group()):x} ", domain)
+     return f"""\
+   @page {{
+     size: A4;
+@@ -951,11 +962,37 @@
+ 
+ # ─── HTML Helpers ────────────────────────────────────────────────────────────
+ 
++def _escape_data(value):
++    """Escape every text in the input data, so none of it can become HTML."""
++    if isinstance(value, dict):
++        return {_escape_data(k): _escape_data(v) for k, v in value.items()}
++    if isinstance(value, list):
++        return [_escape_data(v) for v in value]
++    return escape(value) if isinstance(value, str) else value
++
++
++def _chart_fetcher(chart_paths):
++    """Build a fetcher that gives WeasyPrint this report's charts and nothing else."""
++    from weasyprint.urls import URLFetcher, URLFetcherResponse
++
++    charts = {Path(path).as_uri(): Path(path) for path in chart_paths.values()}
++    if GOOGLE_LOGO.exists():
++        charts[GOOGLE_LOGO.as_uri()] = GOOGLE_LOGO
++
++    class ChartFetcher(URLFetcher):
++        def fetch(self, url, headers=None):
++            if url not in charts:
++                raise ValueError("blocked, a report may only load its own charts")
++            return URLFetcherResponse(url, charts[url].read_bytes(), {"Content-Type": "image/png"})
++
++    return ChartFetcher()
++
++
+ def _img_tag(path, alt="Chart"):
+     """Convert file path to file:// URI img tag for WeasyPrint."""
+     if not path:
+         return ""
+-    return f'<img src="file://{path}" style="max-width: 100%;" alt="{alt}">'
++    return f'<img src="{Path(path).as_uri()}" style="max-width: 100%;" alt="{alt}">'
+ 
+ 
+ def _chart_html(path, caption, fig_num, alt="Chart"):
+@@ -964,7 +1001,7 @@
+         return ""
+     return (
+         f'    <div class="chart-container">\n'
+-        f'      <img src="file://{path}" style="width: 85%;" alt="{alt}">\n'
++        f'      <img src="{Path(path).as_uri()}" style="width: 85%;" alt="{alt}">\n'
+         f'      <div class="chart-caption">Figure {fig_num}: {caption}</div>\n'
+         f'    </div>\n'
+     )
+@@ -987,10 +1024,12 @@
+     """Build the gradient title page."""
+     score_html = ""
+     if score is not None:
++        # Click and URL counts are not out of 100
++        out_of = "/100" if (score_label or "Score").endswith("Score") else ""
+         score_html = (
+             f'  <div class="score-box">\n'
+-            f'    <div class="score-number">{score}'
+-            f'<span style="font-size: 20pt; color: #94a3b8;">/100</span></div>\n'
++            f'    <div class="score-number">{escape(str(score))}'
++            f'<span style="font-size: 20pt; color: #94a3b8;">{out_of}</span></div>\n'
+             f'    <div class="score-label">{score_label or "Lighthouse Performance Score"}</div>\n'
+             f'  </div>\n'
+         )
+@@ -1005,12 +1044,11 @@
+         )
+ 
+     # Google logo (if available in charts dir)
+-    google_logo_path = Path(__file__).parent.parent / "charts" / "google_logo.png"
+     google_logo_html = ""
+-    if google_logo_path.exists():
++    if GOOGLE_LOGO.exists():
+         google_logo_html = (
+             f'  <div style="margin-top: 8mm;">\n'
+-            f'    <img src="file://{google_logo_path}" style="height: 20px; opacity: 0.7;" alt="Google">\n'
++            f'    <img src="{GOOGLE_LOGO.as_uri()}" style="height: 20px; opacity: 0.7;" alt="Google">\n'
+             f'    <div style="font-size: 7pt; color: #6b7280; margin-top: 2mm;">Powered by Google APIs</div>\n'
+             f'  </div>\n'
+         )
+@@ -1019,7 +1057,7 @@
+         f'\n<!-- {"=" * 55} TITLE PAGE {"=" * 3} -->\n'
+         f'<div class="title-page">\n'
+         f'  <div class="badge">{report_title}</div>\n'
+-        f'  <h1>{domain}</h1>\n'
++        f'  <h1>{escape(domain)}</h1>\n'
+         f'  <div class="subtitle">Prepared by Claude SEO</div>\n'
+         f'{score_html}'
+         f'{meta_html}'
+@@ -1072,22 +1110,27 @@
+ 
+ def _finding_title(item):
+     if isinstance(item, dict):
+-        return item.get("title") or item.get("issue") or item.get("name") or "Finding"
++        return str(item.get("title") or item.get("issue") or item.get("name") or "Finding")
+     return str(item)
+ 
+ 
+ def _finding_severity(item):
+     if isinstance(item, dict):
+-        return str(item.get("severity", "Info"))
++        return str(item.get("severity") or "Info")
+     return "Info"
+ 
+ 
+ def _finding_description(item):
+     if isinstance(item, dict):
+-        return item.get("description") or item.get("details") or item.get("evidence") or ""
++        return str(item.get("description") or item.get("details") or item.get("evidence") or "")
+     return ""
+ 
+ 
++def _item_text(item):
++    """One line of text for a quick win or action item, written as text or as an object."""
++    return ": ".join(text for text in (_finding_title(item), _finding_description(item)) if text)
++
++
+ def _build_full_audit_categories(data, section_num=2):
+     """Build category sections for audit-data.json style reports."""
+     categories = _coerce_items(data.get("categories"))
+@@ -1190,7 +1233,7 @@
+         lines.append(f'    <h4>{heading}</h4>')
+         lines.append('    <ul>')
+         for item in items:
+-            lines.append(f'      <li>{escape(str(item))}</li>')
++            lines.append(f'      <li>{escape(_item_text(item))}</li>')
+         lines.append('    </ul>')
+         lines.append('  </div>')
+ 
+@@ -1198,6 +1241,12 @@
+     return "\n".join(lines)
+ 
+ 
++def _poor_field_metrics(data):
++    """(name, 75th percentile) of each CrUX metric that Google rates poor."""
++    metrics = (data.get("crux") or {}).get("metrics") or {}
++    return [(m.get("label") or name, m.get("p75")) for name, m in metrics.items() if m.get("rating") == "poor"]
++
++
+ def _build_executive_summary(domain, timestamp, data, report_type):
+     """Build the Executive Summary section with metric cards, issues, and wins."""
+     lines = []
+@@ -1215,12 +1264,12 @@
+         business_type = summary.get("business_type")
+         type_text = f' for a <strong>{escape(str(business_type))}</strong> site' if business_type else ""
+         lines.append(f'  <p>This report presents a comprehensive SEO audit of '
+-                     f'<strong>{domain}</strong>{type_text}, generated on {timestamp}. '
++                     f'<strong>{escape(domain)}</strong>{type_text}, generated on {timestamp}. '
+                      f'Findings combine technical, content, schema, performance, visual, '
+                      f'and search-readiness evidence as available.</p>')
+     else:
+         lines.append(f'  <p>This report presents a comprehensive Google SEO analysis of '
+-                     f'<strong>{domain}</strong>, generated on {timestamp}. '
++                     f'<strong>{escape(domain)}</strong>, generated on {timestamp}. '
+                      f'Data was collected from Google PageSpeed Insights, Chrome User Experience '
+                      f'Report (CrUX), Google Search Console, and the URL Inspection API as available.</p>')
+     lines.append('')
+@@ -1233,7 +1282,7 @@
+         cards.append(("health", f"{health_score}/100", "SEO Health Score", _score_color(float(health_score))))
+ 
+     # PSI performance score
+-    psi = data.get("psi", {})
++    psi = _escape_data(data.get("psi", {}))
+     mobile = psi.get("psi", {}).get("mobile", psi) if isinstance(psi, dict) else {}
+     perf_score = mobile.get("lighthouse_scores", {}).get("performance")
+     if perf_score is not None:
+@@ -1246,7 +1295,7 @@
+         cards.append(("seo", f"{seo_score}/100", "Lighthouse SEO", color))
+ 
+     # GSC totals
+-    gsc = data.get("gsc", {})
++    gsc = _escape_data(data.get("gsc", {}))
+     if gsc.get("totals"):
+         clicks = gsc["totals"].get("clicks", 0)
+         cards.append(("clicks", f"{clicks:,}", "Total Clicks", BRAND["primary"]))
+@@ -1254,7 +1303,7 @@
+         cards.append(("impr", f"{impr:,}", "Impressions", BRAND["secondary"]))
+ 
+     # Indexation
+-    inspection = data.get("inspection", {})
++    inspection = _escape_data(data.get("inspection", {}))
+     if inspection.get("summary"):
+         indexed = inspection["summary"].get("pass", 0)
+         total = inspection.get("total", 0)
+@@ -1297,6 +1346,9 @@
+     for a in seo_failed[:2]:
+         issues.append(f'<strong>SEO:</strong> {a.get("title", "Unknown")}')
+ 
++    for name, p75 in _poor_field_metrics(_escape_data(data)):
++        issues.append(f'<strong>{name}</strong> is poor for real visitors (CrUX, 75th percentile {p75})')
++
+     inspect_fails = inspection.get("summary", {}).get("fail", 0)
+     if inspect_fails:
+         issues.append(f'<strong>{inspect_fails} URL(s)</strong> not indexed')
+@@ -1314,7 +1366,7 @@
+     # Quick wins box
+     wins = []
+     for item in _coerce_items(summary.get("quick_wins")):
+-        wins.append(escape(str(item)))
++        wins.append(escape(_item_text(item)))
+ 
+     qw = gsc.get("quick_wins", [])
+     if qw:
+@@ -1343,6 +1395,7 @@
+ 
+ def _build_cwv_section(psi_data, crux_data, chart_paths, history_data=None, section_num=2):
+     """Build the Core Web Vitals audit section."""
++    psi_data, crux_data, history_data = _escape_data([psi_data, crux_data, history_data])
+     fig_counter = [1]  # mutable counter for figure numbering
+ 
+     def next_fig():
+@@ -1591,6 +1644,7 @@
+ 
+ def _build_gsc_section(gsc_data, chart_paths, section_num=3, fig_start=1):
+     """Build the GSC Search Performance section."""
++    gsc_data = _escape_data(gsc_data)
+     fig_counter = [fig_start]
+     gsc_warning = _gsc_anomaly_warning(gsc_data)
+ 
+@@ -1725,6 +1779,7 @@
+ 
+ def _build_indexation_section(inspect_data, chart_paths, section_num=4, fig_start=1):
+     """Build the Indexation Status section."""
++    inspect_data = _escape_data(inspect_data)
+     fig_counter = [fig_start]
+ 
+     def next_fig():
+@@ -1750,7 +1805,7 @@
+             fig_n = next_fig()
+             lines.append(f'  <h3>{section_num}.1 Index Coverage Overview</h3>')
+             lines.append('    <div class="chart-container">')
+-            lines.append(f'      <img src="file://{idx_path}" style="width: 70%;" alt="Index status donut chart">')
++            lines.append(f'      <img src="{Path(idx_path).as_uri()}" style="width: 70%;" alt="Index status donut chart">')
+             lines.append(f'      <div class="chart-caption">Figure {fig_n}: URL indexation status distribution from Google URL Inspection API.</div>')
+             lines.append('    </div>')
+ 
+@@ -1788,11 +1843,11 @@
+         lines.append('    </thead>')
+         lines.append('    <tbody>')
+         for r in results:
+-            verdict = r.get("verdict", "?")
++            verdict = r.get("verdict") or "ERROR"
+             cls = ("status-pass" if verdict == "PASS"
+                    else ("status-fail" if verdict == "FAIL" else ""))
+-            idx = r.get("index_status", {})
+-            cov = idx.get("coverage_state", r.get("error", "N/A"))
++            idx = r.get("index_status") or {}
++            cov = idx.get("coverage_state") or r.get("error") or "N/A"
+             crawl = idx.get("last_crawl_time", "N/A")
+             if crawl and crawl != "N/A":
+                 crawl = crawl[:10]
+@@ -1830,6 +1885,7 @@
+ 
+ def _build_recommendations(data, section_num=5):
+     """Build prioritized recommendations section based on discovered issues."""
++    data = _escape_data(data)
+     lines = []
+     lines.append(f'\n<!-- {"=" * 55} {section_num}. RECOMMENDATIONS {"=" * 3} -->')
+     lines.append('<div class="section">')
+@@ -1844,7 +1900,12 @@
+     item_num = 0
+ 
+     # Collect critical items
+-    critical_items = []
++    critical_items = [
++        (_finding_title(item), "", item.get("recommendation") or _finding_description(item))
++        for category in _coerce_items(data.get("categories")) if isinstance(category, dict)
++        for item in _coerce_items(category.get("findings"))
++        if isinstance(item, dict) and _finding_severity(item).lower() == "critical"
++    ]
+     psi = data.get("psi", {})
+     mobile = psi.get("psi", {}).get("mobile", psi) if isinstance(psi, dict) else {}
+ 
+@@ -1856,6 +1917,12 @@
+              f"and Total Blocking Time. Defer non-critical JavaScript and optimize images.")
+         )
+ 
++    for name, p75 in _poor_field_metrics(data):
++        critical_items.append(
++            (f"Improve {name}", "Medium (2-4 hrs)",
++             f"Google rates it poor for real visitors (CrUX, 75th percentile {p75}).")
++        )
++
+     seo_failed = [a for a in mobile.get("seo_audits", []) if not a.get("pass")]
+     for a in seo_failed[:2]:
+         critical_items.append(
+@@ -1878,9 +1945,9 @@
+                      'Fix Immediately</h3>')
+         for title, effort, desc in critical_items:
+             item_num += 1
++            effort = f' <span class="effort">Effort: {effort}</span>' if effort else ""
+             lines.append('  <div class="action-item critical">')
+-            lines.append(f'    <h4>{item_num}. {title} '
+-                         f'<span class="effort">Effort: {effort}</span></h4>')
++            lines.append(f'    <h4>{item_num}. {title}{effort}</h4>')
+             lines.append(f'    <p>{desc}</p>')
+             lines.append('  </div>')
+         lines.append('')
+@@ -1965,7 +2032,8 @@
+         lines.append('')
+ 
+     # If no recommendations were generated at all
+-    if item_num == 0:
++    summary = data.get("summary") if isinstance(data.get("summary"), dict) else {}
++    if item_num == 0 and not summary.get("top_findings"):
+         lines.append('  <div class="success-box"><strong>No critical issues detected.</strong> '
+                      'Continue monitoring Core Web Vitals and search performance regularly.</div>')
+         lines.append('')
+@@ -2077,7 +2145,45 @@
+     Returns:
+         Dictionary with output paths.
+     """
+-    output_dir = Path(output_dir)
++    # A collector's own JSON file works as input too: put it under the key the sections read.
++    data = {key: value for key, value in data.items() if value is not None}
++    if {"mobile", "desktop"} & set(data.get("psi", {})):
++        data["psi"] = {"psi": data["psi"]}
++    elif isinstance(data.get("psi"), dict) and data["psi"].get("crux"):
++        data.setdefault("crux", data["psi"]["crux"])
++    if report_type == "cwv-audit" and "metrics" in data:  # from pagespeed_check.py --crux-only
++        data.setdefault("crux", dict(data))
++    if report_type == "gsc-performance":
++        data.setdefault("gsc", dict(data))
++    if report_type == "indexation" and "inspection" not in data:
++        if "results" not in data and "verdict" in data:  # one URL, inspected without --batch
++            kind = {"PASS": "pass", "FAIL": "fail"}.get(data["verdict"], "neutral")
++            data = {"total": 1, "results": [data], "summary": {kind: 1}}
++        data = {"inspection": data}
++
++    # Data that could not be collected is not a clean result. Don't report it as one.
++    problem = None
++    gsc, inspection = data.get("gsc") or {}, data.get("inspection") or {}
++    if gsc.get("error") and not gsc.get("rows"):
++        problem = data.pop("gsc")["error"]
++    errors = [item.get("error") for item in inspection.get("results") or [inspection]]
++    if all(errors):
++        data.pop("inspection")
++        problem = errors[0]
++    if report_type == "cwv-audit":
++        psi = data.get("psi", data)
++        runs = psi.get("psi", {})
++        if "desktop" in runs and "mobile" not in runs:
++            problem = "it only has desktop results, and this report shows the mobile ones"
++        elif not (runs.get("mobile", psi).get("lighthouse_scores") or (data.get("crux") or {}).get("metrics")):
++            problem = data.get("error") or "it has no Lighthouse scores and no CrUX metrics"
++    if problem and report_type != "full":
++        return {"report_type": report_type, "domain": domain, "files": [],
++                "error": f"No report was made, because the data file has no usable results: {problem}"}
++    if problem:
++        print(f"Warning: a part of the data could not be collected and is left out: {problem}", file=sys.stderr)
++
++    output_dir = Path(output_dir).resolve()
+     charts_dir = output_dir / "charts"
+     charts_dir.mkdir(parents=True, exist_ok=True)
+ 
+@@ -2163,7 +2269,7 @@
+         sections.append(_build_executive_summary(domain, timestamp, data, report_type))
+ 
+         cwv_html, fig_num = _build_cwv_section(
+-            data, data.get("crux", {}), chart_paths,
++            data.get("psi", data), data.get("crux", {}), chart_paths,
+             data.get("crux_history"), section_num=2,
+         )
+         sections.append(cwv_html)
+@@ -2390,16 +2496,22 @@
+             f.write(html_content)
+         result["files"].append(str(html_path))
+ 
+-    if output_format in ("pdf", "both", "all"):
+-        if HTML is None:
++    if output_format in ("pdf", "both", "all") and HTML is None:
++        if isinstance(_PDF_IMPORT_ERROR, OSError):
+             result["error"] = (
+-                "weasyprint is required for PDF generation. "
+-                "Install the report dependencies from requirements.txt."
++                f"No PDF was made: a system library could not be loaded ({_PDF_IMPORT_ERROR}). "
++                "PDF reports need Pango. Mac: brew install pango. Linux: install Pango with your "
++                "package manager. Windows: follow WeasyPrint's MSYS2 steps. Or use --format html."
+             )
+-            return result
++        else:
++            result["error"] = (
++                f"No PDF was made: WeasyPrint could not be loaded ({_PDF_IMPORT_ERROR}). "
++                "Run /seo setup, or use --format html."
++            )
++    elif output_format in ("pdf", "both", "all"):
+         pdf_path = output_dir / f"{base_name}.pdf"
+         try:
+-            HTML(string=html_content).write_pdf(str(pdf_path))
++            HTML(string=html_content, url_fetcher=_chart_fetcher(chart_paths)).write_pdf(str(pdf_path))
+             result["files"].append(str(pdf_path))
+             # Post-generation review
+             review = _review_pdf(str(pdf_path), html_content)
+@@ -2409,9 +2521,15 @@
+             result["error"] = f"PDF generation failed: {e}"
+ 
+     if output_format in ("xlsx", "all"):
+-        xlsx_path = generate_xlsx(data, domain, report_type, output_dir)
++        xlsx_error = "openpyxl could not be loaded. Run /seo setup."
++        try:
++            xlsx_path = generate_xlsx(data, domain, report_type, output_dir)
++        except Exception as e:
++            xlsx_path, xlsx_error = None, e
+         if xlsx_path:
+             result["files"].append(xlsx_path)
++        else:
++            result["error"] = f"{result['error'] or ''} No Excel file was made: {xlsx_error}".strip()
+ 
+     return result
+ 
+@@ -2479,7 +2597,6 @@
+         from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+         from openpyxl.utils import get_column_letter
+     except ImportError:
+-        print("Warning: openpyxl not installed. Skipping xlsx. Install: pip install openpyxl", file=sys.stderr)
+         return None
+ 
+     wb = Workbook()
+@@ -2546,11 +2663,11 @@
+             ws.append(["Lighthouse Scores", ""])
+             ws.append(["Category", "Score"])
+             _style_header(ws, ws.max_row)
+-            for cat in ["performance", "accessibility", "best_practices", "seo"]:
++            for cat in ["performance", "accessibility", "best-practices", "seo"]:
+                 val = scores.get(cat)
+                 if val is not None:
+                     row_num = ws.max_row + 1
+-                    ws.append([cat.replace("_", " ").title(), int(val * 100) if val <= 1 else val])
++                    ws.append([cat.replace("-", " ").title(), int(val * 100) if val <= 1 else val])
+                     ws.cell(row=row_num, column=2).fill = _severity_fill(
+                         "pass" if (val * 100 if val <= 1 else val) >= 90
+                         else "warning" if (val * 100 if val <= 1 else val) >= 50
+@@ -2569,7 +2686,7 @@
+             for metric_name, metric_data in metrics.items():
+                 if isinstance(metric_data, dict):
+                     p75 = metric_data.get("percentile_p75", metric_data.get("p75", ""))
+-                    rating = metric_data.get("category", "")
++                    rating = metric_data.get("rating", "")
+                     ws.append([metric_name, p75, rating])
+             ws.append([])
+ 
+@@ -2590,7 +2707,7 @@
+                     query,
+                     row_data.get("clicks", 0),
+                     row_data.get("impressions", 0),
+-                    f"{row_data.get('ctr', 0):.2%}" if isinstance(row_data.get("ctr"), (int, float)) else str(row_data.get("ctr", "")),
++                    f"{row_data.get('ctr', 0):.2f}%" if isinstance(row_data.get("ctr"), (int, float)) else str(row_data.get("ctr", "")),
+                     round(row_data.get("position", 0), 1) if isinstance(row_data.get("position"), (int, float)) else row_data.get("position", ""),
+                 ])
+         ws2.auto_filter.ref = f"A1:E{ws2.max_row}"
+@@ -2611,7 +2728,7 @@
+                     page,
+                     row_data.get("clicks", 0),
+                     row_data.get("impressions", 0),
+-                    f"{row_data.get('ctr', 0):.2%}" if isinstance(row_data.get("ctr"), (int, float)) else str(row_data.get("ctr", "")),
++                    f"{row_data.get('ctr', 0):.2f}%" if isinstance(row_data.get("ctr"), (int, float)) else str(row_data.get("ctr", "")),
+                     round(row_data.get("position", 0), 1) if isinstance(row_data.get("position"), (int, float)) else row_data.get("position", ""),
+                 ])
+         ws3.auto_filter.ref = f"A1:E{ws3.max_row}"
+@@ -2627,23 +2744,47 @@
+         _style_header(ws4)
+         for item in results[:500]:
+             if isinstance(item, dict):
+-                result_data = item.get("inspectionResult", item)
+-                idx = result_data.get("indexStatusResult", {})
++                idx = item.get("index_status") or {}
+                 ws4.append([
+-                    item.get("url", result_data.get("inspectedUrl", "")),
++                    item.get("url", ""),
+                     idx.get("verdict", ""),
+-                    idx.get("coverageState", ""),
+-                    idx.get("indexingState", ""),
+-                    idx.get("crawledAs", ""),
+-                    idx.get("lastCrawlTime", ""),
++                    idx.get("coverage_state", ""),
++                    idx.get("indexing_state", ""),
++                    idx.get("crawled_as", ""),
++                    idx.get("last_crawl_time", ""),
+                 ])
+         ws4.auto_filter.ref = f"A1:F{ws4.max_row}"
+         ws4.freeze_panes = "A2"
+         _auto_width(ws4)
+ 
++    # ── Audit Findings Sheet ──────────────────────────────────────────────────
++    categories = [c for c in _coerce_items(data.get("categories")) if isinstance(c, dict)]
++    if categories:
++        ws5 = wb.create_sheet("Findings")
++        ws5.append(["Category", "Score", "Severity", "Finding", "Description", "Recommendation"])
++        _style_header(ws5)
++        for category in categories:
++            for item in _coerce_items(category.get("findings")):
++                ws5.append([
++                    str(category.get("name", "")), category.get("score"), _finding_severity(item),
++                    _finding_title(item), _finding_description(item),
++                    str(item.get("recommendation") or "") if isinstance(item, dict) else "",
++                ])
++        ws5.auto_filter.ref = f"A1:F{ws5.max_row}"
++        ws5.freeze_panes = "A2"
++        _auto_width(ws5)
++
++    # openpyxl turns any text that starts with "=" into a formula. Keep it as text.
++    for sheet in wb:
++        for row in sheet.iter_rows():
++            for cell in row:
++                if cell.data_type == "f":
++                    cell.data_type = "s"
++
+     # ── Save ──────────────────────────────────────────────────────────────────
+     timestamp = datetime.now().strftime("%Y%m%d-%H%M")
+-    filename = f"Google-SEO-Report-{domain}-{timestamp}.xlsx"
++    safe_domain = domain.replace(":", "_").replace("/", "_")
++    filename = f"Google-SEO-Report-{safe_domain}-{timestamp}.xlsx"
+     filepath = output_dir / filename
+     wb.save(filepath)
+     return str(filepath)
+@@ -2677,9 +2818,10 @@
+     # Load data
+     if args.data:
+         try:
+-            with open(args.data, "r", encoding="utf-8") as f:
++            # Bytes, because PowerShell's ">" writes UTF-16. json finds the encoding itself.
++            with open(args.data, "rb") as f:
+                 data = json.load(f)
+-        except (json.JSONDecodeError, IOError) as e:
++        except (ValueError, OSError) as e:
+             print(f"Error reading data file: {e}", file=sys.stderr)
+             sys.exit(1)
+     elif not sys.stdin.isatty():
+@@ -2692,13 +2834,17 @@
+         print("Error: Provide --data file or pipe JSON via stdin.", file=sys.stderr)
+         sys.exit(1)
+ 
+-    result = generate_report(
+-        report_type=args.type,
+-        data=data,
+-        domain=args.domain,
+-        output_dir=args.output_dir,
+-        output_format=args.format,
+-    )
++    try:
++        result = generate_report(
++            report_type=args.type,
++            data=data,
++            domain=args.domain,
++            output_dir=args.output_dir,
++            output_format=args.format,
++        )
++    except Exception as e:
++        result = {"report_type": args.type, "domain": args.domain, "files": [],
++                  "error": f"The report stopped early: {type(e).__name__}: {e}"}
+ 
+     if result.get("error"):
+         print(f"Error: {result['error']}", file=sys.stderr)
+@@ -2709,6 +2855,9 @@
+         for f in result.get("files", []):
+             print(f"Generated: {f}")
+ 
++    if result.get("error"):
++        sys.exit(1)
++
+ 
+ if __name__ == "__main__":
+     main()

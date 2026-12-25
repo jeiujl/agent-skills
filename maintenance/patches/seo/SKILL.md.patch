@@ -1,0 +1,21 @@
+PDF reports need Pango. What to do when the page tools refuse a proxy.
+
+--- a/seo/SKILL.md
++++ b/seo/SKILL.md
+@@ -24,6 +24,16 @@
+ (Python 3.11 to 3.14) into a folder of its own, outside this skill. Tell the user before
+ you run it. `doctor` shows what is ready.
+ 
++PDF reports also need the system library Pango, which `setup` doesn't install (Mac:
++`brew install pango`; Windows: WeasyPrint's MSYS2 steps). Without it, use `--format html`.
++
++If a tool says `Refusing configured HTTP proxy`, this computer goes online through a proxy
++on a private address, and the page tools refuse that on purpose. Don't change the proxy or
++the check. Load the page with your own web fetch tool, save its HTML to a file, and run
++`"${CLAUDE_SKILL_DIR}/scripts/claude-seo" run parse_html.py <file> --url <URL> --json`.
++Tell the user which checks could not run. If you only got text and no HTML, the tags are
++among them.
++
+ Comprehensive SEO analysis across all industries (SaaS, local services,
+ e-commerce, publishers, agencies). Orchestrates 25 sub-skills (22 core + 1 framework
+ integration + 2 extension mirrors) and 19 sub-agents. A separate optional Firecrawl

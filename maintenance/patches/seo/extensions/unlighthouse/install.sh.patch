@@ -1,0 +1,54 @@
+Finds the skills folder from its own location, says so when the download fails, and no longer names files that aren't in this library.
+
+--- a/seo/extensions/unlighthouse/install.sh
++++ b/seo/extensions/unlighthouse/install.sh
+@@ -8,8 +8,9 @@
+ set -euo pipefail
+ 
+ main() {
+-    SKILL_DIR="${HOME}/.claude/skills"
+-    SEO_SKILL_DIR="${SKILL_DIR}/seo"
++    SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" >/dev/null 2>&1 && pwd)"
++    # This script sits in <skills folder>/seo/extensions/unlighthouse.
++    SKILL_DIR="$(cd "${SOURCE_DIR}/../../.." >/dev/null 2>&1 && pwd)"
+ 
+     echo "════════════════════════════════════════"
+     echo "║   Claude SEO: Unlighthouse            ║"
+@@ -18,30 +19,15 @@
+     command -v python3 >/dev/null 2>&1 || { echo "✗ Python 3 required."; exit 1; }
+     command -v npx     >/dev/null 2>&1 || { echo "✗ Node 18+ / npx required."; exit 1; }
+ 
+-    # Support both traditional (curl|bash → ~/.claude/skills/seo) and marketplace
+-    # (plugin install → ${CLAUDE_PLUGIN_ROOT}, or ~/.claude/plugins/cache/.../skills/seo)
+-    # installations. A plugin install never populates ~/.claude/skills/seo, so that
+-    # check alone would always abort; check the plugin locations too before failing.
+-    SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" >/dev/null 2>&1 && pwd)"
+-    if [ ! -d "${SEO_SKILL_DIR}" ] && [ -n "${CLAUDE_PLUGIN_ROOT:-}" ] && [ -d "${CLAUDE_PLUGIN_ROOT}/skills/seo" ]; then
+-        SEO_SKILL_DIR="${CLAUDE_PLUGIN_ROOT}/skills/seo"
+-    fi
+-    if [ ! -d "${SEO_SKILL_DIR}" ]; then
+-        _PLUGIN_SEO_DIR="$(cd "${SOURCE_DIR}/../.." 2>/dev/null && pwd)/skills/seo"
+-        [ -d "${_PLUGIN_SEO_DIR}" ] && SEO_SKILL_DIR="${_PLUGIN_SEO_DIR}"
+-    fi
+-    if [ ! -d "${SEO_SKILL_DIR}" ]; then
+-        _GLOB_MATCH=$(ls -d "${HOME}/.claude/plugins/cache/"*/claude-seo/*/skills/seo 2>/dev/null | tail -n1 || true)
+-        [ -n "${_GLOB_MATCH}" ] && [ -d "${_GLOB_MATCH}" ] && SEO_SKILL_DIR="${_GLOB_MATCH}"
+-    fi
+-    [ ! -d "${SEO_SKILL_DIR}" ] && { echo "✗ claude-seo base not installed."; exit 1; }
+-
+-    echo "→ Pre-warming unlighthouse..."
+-    npx --yes --package=unlighthouse@0.13.5 unlighthouse-ci --help >/dev/null 2>&1 || true
+-
+-    mkdir -p "${SKILL_DIR}/seo-unlighthouse"
+     [ -f "${SKILL_DIR}/seo-unlighthouse/SKILL.md" ] || { echo "✗ Add the seo-unlighthouse skill first (in the agent-skills folder): ./install.sh --add seo-unlighthouse"; exit 1; }
+     echo "✓ Found skill: ${SKILL_DIR}/seo-unlighthouse"
++
++    echo "→ Pre-warming unlighthouse (for both Claude Code and Codex)..."
++    npx --yes --package=unlighthouse@0.13.5 unlighthouse-ci --help </dev/null >/dev/null 2>&1 \
++        || { echo "✗ The download failed. Check your internet connection and run this again."; exit 1; }
++
+     echo "Done. Try: /seo unlighthouse https://example.com"
++    echo "Check that it runs (prints a version number):"
++    echo "  npx --yes --package=unlighthouse@0.13.5 unlighthouse-ci --version"
+ }
+ main "$@"

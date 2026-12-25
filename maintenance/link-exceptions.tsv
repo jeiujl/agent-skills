@@ -1,0 +1,33 @@
+# Paths in skills that check_links.py should not look for.
+# file	path	why it is fine
+*	url	example text in a link pattern
+*	URL	example text in a link pattern
+*	link	example text in a link pattern
+seo/references/maps-free-apis.md	SOUTH,WEST,NORTH,EAST	a placeholder in a query
+claude-api/shared/managed-agents-self-hosted-sandboxes.md	2000	code that looks like a link
+diagram-design/references/*	scripts/*	checks for people who work in the diagram-design repo; the skill itself uses scripts/self_check.py
+claude-ads-ads/control-plane/README.md	scripts/release.py	release tool for the claude-ads maintainers
+github-ops/references/ecc-release-checklist.md	scripts/release.sh	a script in the project being released
+dogfood/templates/dogfood-report-template.md	screenshots/*	screenshots the report will hold
+domain-modeling/GLOSSARY-FORMAT.md	./src/*	example of the user's own project
+setup-ts-deep-modules/SKILL.md	./src/packages/README.md	example of the user's own project
+knowledge-base/SKILL.md	*.md	example notes in the user's own knowledge base
+testing-handbook-generator/SKILL.md	plugins/testing-handbook-skills/*	example table for the Trail of Bits repo
+testing-handbook-generator/agent-prompt.md	*.md	example of the skill it writes
+writing-skills/SKILL.md	scripts/tool.*	example of a skill the user writes
+writing-skills/references/anthropic-best-practices.md	*	examples of skills the user writes
+code-improver/SKILL.md	${CLAUDE_PLUGIN_ROOT}	second choice; the first path works here
+pr-improver/SKILL.md	${CLAUDE_PLUGIN_ROOT}	second choice; the first path works here
+skill-improver/SKILL.md	${CLAUDE_PLUGIN_ROOT}	second choice; the first path works here
+planning-with-files/*	${CLAUDE_PLUGIN_ROOT}	falls back to the skill's own folder
+seo-flow/references/flow-framework.md	../../../assets/framework.svg	a picture on the FLOW project's site
+shadcn-ui/README.md	../../../../*	the Stitch project's own contributing page and licence
+cavecrew/README.md	../../README.md	the caveman project's own page
+caveman*/*.md	../../*	the caveman project's own pages
+megacave/README.md	../../*	the caveman project's own pages
+ultracave/README.md	../../*	the caveman project's own pages
+antislop/SKILL.md	skills/antislop-*/SKILL.md	the original project's layout; the note at the top gives the real places
+doubt-driven-development/references/orchestration-patterns.md	agents/*.md	describes the original project's own plugin
+marketing-plan/references/idea-cross-reference.md	skills/marketing-ideas/SKILL.md	names a source in the original project
+vercel-react-best-practices/AGENTS.md	./*.md	links that are broken in the original; the files are in rules/
+vercel-react-view-transitions/AGENTS.md	*.md	links that are broken in the original; the files are in references/

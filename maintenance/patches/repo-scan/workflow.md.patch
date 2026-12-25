@@ -1,0 +1,69 @@
+The commands for the gap check and the page names as the scripts really work.
+
+--- a/repo-scan/workflow.md
++++ b/repo-scan/workflow.md
+@@ -102,16 +102,13 @@
+ 
+ ```bash
+ # 检测所有已配置模块
+-py -3 "${CLAUDE_SKILL_DIR}/scripts/capability_gap.py"
++py -3 "${CLAUDE_SKILL_DIR}/scripts/capability_gap.py" --config gap-config.json
+ 
+ # 只检测指定模块
+-py -3 "${CLAUDE_SKILL_DIR}/scripts/capability_gap.py" -m base_codec
++py -3 "${CLAUDE_SKILL_DIR}/scripts/capability_gap.py" --config gap-config.json -m base_codec
+ 
+ # 自定义输出路径
+-py -3 "${CLAUDE_SKILL_DIR}/scripts/capability_gap.py" -o report.md
+-
+-# 使用自定义配置（添加新模块映射）
+-py -3 "${CLAUDE_SKILL_DIR}/scripts/capability_gap.py" --config config.json
++py -3 "${CLAUDE_SKILL_DIR}/scripts/capability_gap.py" --config gap-config.json -o report.md
+ ```
+ 
+ **检测三类差异**：
+@@ -122,7 +119,7 @@
+ | API 差异 | `[MANDATORY-EVAL]` | 同名文件但候选有新的 class/function/enum | 必须评估合并 |
+ | 实现差异 | `[EVAL-IMPL]` | 同名文件 API 相同但实现不同 | 检测关键模式（atomic/智能指针/错误处理等），按改进方向决定 |
+ 
+-**实现差异检测的关键模式**（按语言适用）：
++**实现差异检测的关键模式**（按语言适用；脚本只比较各模块目录第一层的 C/C++ 文件，不进子目录，其他语言需人工对比）：
+ 
+ | 模式 | 适用语言 | 说明 |
+ |------|---------|------|
+@@ -141,7 +138,7 @@
+ 
+ **输出**：Markdown 报告，末尾包含 `MANDATORY 整合清单` 章节，可直接用于 repo-refactor 的 codex-brief。
+ 
+-**添加新模块映射**：编辑脚本中的 `DEFAULT_MODULES` 字典，或提供 `--config` JSON 文件：
++**模块映射（必需）**：把 `config/gap-config-example.json` 复制到技能目录之外（更新技能会覆盖整个目录），填入模块后用 `--config` 指定：
+ 
+ ```json
+ {
+@@ -375,7 +372,7 @@
+ ### 生成命令
+ 
+ ```bash
+-# 单文件模式 → 生成 report.html
++# 单文件模式 → 生成 repo-scan-report.html
+ python "${CLAUDE_SKILL_DIR}/scripts/gen_html.py" "$ARGUMENTS/repo-scan-report.md" --open
+ 
+ # 分级模式 — 先逐个生成子项目详情页
+@@ -383,7 +380,7 @@
+ python "${CLAUDE_SKILL_DIR}/scripts/gen_html.py" "$ARGUMENTS/scan-output/子项目B.md"
+ # ... 每个子项目一条命令
+ 
+-# 分级模式 — 最后生成汇总 index.html（自动读取 index.md，使用汇总模板）
++# 分级模式 — 最后生成汇总 index.html（自动读取 index.md，使用汇总模板；多级目录时从最内层的 index.md 开始）
+ python "${CLAUDE_SKILL_DIR}/scripts/gen_html.py" "$ARGUMENTS/scan-output/index.md" --open
+ ```
+ 
+@@ -395,7 +392,7 @@
+ 1. 解析 markdown 中的头部元数据、资产总览树、模块级描述、资产定级表、三方依赖表、审计总结
+ 2. 自动识别 `## Deep 级深度分析` 章节并提取（线程安全/内存/错误处理/API/补充发现）
+ 3. 注入到 `${CLAUDE_SKILL_DIR}/templates/report.html` 模板的 `REPORT` 数据对象
+-4. 输出自包含 HTML 到报告同目录下 `report.html`
++4. 输出自包含 HTML 到报告同目录下的同名 `.html`
+ 5. `--open` 参数自动用系统浏览器打开
+ 
+ > deep 增量模式的 HTML 重新生成规则见 `deep-mode.md`。

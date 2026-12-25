@@ -14,7 +14,7 @@ The 283 agents in `agents/` (The Agency) were scanned with the same checks. They
 
 The 23 ads worker agents from AgriciDaniel/claude-ads (division `ads`, commit `fc3908e`) were scanned with the same checks: no flags, no hidden characters, no scripts. Each declares its tools: 20 may only read files (Read, Glob, Grep), `research-worker` and `source-verifier` may also search and fetch web pages, and `visual-designer` may also write files. The only change from upstream is the path rewrite noted in NOTICE.md.
 
-`ai-ads-strategist` (zubair-trabzada/ai-ads-claude, commit `d1df3f5`) was scanned with the same checks and its PDF script read in full: it uses only the Python standard library plus reportlab, reads the JSON file you give it and writes one PDF, with no network use. The only flags were the `curl … | bash` install line in upstream's README and installer, neither of which is copied here. Its skills tell Claude to use web search and fetch on the business being analysed and its competitors. Its CPM, CPC, CPA and ROAS figures are industry estimates, so the added note in `SKILL.md` says to label them as estimates for clients.
+`ai-ads-strategist` (zubair-trabzada/ai-ads-claude, commit `d1df3f5`) was scanned with the same checks and its PDF script read in full: it uses only the Python standard library plus reportlab, reads the JSON file you give it (and a font from your system, for letters the PDF's own font lacks) and writes one PDF, with no network use. The script here is our own version since 2026-12-24: upstream's filled missing figures with invented ones, and this one marks them "Not yet analyzed". Only its `--demo` report has invented data, and says so. The only flags were the `curl … | bash` install line in upstream's README and installer, neither of which is copied here. Its skills tell Claude to use web search and fetch on the business being analysed and its competitors. Its CPM, CPC, CPA and ROAS figures are industry estimates, so the added note in `SKILL.md` says to label them as estimates for clients.
 
 `library-router` was written for this library. It is instructions only: it reads this repo's `catalog.json`, `index.tsv` and `agents/index.tsv`, then the 1-3 skill or agent files it picks, and never runs the installers without asking. The installers fill in the repo's location in its `SKILL.md` when they copy it.
 
@@ -28,73 +28,97 @@ Most skills are just instructions. These also ship scripts that Claude may run w
 
 | Skill | Scripts | Network (from its scripts) | Needs |
 |---|---|---|---|
-| `ai-ads-strategist` | 1 | none | reportlab |
+| `ai-ads-strategist` | 1 | none | Python 3 + reportlab (PDF report only) |
 | `algorithmic-art` | 1 | none |  |
-| `anatomy` | 72 | local only |  |
+| `anatomy` | 98 | local only | Node.js 20.10+ and Chrome |
 | `antislop-human` | 2 | none |  |
 | `brainstorming` | 4 | primeradiant.com, github.com |  |
 | `caveman-compress` | 7 | local only | Claude Code CLI or ANTHROPIC_API_KEY |
 | `caveman-explore` | 1 | none |  |
 | `caveman-learn` | 2 | none |  |
+| `claude-ads-ads` | 30 | the page you name; for images the service you chose (Google, OpenAI, Stability AI or Replicate) | Python 3.11+; optional ad-platform API tokens |
 | `claude-api` | 4 | api.anthropic.com |  |
-| `codeql` | 15 | none |  |
-| `contract-writer` | 2 | none (runs your local Chrome to make the PDF) | Python 3.8+ |
+| `code-improver` | 2 | none | Claude Code (it runs a Claude Code workflow); uv |
+| `codeql` | 15 | none | CodeQL CLI, jq, uv |
+| `contract-writer` | 2 | none (runs your local Chrome to make the PDF) | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
 | `conversion-tracking` | 28 | none |  |
 | `design-taste-frontend` | 12 | archive.org, www.artic.edu, collectionapi.metmuseum.org, api.openverse.org, api.artic.edu, images-api.nasa.gov |  |
-| `devcontainer-setup` | 2 | none |  |
+| `devcontainer-setup` | 2 | none | Docker + VS Code or the devcontainer CLI |
 | `diagnosing-bugs` | 1 | none |  |
 | `diagram-design` | 6 | none |  |
-| `diagramming-code` | 2 | none |  |
+| `diagramming-code` | 2 | none | uv (it downloads Trailmark) |
+| `executing-plans` | 2 | none |  |
 | `false-flag-humanizer` | 1 | none | Python 3 |
-| `follow-up` | 2 | none | Python 3.8+ |
-| `forecaster` | 2 | none | Python 3.8+ |
+| `follow-up` | 2 | none | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
+| `forecaster` | 2 | none | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
 | `frontend-design-direction` | 1 | none |  |
 | `frontend-slides` | 4 | none |  |
 | `git-guardrails-claude-code` | 1 | none |  |
 | `github-triage` | 1 | none |  |
 | `hallmark` | 10 | upload.wikimedia.org, github.com, api.together.xyz | optional TOGETHER_API_KEY for images |
 | `idea-refine` | 1 | none |  |
-| `impeccable` | 6 | local only |  |
+| `impeccable` | 7 | local only |  |
 | `last30days` | 131 | github.com, api.github.com, www.youtube.com, www.reddit.com, x.ai, x.com | Python 3; optional keys for more sources |
 | `mcp-builder` | 2 | none |  |
-| `n8n-self-hosting` | 1 | none |  |
+| `n8n-self-hosting` | 1 | none | a Linux server with SSH and a domain |
 | `open-sourcing` | 2 | none |  |
-| `pipeline` | 3 | none | Python 3.8+ |
+| `patching-bugs` | 14 | none | uv, or Python 3.13+; Mac, Linux or WSL for its regression hunt |
+| `pipeline` | 3 | none | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
 | `planning-with-files` | 22 | none |  |
-| `proposal-writer` | 2 | none | Python 3.8+ |
-| `prospector` | 2 | prospects' public websites (one page per site) | Python 3.8+ |
-| `record-keeper` | 2 | none | Python 3.8+ |
-| `remotion` | 1 | storage.googleapis.com |  |
-| `researcher` | 2 | prospects' public websites (up to 4 pages per site) | Python 3.8+ |
+| `proposal-writer` | 2 | none | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
+| `prospector` | 2 | prospects' public websites (one page per site) | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
+| `record-keeper` | 2 | none | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
+| `remotion` | 1 | storage.googleapis.com | Google Stitch account + MCP server; Node |
+| `repo-scan` | 8 | none | Python 3 |
+| `researcher` | 2 | prospects' public websites (up to 4 pages per site) | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
 | `review-walkthrough` | 1 | none |  |
-| `sales-coach` | 2 | none | Python 3.8+ |
+| `sales-coach` | 2 | none | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together; Claude in Chrome for live calls |
 | `sarif-parsing` | 2 | none |  |
-| `scheduler` | 2 | none | Python 3.8+ |
+| `scheduler` | 2 | none | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
 | `security-audit` | 4 | none |  |
-| `semgrep` | 3 | none |  |
+| `semgrep` | 3 | none | Semgrep CLI, uv |
+| `seo` | 81 | the site you check; and only for the tools you use: Google, Bing, IndexNow, Moz, DataForSEO, Keywords Everywhere, Common Crawl, GitHub, WHOIS servers, your own Matomo | Python 3.11+ (run its setup once); Pango for PDF reports |
 | `setup-ts-deep-modules` | 1 | none |  |
 | `shadcn-ui` | 1 | none |  |
-| `skill-creator` | 10 | none |  |
-| `slack-gif-creator` | 4 | none |  |
-| `slicing-code-context` | 2 | none |  |
-| `stitch-extract-static-html` | 3 | local only | Google Stitch MCP server |
+| `skill-creator` | 10 | none | pip install pyyaml |
+| `slack-gif-creator` | 4 | none | pip install pillow imageio numpy |
+| `slicing-code-context` | 2 | none | uv (it downloads Trailmark) |
+| `stitch-extract-static-html` | 3 | local only | Node, Chrome and puppeteer |
 | `stitch-react-components` | 2 | local only | Google Stitch MCP server |
 | `stitch-react-native` | 2 | local only | Google Stitch MCP server |
-| `stitch-upload-to-stitch` | 1 | stitch.googleapis.com | Google Stitch MCP server |
+| `stitch-upload-to-stitch` | 1 | stitch.googleapis.com | Google Stitch account + key |
 | `study-guide-builder` | 1 | none | Python 3 |
-| `supply-chain-risk-auditor` | 8 | registry.npmjs.org, api.github.com, api.osv.dev, api.npmjs.org, pypi.org, proxy.golang.org |  |
+| `subagent-driven-development` | 3 | none |  |
+| `supply-chain-risk-auditor` | 8 | registry.npmjs.org, api.github.com, api.osv.dev, api.npmjs.org, pypi.org, proxy.golang.org | uv; GitHub CLI sign-in recommended |
 | `systematic-debugging` | 2 | none |  |
-| `taste-application` | 61 | fal.ai | optional FAL_KEY for images |
+| `taste-application` | 61 | fal.ai | FAL_KEY + FFmpeg to make new clips |
+| `tdd-workflow` | 5 | none |  |
+| `testing-handbook-generator` | 1 | none (uv fetches PyYAML from PyPI) | uv |
 | `ui-ux-pro-max` | 18 | local only |  |
 | `uupm-brand` | 5 | none |  |
-| `uupm-design` | 11 | api.atlascloud.ai, api.muapi.ai | optional GEMINI_API_KEY for logos |
+| `uupm-design` | 11 | api.atlascloud.ai, api.muapi.ai | optional GEMINI_API_KEY for images |
 | `uupm-design-system` | 10 | none |  |
 | `uupm-ui-styling` | 4 | none |  |
 | `web-artifacts-builder` | 2 | none |  |
 | `webapp-testing` | 4 | none |  |
-| `win-back` | 2 | none | Python 3.8+ |
+| `win-back` | 2 | none | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
 | `wizard` | 1 | none |  |
 | `writing-skills` | 1 | none |  |
+
+## Repaired skills (2026-12-24)
+
+Some skills had arrived without the shared tools of their project. Those files were added from the same project at the commit in `index.tsv`, scanned with the same checks, and read (a few long report builders only in part). Nothing malicious was found. Mistakes were corrected with the patches in `maintenance/patches/`; every patch was read in full. What the added code does:
+
+- **`seo`** (and the 32 skills that use it). `scripts/claude-seo setup` downloads Python packages from PyPI and Chromium from Playwright into its own folder, outside the skill. `unlighthouse_run.py` and the add-on servers are npm packages at fixed versions, started with `npx`. Pages are loaded through a check that refuses private addresses, unless you list your own (`CLAUDE_SEO_LOCAL_TARGETS`). Results, caches and keys go in `~/.cache/claude-seo` and `~/.config/claude-seo`.
+  - **Keys** of the add-ons are typed at a hidden prompt in your own terminal (only IndexNow's, which is public anyway, is shown). Those for Google, Moz and Keywords Everywhere you put in a file yourself. All are saved as plain text in files on your computer: `~/.claude.json` (Ahrefs, DataForSEO, Firecrawl, Google images), `~/.claude/settings.json` (SE Ranking, Profound, Bing, IndexNow) and `~/.config/claude-seo` (Google, Moz, Keywords Everywhere, Matomo).
+  - **Others can see** what `indexnow_submit.py` and `indexing_notify.py` do: they tell search engines about your pages. `agentic_check.py --ua-matrix` visits a site under the names of AI crawlers. `iptc_ai_label.py inject` changes the picture itself, without a backup. None of the four runs as part of another check.
+- **`claude-ads-ads`**: loads only the public page you name. Making images sends your prompt to the service you chose, with your key. The browser tools need a signed permission file first.
+- **`patching-bugs`**: `arms.py` runs the build and test commands the agent gives it, with your rights, in temporary git worktrees that it removes afterwards. No network.
+- **`code-improver`**: tells agents to edit the folder you name, and makes it a git repository with a first commit if it wasn't one.
+- **`repo-scan`**: reads the folder you name, writes reports and runs two read-only git commands. Upstream's instructions started Codex and Claude with their safety checks off: removed. Upstream's `cleanup.py` could delete finished reports: it now deletes only folders of its own raw scan data, unchanged since the scan.
+- **`testing-handbook-generator`, `tdd-workflow`, `anatomy` examples, `cavecrew`, checklists and rules**: small helpers and text. No network, except that `uv` fetches PyYAML for the first.
+
+`stitch-upload-to-stitch` still reads your Stitch key from the agent's settings and passes it to its script, so it can show up in that session's log. It no longer asks for the key in chat.
 
 ## Agent Reach addition
 

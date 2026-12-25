@@ -1,0 +1,179 @@
+Escape report text, and don't show an unknown verdict as Core. Show the critical risks when there is nothing else to show, and colour English severities.
+
+--- a/repo-scan/templates/index.html
++++ b/repo-scan/templates/index.html
+@@ -224,7 +224,7 @@
+ 
+ function init() {
+   document.title = L.title_index || 'Asset Overview';
+-  document.getElementById('reportTitle').innerHTML = (REPORT.title || L.title_index || 'Asset Overview') +
++  document.getElementById('reportTitle').innerHTML = esc(REPORT.title || L.title_index || 'Asset Overview') +
+     (REPORT.hasDeep ? ' <span class="deep-badge" style="font-size:13px;vertical-align:middle">DEEP</span>' : '') +
+     (REPORT.hasDualScan ? ' <span class="dual-badge" style="font-size:13px;vertical-align:middle">DUAL</span>' : '');
+   document.getElementById('scanTarget').textContent = (L.target_path||'Target') + ': ' + (REPORT.target || '—');
+@@ -296,19 +296,19 @@
+       return '<span><span class="dot" style="background:'+dotColor(x.cls)+'"></span>'+x.label+' '+x.n+'</span>';
+     }).join('');
+ 
+-    var stackTags = (p.stack||'').split(/[,\/、]/).map(function(s){ s=s.trim();
++    var stackTags = (p.stack||'').split(/[,、]/).map(function(s){ s=s.trim();
+       var cls = s.indexOf('C')===0?'cpp': s.indexOf('Java')>=0||s.indexOf('Android')>=0?'java':
+                 s.indexOf('iOS')>=0||s.indexOf('OC')>=0||s.indexOf('Swift')>=0?'ios':
+                 s.indexOf('Web')>=0||s.indexOf('TS')>=0||s.indexOf('JS')>=0?'web':'';
+-      return s ? '<span class="tag '+cls+'">'+s+'</span>' : '';
++      return s ? '<span class="tag '+cls+'">'+esc(s)+'</span>' : '';
+     }).join('');
+ 
+     var href = p.htmlFile || '';
+     var hasLink = href.length > 0;
+     var deepTag = p.hasDeep ? ' <span class="deep-badge" style="font-size:10px;vertical-align:middle">DEEP' + (p.deepCount > 1 ? ' ×' + p.deepCount : '') + '</span>' : '';
+-    return (hasLink ? '<a class="project-card" href="'+href+'">' : '<div class="project-card">') +
+-      '<div class="proj-name">'+p.name+deepTag+'</div>'+
+-      '<div class="proj-meta">'+(p.buildSystem||'')+(p.files?' &nbsp;·&nbsp; '+p.files+' '+(L.files_unit||'files'):'')+(p.size?' &nbsp;·&nbsp; '+p.size:'')+(p.lastModified && p.lastModified!=='-' ? ' &nbsp;·&nbsp; <span style="color:var(--accent)">'+p.lastModified+'</span>':'')+'</div>'+
++    return (hasLink ? '<a class="project-card" href="'+href.split(/[\\/]/).map(encodeURIComponent).join('/')+'">' : '<div class="project-card">') +
++      '<div class="proj-name">'+esc(p.name)+deepTag+'</div>'+
++      '<div class="proj-meta">'+esc(p.buildSystem)+(p.files?' &nbsp;·&nbsp; '+esc(p.files)+' '+(L.files_unit||'files'):'')+(p.size?' &nbsp;·&nbsp; '+esc(p.size):'')+(p.lastModified && p.lastModified!=='-' ? ' &nbsp;·&nbsp; <span style="color:var(--accent)">'+esc(p.lastModified)+'</span>':'')+'</div>'+
+       (stackTags ? '<div class="proj-tags">'+stackTags+'</div>' : '')+
+       (total > 0 ? '<div class="verdict-bar-wrap"><div class="verdict-bar-label">'+(L.verdict_distribution||'Verdict Distribution')+'</div>'+
+         '<div class="verdict-bar">'+barHtml+'</div>'+
+@@ -334,10 +334,10 @@
+     var vc = verdictClass(m.verdict);
+     h += '<div style="border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:12px;background:var(--bg)">';
+     h += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">';
+-    h += '<strong style="font-size:15px">' + m.name + '</strong>';
+-    if (m.verdict) h += '<span class="verdict-'+vc+'" style="font-size:13px">'+m.verdict+'</span>';
++    h += '<strong style="font-size:15px">' + esc(m.name) + '</strong>';
++    if (m.verdict) h += '<span class="verdict-'+vc+'" style="font-size:13px">'+esc(m.verdict)+'</span>';
+     h += '</div>';
+-    if (m.path) h += '<div style="font-size:12px;color:var(--text-dim);margin-bottom:6px">📂 '+m.path+'</div>';
++    if (m.path) h += '<div style="font-size:12px;color:var(--text-dim);margin-bottom:6px">📂 '+esc(m.path)+'</div>';
+     if (m.function) h += '<div style="font-size:13px;margin-bottom:6px">'+m.function+'</div>';
+     if (m.coreClasses) h += '<div style="font-size:12px;margin-bottom:4px"><span style="color:var(--text-dim)">'+(L.field_core_cls||'Core Classes')+': </span>'+m.coreClasses+'</div>';
+     if (m.deps) h += '<div style="font-size:12px;margin-bottom:4px"><span style="color:var(--text-dim)">'+(L.field_dep_rel||'Dependencies')+': </span>'+m.deps+'</div>';
+@@ -356,7 +356,7 @@
+   var h = '<thead><tr><th>'+(L.col_module||'Module')+'</th><th>'+(L.col_function||'Core Function')+'</th><th>'+(L.col_third_party||'Third-Party Deps')+'</th><th>'+(L.col_deps||'Dependencies')+'</th><th>'+(L.col_activity||'Activity')+'</th><th>'+(L.col_quality||'Quality')+'</th><th>'+(L.col_verdict||'Verdict')+'</th></tr></thead><tbody>';
+   triage.forEach(function(t) {
+     var vc = verdictClass(t.verdict);
+-    h += '<tr><td><strong>'+t.module+'</strong></td><td>'+t.function+'</td><td>'+t.thirdParty+'</td><td>'+t.deps+'</td><td>'+t.activity+'</td><td>'+t.quality+'</td><td class="verdict-'+vc+'">'+t.verdict+'</td></tr>';
++    h += '<tr><td><strong>'+esc(t.module)+'</strong></td><td>'+t.function+'</td><td>'+t.thirdParty+'</td><td>'+t.deps+'</td><td>'+t.activity+'</td><td>'+t.quality+'</td><td class="verdict-'+vc+'">'+esc(t.verdict)+'</td></tr>';
+   });
+   h += '</tbody>';
+   document.getElementById('triageTable').innerHTML = h;
+@@ -406,7 +406,7 @@
+   var actions   = REPORT.actions   || [];
+ 
+   var bugs = REPORT.bugs || [];
+-  if (!overlaps.length && !topology.length && !revisions.length && !actions.length && !bugs.length) return;
++  if (!overlaps.length && !topology.length && !revisions.length && !actions.length && !bugs.length && !(REPORT.risks || []).length) return;
+   document.getElementById('crossSection').style.display = '';
+ 
+   var h = '';
+@@ -417,12 +417,12 @@
+     if (hasCount) {
+       h += '<table class="cross-table overlap-cols-4"><thead><tr><th>'+(L.col_function||'Capability')+'</th><th>'+(L.col_module||'Modules')+'</th><th>Count</th><th>Suggestion</th></tr></thead><tbody>';
+       h += overlaps.map(function(o){
+-        return '<tr><td><strong>'+o.capability+'</strong></td><td>'+o.modules+'</td><td style="color:var(--red);font-weight:600">'+o.count+'</td><td>'+o.suggestion+'</td></tr>';
++        return '<tr><td><strong>'+esc(o.capability)+'</strong></td><td>'+o.modules+'</td><td style="color:var(--red);font-weight:600">'+esc(o.count)+'</td><td>'+o.suggestion+'</td></tr>';
+       }).join('');
+     } else {
+       h += '<table class="cross-table overlap-cols"><thead><tr><th>'+(L.col_function||'Capability')+'</th><th>'+(L.col_module||'Modules')+'</th><th>Suggestion</th></tr></thead><tbody>';
+       h += overlaps.map(function(o){
+-        return '<tr><td><strong>'+o.capability+'</strong></td><td><code>'+o.modules+'</code></td><td>'+o.suggestion+'</td></tr>';
++        return '<tr><td><strong>'+esc(o.capability)+'</strong></td><td><code>'+o.modules+'</code></td><td>'+o.suggestion+'</td></tr>';
+       }).join('');
+     }
+     h += '</tbody></table>';
+@@ -432,7 +432,7 @@
+     h += '<h4>'+(L.cross_topology||'Dependency Topology')+'</h4>';
+     h += '<table class="cross-table topo-cols"><thead><tr><th>Level</th><th>'+(L.col_module||'Module')+'</th><th>Dependents</th><th>Note</th></tr></thead><tbody>';
+     h += topology.map(function(t){
+-      return '<tr><td><strong>'+t.level+'</strong></td><td><code>'+t.module+'</code></td><td>'+t.dependents+'</td><td>'+t.note+'</td></tr>';
++      return '<tr><td><strong>'+esc(t.level)+'</strong></td><td><code>'+esc(t.module)+'</code></td><td>'+esc(t.dependents)+'</td><td>'+t.note+'</td></tr>';
+     }).join('');
+     h += '</tbody></table>';
+   }
+@@ -441,9 +441,9 @@
+     h += '<h4>'+(L.cross_revision||'Verdict Revisions')+'</h4>';
+     h += '<table class="cross-table revision-cols"><thead><tr><th>'+(L.col_module||'Module')+'</th><th>Original</th><th>Revised</th><th>Reason</th></tr></thead><tbody>';
+     h += revisions.map(function(r){
+-      return '<tr><td><strong>'+r.module+'</strong></td>'+
+-        '<td class="verdict-'+verdictClass(r.original)+'">'+r.original+'</td>'+
+-        '<td class="verdict-'+verdictClass(r.revised)+'">'+r.revised+'</td>'+
++      return '<tr><td><strong>'+esc(r.module)+'</strong></td>'+
++        '<td class="verdict-'+verdictClass(r.original)+'">'+esc(r.original)+'</td>'+
++        '<td class="verdict-'+verdictClass(r.revised)+'">'+esc(r.revised)+'</td>'+
+         '<td>'+r.reason+'</td></tr>';
+     }).join('');
+     h += '</tbody></table>';
+@@ -452,7 +452,7 @@
+   if (actions.length) {
+     h += '<h4>'+(L.cross_actions||'Refactoring Priority')+'</h4><ol class="action-list">';
+     h += actions.map(function(a, i){
+-      return '<li><span class="action-num">'+(i+1)+'</span><span>'+a+'</span></li>';
++      return '<li><span class="action-num">'+(i+1)+'</span><span>'+esc(a)+'</span></li>';
+     }).join('');
+     h += '</ol>';
+   }
+@@ -462,8 +462,8 @@
+     h += '<h4>'+(L.cross_bugs||'Common Bug Patterns (Deep)')+'</h4>';
+     h += '<table class="cross-table"><thead><tr><th>Pattern</th><th>'+(L.col_module||'Modules')+'</th><th>Severity</th><th>Note</th></tr></thead><tbody>';
+     h += bugs.map(function(b){
+-      var sevColor = b.severity.indexOf('高')>=0?'var(--red)':b.severity.indexOf('中')>=0?'var(--yellow)':'var(--text-dim)';
+-      return '<tr><td><strong>'+b.pattern+'</strong></td><td>'+b.modules+'</td><td style="color:'+sevColor+';font-weight:600">'+b.severity+'</td><td>'+b.note+'</td></tr>';
++      var sevColor = /高|critical|high/i.test(b.severity)?'var(--red)':/中|medium/i.test(b.severity)?'var(--yellow)':'var(--text-dim)';
++      return '<tr><td><strong>'+b.pattern+'</strong></td><td>'+b.modules+'</td><td style="color:'+sevColor+';font-weight:600">'+esc(b.severity)+'</td><td>'+b.note+'</td></tr>';
+     }).join('');
+     h += '</tbody></table>';
+   }
+@@ -473,8 +473,8 @@
+     h += '<h4>'+(L.cross_risks||'Global Critical Risks')+'</h4>';
+     h += '<table class="cross-table revision-cols"><thead><tr><th>Risk</th><th>Severity</th><th>Scope</th><th>Suggestion</th></tr></thead><tbody>';
+     h += risks.map(function(r){
+-      var sevColor = r.severity.indexOf('严重')>=0?'var(--red)':r.severity.indexOf('高')>=0?'var(--red)':r.severity.indexOf('中')>=0?'var(--yellow)':'var(--text-dim)';
+-      return '<tr><td>'+r.risk+'</td><td style="color:'+sevColor+';font-weight:600">'+r.severity+'</td><td>'+r.scope+'</td><td>'+r.suggestion+'</td></tr>';
++      var sevColor = /严重|高|critical|high/i.test(r.severity)?'var(--red)':/中|medium/i.test(r.severity)?'var(--yellow)':'var(--text-dim)';
++      return '<tr><td>'+r.risk+'</td><td style="color:'+sevColor+';font-weight:600">'+esc(r.severity)+'</td><td>'+r.scope+'</td><td>'+r.suggestion+'</td></tr>';
+     }).join('');
+     h += '</tbody></table>';
+   }
+@@ -487,9 +487,9 @@
+   if (!s || (!s.profile && !s.risks && !s.actions)) return;
+   document.getElementById('summarySection').style.display = '';
+   var h = '';
+-  if (s.profile) { h += '<h3>'+(L.summary_profile||'Project Profile')+'</h3><ul>'+s.profile.map(function(p){return '<li>'+p+'</li>';}).join('')+'</ul>'; }
+-  if (s.risks)   { h += '<h3 style="color:var(--red)">'+(L.summary_risks||'Key Risks')+'</h3><ul>'+s.risks.map(function(r){return '<li class="risk">'+r+'</li>';}).join('')+'</ul>'; }
+-  if (s.actions) { h += '<h3 style="color:var(--green)">'+(L.summary_actions||'Priority Actions')+'</h3><ul>'+s.actions.map(function(a){return '<li class="action">'+a+'</li>';}).join('')+'</ul>'; }
++  if (s.profile) { h += '<h3>'+(L.summary_profile||'Project Profile')+'</h3><ul>'+s.profile.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ul>'; }
++  if (s.risks)   { h += '<h3 style="color:var(--red)">'+(L.summary_risks||'Key Risks')+'</h3><ul>'+s.risks.map(function(r){return '<li class="risk">'+esc(r)+'</li>';}).join('')+'</ul>'; }
++  if (s.actions) { h += '<h3 style="color:var(--green)">'+(L.summary_actions||'Priority Actions')+'</h3><ul>'+s.actions.map(function(a){return '<li class="action">'+esc(a)+'</li>';}).join('')+'</ul>'; }
+   document.getElementById('summaryBody').innerHTML = h;
+ }
+ 
+@@ -509,7 +509,7 @@
+   h += '<div class="dual-summary-stat"><div class="ds-val" style="color:var(--accent)">' + total + '</div><div class="ds-lbl">'+(L.stat_modules||'Modules Verified')+'</div></div>';
+   h += '<div class="dual-summary-stat"><div class="ds-val" style="color:var(--green)">' + agreeCount + '</div><div class="ds-lbl">'+(L.stat_agree||'Agreed')+'</div></div>';
+   h += '<div class="dual-summary-stat"><div class="ds-val" style="color:var(--red)">' + disagreeCount + '</div><div class="ds-lbl">'+(L.stat_disagree||'Disputed')+'</div></div>';
+-  h += '<div class="dual-summary-stat"><div class="ds-val" style="color:var(--yellow)">' + (ds.agreeRate || '—') + '</div><div class="ds-lbl">'+(L.stat_agree_rate||'Agreement Rate')+'</div></div>';
++  h += '<div class="dual-summary-stat"><div class="ds-val" style="color:var(--yellow)">' + (esc(ds.agreeRate) || '—') + '</div><div class="ds-lbl">'+(L.stat_agree_rate||'Agreement Rate')+'</div></div>';
+   h += '</div>';
+ 
+   if (ds.systemicFinding) {
+@@ -523,14 +523,16 @@
+   document.getElementById('dualScanBody').innerHTML = h;
+ }
+ 
++// Plain-text fields go through esc(); the other fields are already HTML made by parsers.py
++function esc(s) { return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+ function verdictClass(v) {
+-  if (!v) return 'core';
++  if (!v) return 'none';
+   v = v.toLowerCase();
+   if (v.indexOf('基石')>=0 || v.indexOf('core')>=0) return 'core';
+   if (v.indexOf('合并')>=0 || v.indexOf('merge')>=0 || v.indexOf('purif')>=0) return 'merge';
+   if (v.indexOf('重塑')>=0 || v.indexOf('reshape')>=0 || v.indexOf('rebuild')>=0) return 'rebuild';
+   if (v.indexOf('淘汰')>=0 || v.indexOf('retire')>=0 || v.indexOf('discard')>=0) return 'retire';
+-  return 'core';
++  return 'none';
+ }
+ function toggleSection(header) { header.parentElement.classList.toggle('collapsed'); }
+ 

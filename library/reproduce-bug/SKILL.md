@@ -8,8 +8,8 @@ description: Use when a named runtime or compiler bug in a local repository need
 ## When to Use
 
 Use for the reproduction step of `patching-bugs` with one `finding.json` and a local
-baseline checkout. Read the [record contract](../../references/records.md).
-Before target commands, follow its [project guidance](../../references/records.md#project-guidance).
+baseline checkout. Read the [record contract](../patching-bugs/references/records.md).
+Before target commands, follow its [project guidance](../patching-bugs/references/records.md#project-guidance).
 
 ## When NOT to Use
 
@@ -34,7 +34,7 @@ Report a blocker when the build or environment cannot exercise the claim.
    identity. Set `finding.status` to `reproduced` or `not_reproduced` from the result.
    If reproduction is `blocked`, leave `finding.status` as `hypothesis`.
 
-   [Reproduce record schema](../../schemas/reproduce.schema.json):
+   [Reproduce record schema](../patching-bugs/schemas/reproduce.schema.json):
 ```json
 {
   "schema_version": 1,
@@ -51,7 +51,7 @@ Report a blocker when the build or environment cannot exercise the claim.
 ```
 
 4. Manifest the complete `reproduce/` directory, including the PoC and record, using
-   the [record helper](../../scripts/records.py): run
+   the [record helper](../patching-bugs/scripts/records.py): run
    `uv run --no-project <script> manifest <reproduce-step-dir>`. Then check the
    record before handoff. State `blocked` with the actual failure when build or setup
    prevents a valid run.

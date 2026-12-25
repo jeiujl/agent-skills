@@ -1,0 +1,59 @@
+Print UTF-8, so it doesn't stop on Windows when the output is not a terminal. Use the target_root of the config file, and stop when there was nothing to compare: it reported "no difference".
+
+--- a/repo-scan/scripts/capability_gap.py
++++ b/repo-scan/scripts/capability_gap.py
+@@ -43,6 +43,11 @@
+ from pathlib import Path
+ from datetime import date
+ 
++# Windows 上输出被重定向时默认不是 UTF-8，打印中文会报错
++for _stream in (sys.stdout, sys.stderr):
++    if hasattr(_stream, "reconfigure"):
++        _stream.reconfigure(encoding="utf-8", errors="backslashreplace")
++
+ # ─── 默认配置 ──────────────────────────────────────────────────────
+ # 目标模块库根目录：优先使用 --target 参数，其次读取环境变量 TARGET_ROOT
+ _env_root = os.environ.get("TARGET_ROOT")
+@@ -330,6 +335,10 @@
+ 
+         results["candidates"].append(cand_info)
+ 
++    # 没有任何可对比的文件时报错，而不是报告“无差异”
++    if not any(c.get("file_count") for c in results["candidates"]):
++        return {"error": "没有对比任何文件：候选目录不存在，或其第一层没有 C/C++ 文件", "module": module_name}
++
+     # 汇总新符号
+     all_new = set()
+     for entry in results["new_files"]:
+@@ -808,22 +817,23 @@
+                         default=str(DEFAULT_TARGET_ROOT) if DEFAULT_TARGET_ROOT else None)
+     args = parser.parse_args()
+ 
+-    # 确定目标模块库根目录
+-    if not args.target:
+-        print("错误: 请通过 --target 参数或 TARGET_ROOT 环境变量指定目标模块库根目录")
+-        print("示例: py -3 capability_gap.py --target D:/path/to/module-lib --config gap-config.json")
+-        sys.exit(1)
+-    target_root = Path(args.target)
+-
+     # 加载模块配置
++    cfg = {}
+     if args.config:
+         with open(args.config, encoding="utf-8") as f:
+             cfg = json.load(f)
+         modules = cfg.get("modules", {})
+-        target_root = Path(cfg.get("target_root", str(target_root)))
+     else:
+         modules = DEFAULT_MODULES
+ 
++    # 确定目标模块库根目录（配置文件中的 target_root 优先）
++    target = cfg.get("target_root") or args.target
++    if not target:
++        print("错误: 请在配置文件中写明 target_root，或通过 --target 参数 / TARGET_ROOT 环境变量指定目标模块库根目录")
++        print("示例: py -3 capability_gap.py --target D:/path/to/module-lib --config gap-config.json")
++        sys.exit(1)
++    target_root = Path(target)
++
+     if not modules:
+         print("错误: 未配置模块映射，请通过 --config 参数指定配置文件")
+         print("参考: config/gap-config-example.json")

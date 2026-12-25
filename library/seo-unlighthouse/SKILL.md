@@ -3,10 +3,12 @@ name: seo-unlighthouse
 description: Multi-page Lighthouse audit via the MIT-licensed Unlighthouse CLI. Free-tier alternative to running PageSpeed against every URL on a site, no API quota burn, runs locally.
 metadata:
   version: "2.5.0"
-compatibility: "Requires Node 18+ and the unlighthouse npm package. Run extensions/unlighthouse/install.sh to pre-warm."
+compatibility: "Requires Node 18+ and the unlighthouse npm package. Run the seo skill's extensions/unlighthouse/install.sh to pre-warm."
 ---
 
 # seo-unlighthouse
+
+This skill's folder is `${CLAUDE_SKILL_DIR}`. If you see a variable there and not a path, your agent doesn't fill it in: use the full path of the folder this SKILL.md is in. Do the same for `CLAUDE_SKILL_DIR` in the reference files, where it is never filled in. The shared SEO tools are in the `seo` skill, which is installed next to this one. Before their first use, tell the user and run `"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" setup` once: it installs Python packages into a folder of its own (Python 3.11 to 3.14). The setup script asks for an account key, so the user runs it in their own terminal. Never ask for a key in chat.
 
 Run Lighthouse against every URL on a site (up to a configurable cap)
 and aggregate the results. Useful when:
@@ -17,7 +19,7 @@ and aggregate the results. Useful when:
 
 ## Prerequisites
 
-- Run `extensions/unlighthouse/install.sh` (no API key needed).
+- Run `${CLAUDE_SKILL_DIR}/../seo/extensions/unlighthouse/install.sh` (Linux/macOS) or `install.ps1` in the same folder (Windows). No API key needed.
 - Node 18+ on `$PATH`.
 
 ## Routing
@@ -28,7 +30,7 @@ and aggregate the results. Useful when:
 | `/seo unlighthouse <url> --device desktop` | Desktop form factor |
 | `/seo unlighthouse <url> --max-routes 50 --output-dir ./reports` | Cap + persist |
 
-All flags forward through `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run unlighthouse_run.py`, which handles
+All flags forward through `"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" run unlighthouse_run.py`, which handles
 url_safety pre-flight and subprocess timeout management.
 
 ## Output handling
@@ -53,7 +55,7 @@ from the overall `--timeout` subprocess guard (default 600s).
 
 - For single-URL field data (CrUX), use `seo-google psi` / `seo-google crux`.
 - For LCP subpart decomposition on slow pages, use the
-  `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run lcp_subparts.py` workflow (Phase C).
+  `"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" run lcp_subparts.py` workflow (Phase C).
 
 ## Security
 

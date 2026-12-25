@@ -1,0 +1,26 @@
+Report the link to the target page, not the first link to the site. Read files saved by PowerShell.
+
+--- a/seo/scripts/verify_backlinks.py
++++ b/seo/scripts/verify_backlinks.py
+@@ -178,7 +178,8 @@
+     raw_target_host = urlparse(target_url).netloc.lower()
+     target_domain = raw_target_host[4:] if raw_target_host.startswith("www.") else raw_target_host
+ 
+-    for link in all_page_links:
++    # An exact link to the target counts before any other link to the same site.
++    for link in sorted(all_page_links, key=lambda item: _normalize_url(item.get("href") or "") != normalized_target):
+         link_href = link.get("href", "")
+         if not link_href:
+             continue
+@@ -337,9 +338,9 @@
+         if args.links == "-":
+             links = json.load(sys.stdin)
+         else:
+-            with open(args.links, "r") as f:
++            with open(args.links, "rb") as f:
+                 links = json.load(f)
+-    except (json.JSONDecodeError, IOError) as e:
++    except (ValueError, OSError) as e:
+         result = {
+             "status": "error",
+             "data": None,

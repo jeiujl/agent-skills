@@ -1,0 +1,102 @@
+Escape report text, and don't show an unknown verdict as Core.
+
+--- a/repo-scan/templates/dual-scan.html
++++ b/repo-scan/templates/dual-scan.html
+@@ -397,8 +397,8 @@
+   sh += statBox(total, L.stat_modules||'Modules', 'var(--accent)');
+   sh += statBox(agreeCount, L.stat_agree||'Agreed', 'var(--green)');
+   sh += statBox(disagreeCount, L.stat_disagree||'Disputed', 'var(--red)');
+-  sh += statBox(ds.agreeRate || '—', L.stat_agree_rate||'Rate', 'var(--yellow)');
+-  if (ds.date) sh += statBox(ds.date, L.verify_date||'Date', 'var(--text-dim)', '15px');
++  sh += statBox(esc(ds.agreeRate) || '—', L.stat_agree_rate||'Rate', 'var(--yellow)');
++  if (ds.date) sh += statBox(esc(ds.date), L.verify_date||'Date', 'var(--text-dim)', '15px');
+   document.getElementById('statsRow').innerHTML = sh;
+ 
+   // ── Systemic finding ──
+@@ -418,7 +418,7 @@
+       var n = parseInt(c.count) || 0;
+       if (!n) return;
+       var bg = {'core':'var(--green)','merge':'var(--yellow)','rebuild':'var(--purple)','retire':'var(--red)'}[vc(c.verdict)] || 'var(--text-dim)';
+-      vh += '<div style="flex:'+n+';background:'+bg+'">'+c.verdict+' '+n+'</div>';
++      vh += '<div style="flex:'+n+';background:'+bg+'">'+esc(c.verdict)+' '+n+'</div>';
+     });
+     vh += '</div>';
+   }
+@@ -455,7 +455,7 @@
+     var dec = getModuleDecision(md.module);
+     var isReviewed = dec.reviewed;
+ 
+-    mh += '<div class="dm-card '+(isAgree?'dm-agree':'dm-disagree')+(isReviewed?' dm-reviewed':'')+'" data-agree="'+(isAgree?'agree':'disagree')+'" data-name="'+md.module.toLowerCase()+'" data-module="'+esc(md.module)+'" id="card-'+esc(md.module)+'">';
++    mh += '<div class="dm-card '+(isAgree?'dm-agree':'dm-disagree')+(isReviewed?' dm-reviewed':'')+'" data-agree="'+(isAgree?'agree':'disagree')+'" data-name="'+esc(md.module.toLowerCase())+'" data-module="'+esc(md.module)+'" id="card-'+esc(md.module)+'">';
+ 
+     // Header
+     mh += '<div class="dm-header" onclick="toggleCard(this)">';
+@@ -475,7 +475,7 @@
+     // Show human override pill if exists
+     if (dec.overrideVerdict) {
+       mh += '<span style="margin:0 4px;color:var(--human)">&rarr;</span>';
+-      mh += '<span class="dm-verdict-pill" style="background:rgba(240,136,62,0.15);color:var(--human);border:1px solid rgba(240,136,62,0.35);font-weight:800" id="hpill-'+esc(md.module)+'">&#9998; '+dec.overrideVerdict+'</span>';
++      mh += '<span class="dm-verdict-pill" style="background:rgba(240,136,62,0.15);color:var(--human);border:1px solid rgba(240,136,62,0.35);font-weight:800" id="hpill-'+esc(md.module)+'">&#9998; '+esc(dec.overrideVerdict)+'</span>';
+     } else {
+       mh += '<span class="dm-verdict-pill" style="display:none;background:rgba(240,136,62,0.15);color:var(--human);border:1px solid rgba(240,136,62,0.35);font-weight:800" id="hpill-'+esc(md.module)+'"></span>';
+     }
+@@ -552,7 +552,7 @@
+     // Override verdict
+     mh += '<div class="dm-human-field">';
+     mh += '<label>'+(L.override_verdict||'Override Verdict')+'</label>';
+-    mh += '<select id="sel-'+esc(md.module)+'" onchange="onVerdictChange(\''+esc(md.module)+'\',this.value)">';
++    mh += '<select id="sel-'+esc(md.module)+'" onchange="onVerdictChange('+jsArg(md.module)+',this.value)">';
+     mh += '<option value="">'+(L.keep_ai||'— Keep AI verdict —')+'</option>';
+     var vkeys = [['verdict_core','核心基石'],['verdict_merge','提纯合并'],['verdict_rebuild','重塑提取'],['verdict_retire','彻底淘汰']];
+     vkeys.forEach(function(vk) {
+@@ -565,15 +565,15 @@
+     mh += '<div class="dm-human-field dm-human-note">';
+     mh += '<label>'+(L.proc_ref||'Processing Reference')+'</label>';
+     mh += '<div class="dm-copy-btns">';
+-    mh += '<button class="dm-copy-btn a1-copy" onclick="copyA1Quality(\''+esc(md.module)+'\')" title="'+(L.copy_a1_quality||'Copy Agent-1 quality assessment')+'"><span class="tag-a1" style="padding:0 4px;font-size:9px">A1</span> '+(L.btn_copy_quality||'Copy Quality')+'</button>';
+-    mh += '<button class="dm-copy-btn a2-copy" onclick="copyA2Full(\''+esc(md.module)+'\')" title="'+(L.copy_a2_full||'Copy Agent-2 full content')+'"><span class="tag-a2" style="padding:0 4px;font-size:9px">A2</span> '+(L.btn_copy_full||'Copy Full')+'</button>';
++    mh += '<button class="dm-copy-btn a1-copy" onclick="copyA1Quality('+jsArg(md.module)+')" title="'+(L.copy_a1_quality||'Copy Agent-1 quality assessment')+'"><span class="tag-a1" style="padding:0 4px;font-size:9px">A1</span> '+(L.btn_copy_quality||'Copy Quality')+'</button>';
++    mh += '<button class="dm-copy-btn a2-copy" onclick="copyA2Full('+jsArg(md.module)+')" title="'+(L.copy_a2_full||'Copy Agent-2 full content')+'"><span class="tag-a2" style="padding:0 4px;font-size:9px">A2</span> '+(L.btn_copy_full||'Copy Full')+'</button>';
+     mh += '</div>';
+-    mh += '<textarea id="note-'+esc(md.module)+'" placeholder="'+(L.proc_ref_placeholder||'Combine agent findings here as reference for module repair/refactoring...')+'" onblur="onNoteChange(\''+esc(md.module)+'\',this.value)">'+ esc(dec.note||'') +'</textarea>';
++    mh += '<textarea id="note-'+esc(md.module)+'" placeholder="'+(L.proc_ref_placeholder||'Combine agent findings here as reference for module repair/refactoring...')+'" onblur="onNoteChange('+jsArg(md.module)+',this.value)">'+ esc(dec.note||'') +'</textarea>';
+     mh += '</div>';
+ 
+     // Review toggle
+     mh += '<div class="dm-human-actions">';
+-    mh += '<button class="dm-review-btn'+(isReviewed?' checked':'')+'" id="rbtn-'+esc(md.module)+'" onclick="onReviewToggle(\''+esc(md.module)+'\')">'+(isReviewed?'&#10003; '+(L.reviewed||'Reviewed'):(L.mark_reviewed||'Mark as Reviewed'))+'</button>';
++    mh += '<button class="dm-review-btn'+(isReviewed?' checked':'')+'" id="rbtn-'+esc(md.module)+'" onclick="onReviewToggle('+jsArg(md.module)+')">'+(isReviewed?'&#10003; '+(L.reviewed||'Reviewed'):(L.mark_reviewed||'Mark as Reviewed'))+'</button>';
+     mh += '</div>';
+ 
+     mh += '</div>'; // dm-human-row
+@@ -790,20 +790,22 @@
+ }
+ 
+ // ── Helpers ──
+-function esc(s) { return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
++function esc(s) { return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
++function jsArg(s) { return esc(JSON.stringify(s)); }  // a string inside onclick="..."
+ function vc(v) {
+-  if (!v) return 'core';
+-  if (v.indexOf('基石')>=0) return 'core';
+-  if (v.indexOf('合并')>=0) return 'merge';
+-  if (v.indexOf('重塑')>=0) return 'rebuild';
+-  if (v.indexOf('淘汰')>=0) return 'retire';
+-  return 'core';
++  if (!v) return 'none';
++  v = v.toLowerCase();
++  if (v.indexOf('基石')>=0 || v.indexOf('core')>=0) return 'core';
++  if (v.indexOf('合并')>=0 || v.indexOf('merge')>=0 || v.indexOf('purif')>=0) return 'merge';
++  if (v.indexOf('重塑')>=0 || v.indexOf('reshape')>=0 || v.indexOf('rebuild')>=0) return 'rebuild';
++  if (v.indexOf('淘汰')>=0 || v.indexOf('retire')>=0 || v.indexOf('discard')>=0) return 'retire';
++  return 'none';
+ }
+ function statBox(val, lbl, color, fontSize) {
+   return '<div class="stat-box"><div class="val" style="color:'+color+(fontSize?';font-size:'+fontSize:'')+'">'+val+'</div><div class="lbl">'+lbl+'</div></div>';
+ }
+ function pill(text, vcls, isFinal) {
+-  return '<span class="dm-verdict-pill verdict-'+vcls+(isFinal?' dm-final':'')+'">'+ text +'</span>';
++  return '<span class="dm-verdict-pill verdict-'+vcls+(isFinal?' dm-final':'')+'">'+ esc(text) +'</span>';
+ }
+ function field(label, content) {
+   return '<div class="dm-field"><span class="dm-field-label">'+label+'</span>'+content+'</div>';

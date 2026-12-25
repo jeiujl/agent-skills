@@ -1,0 +1,34 @@
+Print UTF-8, so it doesn't stop on Windows when the output is not a terminal. Make the inner summary pages before the outer one, which links to them.
+
+--- a/repo-scan/scripts/backfill_dates.py
++++ b/repo-scan/scripts/backfill_dates.py
+@@ -19,6 +19,11 @@
+ import shutil
+ from datetime import datetime
+ 
++# Windows 上输出被重定向时默认不是 UTF-8，打印中文会报错
++for _stream in (sys.stdout, sys.stderr):
++    if hasattr(_stream, 'reconfigure'):
++        _stream.reconfigure(encoding='utf-8', errors='backslashreplace')
++
+ # ── 源码扩展名（与 scanner.py 保持一致）──
+ SOURCE_EXTS = {
+     '.c', '.cpp', '.cc', '.cxx', '.h', '.hpp', '.hxx',
+@@ -363,7 +368,7 @@
+ 
+     # 先处理非 index 文件（详情报告），再处理 index 文件
+     detail_mds = [f for f in md_files if os.path.basename(f) != 'index.md']
+-    index_mds = [f for f in md_files if os.path.basename(f) == 'index.md']
++    index_mds = [f for f in md_files if os.path.basename(f) == 'index.md'][::-1]  # 先内层后外层，外层卡片才能链接到内层页面
+ 
+     total = len(detail_mds) + len(index_mds)
+     done = 0
+@@ -374,7 +379,7 @@
+         try:
+             result = subprocess.run(
+                 [sys.executable, gen_html, md],
+-                capture_output=True, text=True, timeout=30
++                capture_output=True, encoding='utf-8', errors='replace', timeout=30
+             )
+             if result.returncode != 0:
+                 errors += 1

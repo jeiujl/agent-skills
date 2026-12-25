@@ -5,6 +5,8 @@ description: "Research competitor paid-ad presence, messaging, creative, formats
 
 # Competitor Ad Intelligence
 
+This skill's folder is `${CLAUDE_SKILL_DIR}`. If you see a variable there and not a path, your agent doesn't fill it in: use the full path of the folder this SKILL.md is in. Do the same for `CLAUDE_SKILL_DIR` in the reference files, where it is never filled in. Shared references and tools are in the `claude-ads-ads` skill, installed next to this one; run the Python tools as `PYTHONPATH="${CLAUDE_SKILL_DIR}/../claude-ads-ads/scripts" python3 -m claude_ads_core <command>`.
+
 1. Confirm named competitors, market, geography, customer, objective, and decision.
 2. Use official transparency libraries, public ads, auction data supplied by the
    operator, and other terms-compliant sources.

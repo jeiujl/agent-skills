@@ -1,0 +1,12 @@
+Make the output folder first: the first download always failed.
+
+--- a/stitch-react-components/scripts/fetch-stitch.sh
++++ b/stitch-react-components/scripts/fetch-stitch.sh
+@@ -19,6 +19,7 @@
+   echo "Usage: $0 <url> <output_path>"
+   exit 1
+ fi
++mkdir -p "$(dirname "$OUTPUT")"
+ echo "Initiating high-reliability fetch for Stitch HTML..."
+ curl -L -f -sS --connect-timeout 10 --compressed "$URL" -o "$OUTPUT"
+ if [ $? -eq 0 ]; then

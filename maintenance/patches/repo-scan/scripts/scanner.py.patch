@@ -1,0 +1,168 @@
+Settings in a scanned folder's .git/config could start a program: switch those off. Don't follow folder links. Show "-" for a repository git can't read, not 0 commits. Mark raw files, so cleanup.py can tell them from finished reports, and skip scan-output.
+
+--- a/repo-scan/scripts/scanner.py
++++ b/repo-scan/scripts/scanner.py
+@@ -10,13 +10,15 @@
+ import re
+ import json
+ import fnmatch
++import hashlib
++import stat
+ import subprocess
+ from collections import defaultdict
+ 
+ # ── Default patterns (used when config file is not found) ──
+ DEFAULT_NOISE_DIRS = {
+     ".git", ".svn", ".hg", ".vs", ".idea", ".vscode", "__pycache__",
+-    "obj", "tmp", "temp",
++    "obj", "tmp", "temp", "scan-output",
+     "Debug", "Release", "x64", "x86", "ipch",
+     "cmake-build-debug", "cmake-build-release",
+     ".gradle", "build", "target", ".apt_generated", "generated",
+@@ -155,6 +157,42 @@
+     return None
+ 
+ 
++# ── Mark at the end of every raw file of a -d scan (cleanup.py deletes nothing without it) ──
++RAW_MARK = re.compile(r"\n\n<!-- repo-scan raw data [0-9a-f]{64} -->\n\Z")
++
++
++def add_raw_mark(text):
++    digest = hashlib.sha256(text.encode("utf-8", "backslashreplace")).hexdigest()
++    return f"{text}\n\n<!-- repo-scan raw data {digest} -->\n"
++
++
++def is_raw_scan_file(path):
++    """True only if the file is exactly as pre-scan.py wrote it, with nothing added or changed."""
++    try:
++        with open(path, "r", encoding="utf-8") as f:
++            text = f.read()
++    except (OSError, ValueError):
++        return False
++    m = RAW_MARK.search(text)
++    return bool(m) and add_raw_mark(text[:m.start()]) == text
++
++
++def is_dir_link(path):
++    """Symbolic link, or a Windows junction (seen from Python 3.8 on)."""
++    try:
++        st = os.lstat(path)
++    except OSError:
++        return False
++    return stat.S_ISLNK(st.st_mode) or getattr(st, "st_reparse_tag", 0) == 0xA0000003
++
++
++def walk(top):
++    """os.walk that never goes into a junction (before Python 3.12, os.walk itself does)."""
++    for dirpath, dirnames, filenames in os.walk(top):
++        yield dirpath, dirnames, filenames
++        dirnames[:] = [d for d in dirnames if not is_dir_link(os.path.join(dirpath, d))]
++
++
+ class Scanner:
+     def __init__(self, noise_dirs, container_names, known_libs, skip_duplicate_names):
+         self.noise_dirs = noise_dirs
+@@ -184,7 +222,7 @@
+         git_repos = []
+         thirdparty_found = {}  # dirname -> {paths, size, file_count, version}
+ 
+-        for dirpath, dirnames, filenames in os.walk(root_path):
++        for dirpath, dirnames, filenames in walk(root_path):
+             rel_dir = os.path.relpath(dirpath, root_path)
+             parts = rel_dir.split(os.sep) if rel_dir != "." else []
+ 
+@@ -250,7 +288,7 @@
+         """Get file count and total size for a directory (quick, no recursion into noise)."""
+         count = 0
+         total = 0
+-        for dp, dns, fns in os.walk(dir_path):
++        for dp, dns, fns in walk(dir_path):
+             # Skip noise subdirs
+             dns[:] = [d for d in dns if d not in self.noise_dirs]
+             for f in fns:
+@@ -341,7 +379,7 @@
+     def detect_build_systems(self, dir_path, max_depth=3):
+         """Detect build systems in a directory up to max_depth."""
+         found = set()
+-        for dirpath, dirnames, filenames in os.walk(dir_path):
++        for dirpath, dirnames, filenames in walk(dir_path):
+             rel = os.path.relpath(dirpath, dir_path)
+             if rel != "." and rel.count(os.sep) >= max_depth:
+                 continue
+@@ -365,7 +403,7 @@
+     def detect_duplicate_dirs(self, root_path):
+         """Find directory names appearing in multiple locations (potential code duplication)."""
+         dir_locations = defaultdict(list)
+-        for dirpath, dirnames, _ in os.walk(root_path):
++        for dirpath, dirnames, _ in walk(root_path):
+             rel = os.path.relpath(dirpath, root_path)
+             parts = rel.split(os.sep) if rel != "." else []
+             if self.is_noise_path(parts) or self.is_thirdparty_path(parts):
+@@ -407,11 +445,13 @@
+                     tag = "  [3rd-party container]"
+                 elif lib_match:
+                     tag = "  [3rd-party lib]"
++                elif is_dir_link(os.path.join(path, name)):
++                    tag = "  [link]"
+ 
+                 lines.append(f"{prefix}{connector}{name}/{tag}")
+                 next_prefix = f"{prefix}{'    ' if is_last else '│   '}"
+ 
+-                # Don't recurse into third-party dirs
++                # Don't recurse into third-party dirs or links
+                 if not tag:
+                     _walk(os.path.join(path, name), next_prefix, depth + 1)
+ 
+@@ -469,7 +509,7 @@
+ 
+         for entry in entries:
+             entry_path = os.path.join(root_path, entry)
+-            if not os.path.isdir(entry_path):
++            if not os.path.isdir(entry_path) or is_dir_link(entry_path):
+                 continue
+             if entry.startswith('.'):
+                 continue
+@@ -505,7 +545,7 @@
+         oldest_mtime = float('inf')
+         newest_mtime = 0.0
+ 
+-        for dirpath, dirnames, filenames in os.walk(dir_path):
++        for dirpath, dirnames, filenames in walk(dir_path):
+             # Skip noise and thirdparty subdirs
+             dirnames[:] = [d for d in dirnames
+                            if d not in self.noise_dirs
+@@ -543,24 +583,30 @@
+ 
+ 
+ def get_git_info_for_repo(repo_path):
+-    """Collect git summary for a single repo."""
++    """Collect git summary for a single repo. None if git can't read it."""
+     try:
++        # The scanned folder's own .git/config can name programs to run: switch those routes off
++        safe = ["-c", "log.showSignature=false", "-c", "core.fsmonitor=false"]
++        env = dict(os.environ, GIT_ALLOW_PROTOCOL="none", GIT_NO_LAZY_FETCH="1")
++
+         def run_git(args):
+             result = subprocess.run(
+-                ["git"] + args,
++                ["git"] + safe + args,
+                 cwd=repo_path, capture_output=True, timeout=15,
+-                encoding="utf-8", errors="replace"
++                encoding="utf-8", errors="replace", env=env
+             )
+             return result.stdout.strip() if result.returncode == 0 else ""
+ 
+         total = run_git(["rev-list", "--count", "HEAD"])
++        if not total:
++            return None
+         recent_out = run_git(["log", "--since=1 year ago", "--oneline"])
+         recent = len(recent_out.splitlines()) if recent_out else 0
+         last = run_git(["log", "-1", "--format=%ai"])
+         last_date = last.split(" ")[0] if last else "-"
+ 
+         return {
+-            "total": total or "0",
++            "total": total,
+             "recent": recent,
+             "last_date": last_date,
+         }

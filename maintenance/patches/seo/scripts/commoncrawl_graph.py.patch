@@ -1,0 +1,151 @@
+A failed or partial download is an error: it said "not found in Common Crawl". Count only the domain itself, not a longer name that ends in it.
+
+--- a/seo/scripts/commoncrawl_graph.py
++++ b/seo/scripts/commoncrawl_graph.py
+@@ -146,7 +146,9 @@
+                 cached = json.load(f)
+             # Check cache age (90 days max)
+             cached_time = cached.get("metadata", {}).get("cached_at", 0)
+-            if time.time() - cached_time < 90 * 86400:
++            # Without "complete", a saved "not found" may come from a failed download
++            reliable = cached.get("metadata", {}).get("complete") or (cached.get("data") or {}).get("in_rankings")
++            if reliable and time.time() - cached_time < 90 * 86400:
+                 return cached
+         except (json.JSONDecodeError, IOError):
+             pass
+@@ -154,9 +156,10 @@
+ 
+ 
+ def _save_cache(domain: str, release: str, data: dict) -> None:
+-    """Save domain data to cache."""
++    """Save domain data to cache. Call it only after a complete download."""
+     cache_path = _get_cache_path(domain, release, "combined")
+     data.setdefault("metadata", {})["cached_at"] = time.time()
++    data["metadata"]["complete"] = True
+     with open(cache_path, "w") as f:
+         json.dump(data, f, indent=2)
+ 
+@@ -178,6 +181,10 @@
+ 
+     Returns:
+         List of matching lines (tab-separated field lists).
++
++    Raises:
++        Exception: The file could not be read to its end, so a missing match
++            says nothing about the domain.
+     """
+     import zlib
+ 
+@@ -196,12 +203,9 @@
+         for chunk in resp.iter_content(chunk_size=256 * 1024):  # 256 KiB chunks
+             total_downloaded += len(chunk)
+             if total_downloaded > max_compressed_bytes:
+-                break
++                raise RuntimeError("only the first 500 MiB of the file were read")
+ 
+-            try:
+-                text = decompressor.decompress(chunk).decode("utf-8", errors="replace")
+-            except zlib.error:
+-                break
++            text = decompressor.decompress(chunk).decode("utf-8", errors="replace")
+ 
+             text = leftover + text
+             lines = text.split("\n")
+@@ -212,18 +216,22 @@
+                 if not line or line.startswith("#"):
+                     continue
+                 fields = line.split("\t")
+-                for field in fields:
+-                    if field == target_domain or field.endswith(f".{target_domain}"):
+-                        matches.append(fields)
+-                        break
++                if target_domain in fields:
++                    matches.append(fields)
+                 if max_lines and len(matches) >= max_lines:
+                     resp.close()
+                     return matches
+ 
+-    except requests.exceptions.Timeout:
+-        pass  # Return whatever we found so far
+-    except MemoryError:
+-        pass
++            if decompressor.eof:
++                break
++
++        if not decompressor.eof or decompressor.unused_data:
++            raise RuntimeError("the file could not be read to its end")
++
++    except requests.exceptions.Timeout as e:
++        raise RuntimeError("the download timed out") from e
++    except MemoryError as e:
++        raise RuntimeError("the computer ran out of memory") from e
+ 
+     return matches
+ 
+@@ -285,13 +293,14 @@
+     # Domains are reversed: com.google = google.com
+     rankings_url = _graph_file_url(release, RANKINGS_SUFFIX)
+     rankings_data = {}
++    rankings_error = None
+ 
+     # Reverse domain for matching: google.com -> com.google
+     reversed_domain = ".".join(reversed(domain.split(".")))
+ 
+     try:
+         ranking_matches = _stream_gz_chunked(rankings_url, reversed_domain,
+-                                              timeout=timeout, max_lines=5)
++                                              timeout=timeout, max_lines=1)
+         for fields in ranking_matches:
+             if len(fields) >= 6:
+                 # fields[4] is the reversed hostname (e.g., com.google)
+@@ -305,7 +314,7 @@
+                     }
+                     break
+     except Exception as e:
+-        rankings_data = {"error": str(e)}
++        rankings_error = str(e)
+ 
+     # If not found in rankings, check vertices file to confirm domain was crawled at all
+     in_rankings = bool(rankings_data.get("pagerank"))
+@@ -317,12 +326,21 @@
+             vertex_matches = _stream_gz_chunked(vertices_url, reversed_domain,
+                                                  timeout=min(timeout, 60), max_lines=1)
+             in_crawl = len(vertex_matches) > 0
+-        except Exception:
+-            pass  # Vertices file may be very large; timeout is acceptable
++        except Exception as e:
++            return {
++                "status": "error",
++                "data": None,
++                "error": f"Common Crawl data could not be read in full, so it is unknown whether {domain} "
++                         f"is in it. Reason: {rankings_error or e}",
++                "metadata": {"source": "commoncrawl", "release": release},
++            }
+ 
+     # Build appropriate note based on what we found
+     if in_rankings:
+         note = "Domain-level metrics from CC web graph. Quarterly updates."
++    elif in_crawl and rankings_error:
++        in_rankings = None
++        note = f"Domain found in CC crawl. Its ranks are unknown: {rankings_error}."
+     elif in_crawl:
+         note = "Domain found in CC crawl but below ranking threshold (too small/new for PageRank rankings)."
+     else:
+@@ -351,7 +369,8 @@
+     }
+ 
+     # Cache the result
+-    _save_cache(domain, release, result)
++    if not rankings_error:
++        _save_cache(domain, release, result)
+ 
+     return result
+ 
+@@ -481,6 +500,7 @@
+             print(f"  PageRank:                  {data.get('pagerank', 'N/A')} (rank #{data.get('pagerank_rank', 'N/A')})")
+             print(f"  Harmonic Centrality:       {data.get('harmonic_centrality', 'N/A')} (rank #{data.get('harmonic_centrality_rank', 'N/A')})")
+             print(f"  Number of hosts:           {data.get('n_hosts', 'N/A')}")
++            print(f"  Note:                      {data.get('note', '')}")
+         elif result.get("error"):
+             print(f"Error: {result['error']}", file=sys.stderr)
+ 

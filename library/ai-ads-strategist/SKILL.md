@@ -98,4 +98,4 @@ All outputs must follow these rules:
 ## File Output
 
 All markdown outputs saved to the current working directory with descriptive filenames.
-PDF reports generated via `Bash(python3 ~/.claude/skills/ai-ads-strategist/scripts/generate_ads_pdf.py)`.
+PDF reports are made with `python3 "${CLAUDE_SKILL_DIR}/scripts/generate_ads_pdf.py" ads-report-data.json` (`${CLAUDE_SKILL_DIR}` is the folder this SKILL.md is in). Write that data file first, as `skills/ads-report-pdf/SKILL.md` describes: without one there is no report.

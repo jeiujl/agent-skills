@@ -1,0 +1,19 @@
+Print UTF-8, so it doesn't stop on Windows when the output is not a terminal. Read the batch file as UTF-8.
+
+--- a/claude-ads-ads/scripts/generate_image.py
++++ b/claude-ads-ads/scripts/generate_image.py
+@@ -1283,7 +1283,7 @@
+     """
+     provider, model = _require_selection(provider, model)
+     validate_contract("data-lifecycle", data_lifecycle)
+-    with open(batch_file) as f:
++    with open(batch_file, encoding="utf-8-sig") as f:
+         jobs = json.load(f)
+ 
+     if not isinstance(jobs, list) or any(not isinstance(job, dict) for job in jobs):
+@@ -1518,4 +1518,5 @@
+ 
+ 
+ if __name__ == "__main__":
++    sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # A Windows pipe can't take every character otherwise
+     main()

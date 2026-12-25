@@ -1,0 +1,12 @@
+Name the setup command for Windows too.
+
+--- a/seo-dataforseo/SKILL.md
++++ b/seo-dataforseo/SKILL.md
+@@ -32,6 +32,7 @@
+ ```bash
+ ${CLAUDE_SKILL_DIR}/../seo/extensions/dataforseo/install.sh
+ ```
++On Windows, in PowerShell: `powershell -ExecutionPolicy Bypass -File "${CLAUDE_SKILL_DIR}\..\seo\extensions\dataforseo\install.ps1"`
+ 
+ **Check availability:** Before using any DataForSEO tool, verify the MCP server
+ is connected by checking if `serp_organic_live_advanced` or any DataForSEO tool

@@ -1,0 +1,10 @@
+Print UTF-8, so it doesn't stop on Windows when the output is not a terminal.
+
+--- a/claude-ads-ads/scripts/capture_screenshot.py
++++ b/claude-ads-ads/scripts/capture_screenshot.py
+@@ -285,4 +285,5 @@
+ 
+ 
+ if __name__ == "__main__":
++    sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # A Windows pipe can't take every character otherwise
+     main()

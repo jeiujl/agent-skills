@@ -5,6 +5,8 @@ description: Refines raw ideas into sharp, actionable concepts through structure
 
 # Idea Refine
 
+This skill's folder is `${CLAUDE_SKILL_DIR}`. If you see a variable there and not a path, your agent doesn't fill it in: use the full path of the folder this SKILL.md is in. Do the same for `CLAUDE_SKILL_DIR` in the reference files, where it is never filled in.
+
 ## Overview
 
 Refines raw ideas into sharp, actionable concepts worth building through structured divergent and convergent thinking.
@@ -29,7 +31,7 @@ This skill is primarily an interactive dialogue. Invoke it with an idea, and the
 
 ```bash
 # Optional: Initialize the ideas directory
-bash skills/idea-refine/scripts/idea-refine.sh
+bash "${CLAUDE_SKILL_DIR}/scripts/idea-refine.sh"
 ```
 
 ## Output

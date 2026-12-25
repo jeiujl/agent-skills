@@ -1,0 +1,13 @@
+Read and write text as UTF-8: Windows would use its own code page.
+
+--- a/patching-bugs/scripts/native_proof.py
++++ b/patching-bugs/scripts/native_proof.py
+@@ -248,7 +248,7 @@
+     proof = load(directory / "prove.json", "prove")
+     finding = load(run_dir / "finding.json", "finding")
+     patch = load(run_dir / f"patch/attempt-{attempt}/patch.json", "patch")
+-    manifest = json.loads((directory / "manifest.json").read_text())["files"]
++    manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))["files"]
+     case_findings: list[str] = []
+     case_gaps: list[str] = []
+     project_findings: list[str] = []

@@ -27,14 +27,21 @@
  *   --json            Output machine-readable JSON stats
  */
 
-import * as parser from '@babel/parser';
-import traverse from '@babel/traverse';
-import generate from '@babel/generator';
+import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
 import https from 'node:https';
 import http from 'node:http';
 import type { Node } from '@babel/types';
+
+// Load the Babel packages from the project this is run in, not from the skill's folder.
+const load = createRequire(import.meta.url);
+function loadPackage(name: string): any {
+  return load(load.resolve(name, { paths: [process.cwd(), path.dirname(process.argv[1])] }));
+}
+const parser = loadPackage('@babel/parser');
+const traversePkg = loadPackage('@babel/traverse');
+const traverse = traversePkg.default || traversePkg;
 
 // ---------------------------------------------------------------------------
 // Types
@@ -898,7 +905,7 @@ function buildHead(opts: Opts): string {
 
   // Build head
   const htmlAttrs = opts.htmlClass ? ` lang="en" class="${opts.htmlClass}"` : ' lang="en"';
-  let head = `<!DOCTYPE html>\n<html${htmlAttrs}><head>\n<meta charset="utf-8"/>\n<meta content="width=device-width, initial-scale=1.0" name="viewport"/>\n`;
+  let head = `<!DOCTYPE html>\n<html${htmlAttrs}><head>\n<meta charset="utf-8"/>\n<meta content="width=device-width, initial-scale=1.0" name="viewport"/>\n<title>{{title}}</title>\n`;
 
   if (useTailwind) {
     head += '<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>\n';

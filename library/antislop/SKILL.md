@@ -5,6 +5,8 @@ allowed-tools: Read Write Edit Glob Grep
 ---
 # antislop
 
+**Installed from the agent-skills library:** skip the setup wizard below. Its parts are skills of their own, in folders next to this one: `../antislop-ui/SKILL.md`, `../antislop-copywriting/SKILL.md`, `../antislop-human/SKILL.md`, `../antislop-layoutmobile/SKILL.md` and `../antislop-code/SKILL.md`. Where the text says `skills/<name>/SKILL.md`, read that one. If one is missing, tell the user it can be added with the library's installer.
+
 > Anti Slop: Rules for AI Coding Agents
 
 > Follow these rules whenever generating or building UI for a website, web app, or any interface.

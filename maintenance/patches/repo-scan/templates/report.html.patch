@@ -1,0 +1,134 @@
+Escape report text, don't show an unknown verdict as Core, and hide the tech stack when it is unknown.
+
+--- a/repo-scan/templates/report.html
++++ b/repo-scan/templates/report.html
+@@ -170,7 +170,7 @@
+     <div class="desc" id="scanDesc"></div>
+   </div>
+   <div class="stats-grid" id="statsGrid"></div>
+-  <div class="section">
++  <div class="section" id="stackSection">
+     <div class="section-header" onclick="toggleSection(this)">
+       <h2 id="secTechStack"></h2><span class="toggle">&#9660;</span>
+     </div>
+@@ -253,7 +253,7 @@
+ 
+ function init() {
+   document.title = L.title_report || 'Asset Audit Report';
+-  document.getElementById('reportTitle').innerHTML = (REPORT.title || L.title_report || 'Asset Audit Report') +
++  document.getElementById('reportTitle').innerHTML = esc(REPORT.title || L.title_report || 'Asset Audit Report') +
+     (REPORT.hasDeep ? ' <span class="deep-badge" style="font-size:13px;vertical-align:middle">DEEP</span>' : '') +
+     (REPORT.hasDualScan ? ' <span class="dual-badge" style="font-size:13px;vertical-align:middle">DUAL</span>' : '');
+   document.getElementById('scanTarget').textContent = (L.target_path||'Target') + ': ' + (REPORT.target || '—');
+@@ -291,12 +291,13 @@
+ }
+ function renderStats() {
+   document.getElementById('statsGrid').innerHTML = (REPORT.stats||[]).map(s =>
+-    '<div class="stat-card"><div class="label">'+s.label+'</div><div class="value '+(s.color||'')+'">'+s.value+'</div></div>').join('');
++    '<div class="stat-card"><div class="label">'+(L['verdict_'+s.key]||esc(s.label))+'</div><div class="value '+(s.color||'')+'">'+esc(s.value)+'</div></div>').join('');
+ }
+ function renderStackBar() {
+   var s = REPORT.stack || {};
+   var segs = [{cls:'seg-cpp',val:s.cpp||0,label:'C++'},{cls:'seg-java',val:s.java||0,label:'Java'},
+     {cls:'seg-ios',val:s.ios||0,label:'iOS'},{cls:'seg-web',val:s.web||0,label:'Web'},{cls:'seg-other',val:s.other||0,label:'Other'}].filter(function(x){return x.val>0;});
++  if (!segs.length) document.getElementById('stackSection').style.display = 'none';
+   document.getElementById('stackBar').innerHTML = segs.map(function(x){
+     return '<div class="'+x.cls+' seg" style="width:'+x.val+'%">'+(x.val>=5?x.label+' '+x.val+'%':'')+'</div>';}).join('');
+ }
+@@ -305,8 +306,8 @@
+   document.getElementById('moduleList').innerHTML = (REPORT.modules||[]).map(function(m){
+     var vc = verdictClass(m.verdict);
+     return '<div class="module-card" data-vkey="'+vc+'"><div class="module-title" onclick="this.parentElement.classList.toggle(\'open\')">'+
+-      '<h3>'+m.name+' <span style="color:var(--text-dim);font-weight:400;font-size:13px">'+(m.path||'')+'</span></h3>'+
+-      '<span class="badge badge-'+vc+'">'+m.verdict+'</span></div>'+
++      '<h3>'+esc(m.name)+' <span style="color:var(--text-dim);font-weight:400;font-size:13px">'+esc(m.path)+'</span></h3>'+
++      '<span class="badge badge-'+vc+'">'+(esc(m.verdict)||'—')+'</span></div>'+
+       '<div class="module-detail"><table>'+
+       '<tr><td>'+(L.field_function||'Capabilities')+'</td><td>'+(m.function||'—')+'</td></tr>'+
+       '<tr><td>'+(L.field_core_classes||'Core Code Modules')+'</td><td>'+(m.coreClasses||'—')+'</td></tr>'+
+@@ -319,13 +320,13 @@
+ }
+ function renderTriage() {
+   document.getElementById('triageBody').innerHTML = (REPORT.triage||[]).map(function(r){
+-    return '<tr><td><strong>'+r.module+'</strong></td><td>'+r.function+'</td><td>'+r.thirdParty+'</td>'+
++    return '<tr><td><strong>'+esc(r.module)+'</strong></td><td>'+r.function+'</td><td>'+r.thirdParty+'</td>'+
+       '<td>'+r.deps+'</td><td>'+r.activity+'</td><td>'+r.quality+'</td>'+
+-      '<td class="verdict verdict-'+verdictClass(r.verdict)+'">'+r.verdict+'</td></tr>';}).join('');
++      '<td class="verdict verdict-'+verdictClass(r.verdict)+'">'+esc(r.verdict)+'</td></tr>';}).join('');
+ }
+ function renderDeps() {
+   document.getElementById('depsBody').innerHTML = (REPORT.thirdPartyDeps||[]).map(function(d){
+-    return '<tr><td><strong>'+d.name+'</strong></td><td>'+d.version+'</td><td style="font-size:12px">'+d.location+'</td>'+
++    return '<tr><td><strong>'+esc(d.name)+'</strong></td><td>'+d.version+'</td><td style="font-size:12px">'+d.location+'</td>'+
+       '<td>'+d.size+'</td><td>'+d.usedBy+'</td><td>'+d.usage+'</td><td>'+d.assessment+'</td></tr>';}).join('');
+ }
+ function renderDeep() {
+@@ -368,7 +369,7 @@
+   // 验证概况
+   if (ds.overview && ds.overview.agreeRate) {
+     h += '<div style="margin-bottom:20px;padding:12px 16px;background:rgba(63,185,80,0.08);border-radius:6px;font-size:14px">';
+-    h += '<strong>'+(L.stat_agree_rate||'Agreement Rate')+'：</strong>' + ds.overview.agreeRate;
++    h += '<strong>'+(L.stat_agree_rate||'Agreement Rate')+'：</strong>' + esc(ds.overview.agreeRate);
+     h += '</div>';
+   }
+   // 判决对比表
+@@ -379,10 +380,10 @@
+     h += '<th style="width:20%">'+(L.col_verdict||'Final')+'</th><th style="width:20%">Agreement</th></tr></thead><tbody>';
+     ds.comparisons.forEach(function(c) {
+       var vc = verdictClass(c.final);
+-      h += '<tr><td><strong>' + c.module + '</strong></td>';
+-      h += '<td class="verdict verdict-' + verdictClass(c.agent1) + '">' + c.agent1 + '</td>';
+-      h += '<td class="verdict verdict-' + verdictClass(c.agent2) + '">' + c.agent2 + '</td>';
+-      h += '<td class="verdict verdict-' + vc + '">' + c.final + '</td>';
++      h += '<tr><td><strong>' + esc(c.module) + '</strong></td>';
++      h += '<td class="verdict verdict-' + verdictClass(c.agent1) + '">' + esc(c.agent1) + '</td>';
++      h += '<td class="verdict verdict-' + verdictClass(c.agent2) + '">' + esc(c.agent2) + '</td>';
++      h += '<td class="verdict verdict-' + vc + '">' + esc(c.final) + '</td>';
+       h += '<td class="' + (c.agree ? 'agree-yes' : 'agree-no') + '">' + (c.agree ? '✓ '+(L.stat_agree||'Agreed') : '✗ '+(L.stat_disagree||'Disputed')) + '</td></tr>';
+     });
+     h += '</tbody></table>';
+@@ -391,7 +392,7 @@
+   if (ds.findings && Object.keys(ds.findings).length) {
+     h += '<h4 style="margin-bottom:12px;color:var(--accent)">'+(L.sec_unique_findings||'Findings')+'</h4>';
+     Object.keys(ds.findings).forEach(function(mod) {
+-      h += '<div style="margin-bottom:16px"><h5 style="font-size:14px;color:var(--text);margin-bottom:8px">' + mod + '</h5><ul style="padding-left:20px">';
++      h += '<div style="margin-bottom:16px"><h5 style="font-size:14px;color:var(--text);margin-bottom:8px">' + esc(mod) + '</h5><ul style="padding-left:20px">';
+       ds.findings[mod].forEach(function(f) {
+         var cls = f.tag === 'Both' ? 'tag-both' : f.tag.indexOf('Agent-1') === 0 ? 'tag-agent1' : 'tag-agent2';
+         h += '<li style="margin-bottom:4px"><span class="' + cls + '">' + f.tag + '</span> ' + f.text + '</li>';
+@@ -403,7 +404,7 @@
+   if (ds.disputes && ds.disputes.length) {
+     h += '<h4 style="margin-bottom:12px;color:var(--yellow)">'+(L.ai_dispute||'Dispute Resolution')+'</h4>';
+     ds.disputes.forEach(function(d) {
+-      h += '<div class="dispute-box"><h5>' + d.module + (d.subtitle ? ' — ' + d.subtitle : '') + '</h5><ul style="padding-left:20px">';
++      h += '<div class="dispute-box"><h5>' + esc(d.module) + (d.subtitle ? ' — ' + esc(d.subtitle) : '') + '</h5><ul style="padding-left:20px">';
+       d.lines.forEach(function(l) { h += '<li style="margin-bottom:4px">' + l + '</li>'; });
+       h += '</ul></div>';
+     });
+@@ -414,19 +415,21 @@
+   var s = REPORT.summary;
+   if (!s) return;
+   var h = '';
+-  if (s.profile) { h += '<h3>'+(L.summary_profile||'Project Profile')+'</h3><ul>'+s.profile.map(function(p){return '<li>'+p+'</li>';}).join('')+'</ul>'; }
+-  if (s.risks) { h += '<h3 style="color:var(--red)">'+(L.summary_risks||'Key Risks')+'</h3><ul>'+s.risks.map(function(r){return '<li class="risk">'+r+'</li>';}).join('')+'</ul>'; }
+-  if (s.actions) { h += '<h3 style="color:var(--green)">'+(L.summary_actions||'Priority Actions')+'</h3><ul>'+s.actions.map(function(a){return '<li class="action">'+a+'</li>';}).join('')+'</ul>'; }
++  if (s.profile) { h += '<h3>'+(L.summary_profile||'Project Profile')+'</h3><ul>'+s.profile.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ul>'; }
++  if (s.risks) { h += '<h3 style="color:var(--red)">'+(L.summary_risks||'Key Risks')+'</h3><ul>'+s.risks.map(function(r){return '<li class="risk">'+esc(r)+'</li>';}).join('')+'</ul>'; }
++  if (s.actions) { h += '<h3 style="color:var(--green)">'+(L.summary_actions||'Priority Actions')+'</h3><ul>'+s.actions.map(function(a){return '<li class="action">'+esc(a)+'</li>';}).join('')+'</ul>'; }
+   document.getElementById('summaryBody').innerHTML = h;
+ }
++// Plain-text fields go through esc(); the other fields are already HTML made by parsers.py
++function esc(s) { return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+ function verdictClass(v) {
+-  if (!v) return 'core';
++  if (!v) return 'none';
+   v = v.toLowerCase();
+   if (v.indexOf('基石')>=0 || v.indexOf('core')>=0) return 'core';
+   if (v.indexOf('合并')>=0 || v.indexOf('merge')>=0 || v.indexOf('purif')>=0) return 'merge';
+   if (v.indexOf('重塑')>=0 || v.indexOf('reshape')>=0 || v.indexOf('rebuild')>=0) return 'rebuild';
+   if (v.indexOf('淘汰')>=0 || v.indexOf('retire')>=0 || v.indexOf('discard')>=0) return 'retire';
+-  return 'core';
++  return 'none';
+ }
+ function toggleSection(header) { header.parentElement.classList.toggle('collapsed'); }
+ function filterModules(vkey, btn) {

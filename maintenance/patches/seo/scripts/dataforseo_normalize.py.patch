@@ -1,0 +1,23 @@
+The result of dataforseo_merchant.py became one empty product. Read files saved by PowerShell. Say so when the input holds an error.
+
+--- a/seo/scripts/dataforseo_normalize.py
++++ b/seo/scripts/dataforseo_normalize.py
+@@ -416,10 +416,17 @@
+     if args.input == "-":
+         data = json.load(sys.stdin)
+     else:
+-        with open(args.input) as f:
++        with open(args.input, "rb") as f:
+             data = json.load(f)
+ 
+     # Extract items from response envelope
++    # dataforseo_merchant.py search saves its products under "products".
++    if isinstance(data, dict) and "products" in data:
++        data = data["products"]
++    elif isinstance(data, dict) and data.get("error"):
++        sys.exit(f"Error: the input holds an error, not results: {data.get('message') or data['error']}")
++    elif isinstance(data, dict) and ("sellers" in data or "comparison" in data):
++        sys.exit("Error: the output of 'sellers' and 'compare' is already normalized. Use it as it is.")
+     items = extract_items(data) if "tasks" in data else data
+     if isinstance(items, dict):
+         items = [items]

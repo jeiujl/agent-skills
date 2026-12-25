@@ -3,10 +3,12 @@ name: seo-profound
 description: Profound LLM citation tracker (extension). Time-series brand citation rates across ChatGPT, Perplexity, and other LLMs. Pairs with seo-seranking for triangulated AI visibility coverage.
 metadata:
   version: "2.5.0"
-compatibility: "Requires a Profound API key (set PROFOUND_API_KEY by running extensions/profound/install.sh)."
+compatibility: "Requires a Profound API key (set PROFOUND_API_KEY by running the seo skill's extensions/profound/install.sh)."
 ---
 
 # seo-profound
+
+This skill's folder is `${CLAUDE_SKILL_DIR}`. If you see a variable there and not a path, your agent doesn't fill it in: use the full path of the folder this SKILL.md is in. Do the same for `CLAUDE_SKILL_DIR` in the reference files, where it is never filled in. The setup script asks for an account key, so the user runs it in their own terminal. Never ask for a key in chat.
 
 Profound is purpose-built for LLM brand-mention tracking. While
 SE Ranking samples prompts on demand, Profound continuously polls and
@@ -15,9 +17,9 @@ are first-class.
 
 ## Prerequisites
 
-- Run `extensions/profound/install.sh` or `install.ps1`.
+- Run `${CLAUDE_SKILL_DIR}/../seo/extensions/profound/install.sh` or `install.ps1`.
 - Profound API key.
-- Before any tool call, check `~/.claude/settings.json` has `env.PROFOUND_API_KEY`.
+- Before any tool call, check that `PROFOUND_API_KEY` is set, without printing it: `[ -n "$PROFOUND_API_KEY" ] && echo set || echo missing` (PowerShell: `if ($env:PROFOUND_API_KEY) { "set" } else { "missing" }`). Don't open `~/.claude/settings.json` to look for it: that file can hold other keys. If it is missing, tell the user to run the installer and open a new session. The installer covers Claude Code; for Codex, `${CLAUDE_SKILL_DIR}/../seo/extensions/profound/docs/PROFOUND-SETUP.md` says what to add.
 
 ## Routing
 

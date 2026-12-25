@@ -1,0 +1,24 @@
+Check that the key is set without opening the settings file, which can hold other keys. The cost log counts dollars: units logged there blocked DataForSEO for the day.
+
+--- a/seo-seranking/SKILL.md
++++ b/seo-seranking/SKILL.md
+@@ -16,7 +16,7 @@
+ 
+ - Run `${CLAUDE_SKILL_DIR}/../seo/extensions/seranking/install.sh` (or `install.ps1`).
+ - An SE Ranking API key (https://seranking.com/api.html).
+-- Before any call, verify `SERANKING_API_KEY` is present in `~/.claude/settings.json` under `env.`. If absent, tell the user to run the installer.
++- Before any call, check that `SERANKING_API_KEY` is set, without printing it: `[ -n "$SERANKING_API_KEY" ] && echo set || echo missing` (PowerShell: `if ($env:SERANKING_API_KEY) { "set" } else { "missing" }`). Don't open `~/.claude/settings.json` to look for it: that file can hold other keys. If it is missing, tell the user to run the installer and open a new session. The installer covers Claude Code; for Codex, `${CLAUDE_SKILL_DIR}/../seo/extensions/seranking/docs/SERANKING-SETUP.md` says what to add.
+ 
+ ## Routing
+ 
+@@ -44,8 +44,8 @@
+ ## Cost guardrails
+ 
+ SE Ranking API uses unit accounting. Single AI visibility query is
+-~5 units (1 per platform). Use `"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" run dataforseo_costs.py` to log
+-spend across vendors.
++~5 units (1 per platform). Keep a running total of the units and tell the user. Don't log them
++with `dataforseo_costs.py`: it counts US dollars against the DataForSEO daily limit.
+ 
+ ## Cross-skill delegation
+ 

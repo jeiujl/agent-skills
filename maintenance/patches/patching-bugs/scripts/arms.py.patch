@@ -1,0 +1,46 @@
+Read and write text as UTF-8: Windows would use its own code page. The same for git's output.
+
+--- a/patching-bugs/scripts/arms.py
++++ b/patching-bugs/scripts/arms.py
+@@ -56,7 +56,11 @@
+ 
+ def _git(repo: Path, *args: str) -> str:
+     result = subprocess.run(
+-        ["git", "-C", str(repo), *args], check=True, capture_output=True, text=True
++        ["git", "-C", str(repo), *args],
++        check=True,
++        capture_output=True,
++        encoding="utf-8",
++        errors="replace",
+     )
+     return result.stdout.strip()
+ 
+@@ -74,7 +78,8 @@
+     (out / "stdout.txt").write_bytes(stdout)
+     (out / "stderr.txt").write_bytes(stderr)
+     (out / "exit.json").write_text(
+-        json.dumps({"exit_code": code, "elapsed_s": round(time.monotonic() - started, 3)}) + "\n"
++        json.dumps({"exit_code": code, "elapsed_s": round(time.monotonic() - started, 3)}) + "\n",
++        encoding="utf-8",
+     )
+     return code, stdout.decode(errors="replace"), stderr.decode(errors="replace")
+ 
+@@ -120,7 +125,7 @@
+         arm["exit_code"] = build_code
+     elif build_code == 0:
+         _runtime_arm(arm, worktree, spec, out)
+-    (out / "arm.json").write_text(json.dumps(arm, indent=2) + "\n")
++    (out / "arm.json").write_text(json.dumps(arm, indent=2) + "\n", encoding="utf-8")
+     return arm
+ 
+ 
+@@ -187,7 +192,8 @@
+         json.dumps(
+             {"baseline_commit": baseline, "patch_commit": patch_commit, "trees": trees}, indent=2
+         )
+-        + "\n"
++        + "\n",
++        encoding="utf-8",
+     )
+ 
+ 

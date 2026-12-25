@@ -1,0 +1,12 @@
+Name the setup command for Windows too.
+
+--- a/seo-firecrawl/SKILL.md
++++ b/seo-firecrawl/SKILL.md
+@@ -23,6 +23,7 @@
+ ```bash
+ ${CLAUDE_SKILL_DIR}/../seo/extensions/firecrawl/install.sh
+ ```
++On Windows, in PowerShell: `powershell -ExecutionPolicy Bypass -File "${CLAUDE_SKILL_DIR}\..\seo\extensions\firecrawl\install.ps1"`
+ 
+ **Check availability:** Before using any Firecrawl tool, verify the MCP server
+ is connected by checking if `firecrawl_scrape` or any Firecrawl tool

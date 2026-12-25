@@ -1,0 +1,51 @@
+pdf: say so when the browser made no PDF or nothing was drafted yet (it reported success), and accept folders with # or % in the name. A second contract for the same company replaced the first one. The one-page example printed on two pages.
+
+--- a/contract-writer/contract.py
++++ b/contract-writer/contract.py
+@@ -24,6 +24,7 @@
+ import html as htmllib
+ import importlib.util
+ import os
++import pathlib
+ import re
+ import shutil
+ import subprocess
+@@ -113,14 +114,13 @@
+             body.append("<p>%s</p>" % esc)
+     css = ("@page{size:Letter;margin:22mm}body{font:11.5pt/1.55 Georgia,serif;color:#1c1c1c;max-width:680px;"
+            "margin:40px auto}h1{font:600 22pt Helvetica,Arial,sans-serif;margin:0 0 6px}h2{font:600 12pt "
+-           "Helvetica,Arial,sans-serif;margin:22px 0 4px}p{margin:0 0 8px}")
++           "Helvetica,Arial,sans-serif;margin:22px 0 4px}p{margin:0 0 8px}@media print{body{margin:0 auto}}")
+     return ("<!doctype html><html><head><meta charset=\"utf-8\"><title>Services Agreement</title><style>%s</style>"
+             "</head><body>%s</body></html>\n") % (css, "\n".join(body))
+ 
+ 
+ def paths_for(data, deal):
+-    c = P.find(data["contacts"], deal["contact_id"])
+-    base = os.path.join(OUT_DIR, P.slug(c.get("company") or c["name"]) + "-agreement")
++    base = os.path.join(OUT_DIR, P.file_name(data, deal) + "-agreement")
+     return base + ".md", base + ".html", base + ".pdf"
+ 
+ 
+@@ -204,13 +204,20 @@
+             print("A template, not legal advice. Read it, then: contract.py pdf, and send only on a yes.")
+         elif a.cmd == "pdf":
+             _, html_path, pdf = paths_for(data, deal)
++            if not os.path.exists(html_path):
++                raise ContractError("No agreement drafted for %s yet." % a.deal)
+             exe = chrome()
+             if not exe:
+                 print("No Chrome found. Open %s and Print > Save as PDF." % html_path)
+                 return 1
++            if os.path.exists(pdf):
++                os.remove(pdf)  # so an older PDF is never taken for the new one
+             subprocess.run([exe, "--headless", "--disable-gpu", "--no-pdf-header-footer",
+-                            "--print-to-pdf=" + os.path.abspath(pdf), "file://" + os.path.abspath(html_path)],
++                            "--print-to-pdf=" + os.path.abspath(pdf), pathlib.Path(os.path.abspath(html_path)).as_uri()],
+                            check=True, capture_output=True, timeout=60)
++            if not os.path.isfile(pdf):
++                print("The browser made no PDF. Open %s and Print > Save as PDF." % html_path)
++                return 1
+             print("Wrote %s" % pdf)
+         elif a.cmd == "record":
+             ok, msg = record(data, a.deal, a.approval, a.at)

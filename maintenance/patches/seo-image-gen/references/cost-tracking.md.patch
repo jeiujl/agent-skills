@@ -1,0 +1,41 @@
+Full commands, and the price file that two of them need.
+
+--- a/seo-image-gen/references/cost-tracking.md
++++ b/seo-image-gen/references/cost-tracking.md
+@@ -19,21 +19,31 @@
+ 
+ ## Cost Tracker Commands
+ 
++On Windows, use `py -3` instead of `python3`.
++
++`log` and `estimate` stop until `~/.banana/pricing.json` exists. Look up the current
++prices at https://ai.google.dev/gemini-api/docs/pricing, never guess them, and save
++them with the date. Put real prices, in dollars per image, where it says PRICE:
++
++```json
++{"checked_date": "YYYY-MM-DD", "models": {"gemini-3.1-flash-image": {"1K": PRICE, "2K": PRICE}}}
++```
++
+ ```bash
+ # Log a generation
+-cost_tracker.py log --model gemini-3.1-flash-image --resolution 1K --prompt "coffee shop hero"
++python3 "${CLAUDE_SKILL_DIR}/../seo/extensions/banana/scripts/cost_tracker.py" log --model gemini-3.1-flash-image --resolution 1K --prompt "coffee shop hero"
+ 
+ # View summary (total + last 7 days)
+-cost_tracker.py summary
++python3 "${CLAUDE_SKILL_DIR}/../seo/extensions/banana/scripts/cost_tracker.py" summary
+ 
+ # Today's usage
+-cost_tracker.py today
++python3 "${CLAUDE_SKILL_DIR}/../seo/extensions/banana/scripts/cost_tracker.py" today
+ 
+ # Estimate before batch
+-cost_tracker.py estimate --model gemini-3.1-flash-image --resolution 1K --count 10
++python3 "${CLAUDE_SKILL_DIR}/../seo/extensions/banana/scripts/cost_tracker.py" estimate --model gemini-3.1-flash-image --resolution 1K --count 10
+ 
+ # Reset ledger
+-cost_tracker.py reset --confirm
++python3 "${CLAUDE_SKILL_DIR}/../seo/extensions/banana/scripts/cost_tracker.py" reset --confirm
+ ```
+ 
+ ## Storage

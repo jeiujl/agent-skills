@@ -113,7 +113,7 @@ class ShadcnInstaller:
 
         # Build command
         shadcn_version = self._get_shadcn_version()
-        cmd = ["npx", f"shadcn@{shadcn_version}", "add"] + components
+        cmd = ["npx.cmd" if sys.platform == "win32" else "npx", f"shadcn@{shadcn_version}", "add"] + components
 
         if overwrite:
             cmd.append("--overwrite")
@@ -128,6 +128,8 @@ class ShadcnInstaller:
                 cwd=self.project_root,
                 capture_output=True,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
                 check=True,
             )
 
@@ -160,7 +162,7 @@ class ShadcnInstaller:
             )
 
         shadcn_version = self._get_shadcn_version()
-        cmd = ["npx", f"shadcn@{shadcn_version}", "add", "--all"]
+        cmd = ["npx.cmd" if sys.platform == "win32" else "npx", f"shadcn@{shadcn_version}", "add", "--all"]
 
         if overwrite:
             cmd.append("--overwrite")
@@ -174,6 +176,8 @@ class ShadcnInstaller:
                 cwd=self.project_root,
                 capture_output=True,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
                 check=True,
             )
 

@@ -8,6 +8,7 @@ NO hardcoded colors, fonts, or spacing allowed
 
 import argparse
 import json
+import os
 from html import escape
 from pathlib import Path
 from datetime import datetime
@@ -28,12 +29,33 @@ def _safe_url(url, default='#'):
         return escape(str(url), quote=True)
     return default
 
+# Project root resolution, same as fetch-background.py and html-token-validator.py: work in
+# the user's project, not in the folder the skill is installed in.
+# DESIGN_SYSTEM_PROJECT_ROOT overrides it explicitly.
+def _find_project_root():
+    override = os.environ.get('DESIGN_SYSTEM_PROJECT_ROOT')
+    if override:
+        return Path(override).resolve()
+    start = Path.cwd().resolve()
+    markers = (
+        Path('assets') / 'design-tokens.json',
+        Path('assets') / 'design-tokens.css',
+        Path('package.json'),
+        Path('.git'),
+    )
+    for candidate in (start, *start.parents):
+        if any((candidate / marker).exists() for marker in markers):
+            return candidate
+    return start
+
+
 # Paths
 SCRIPT_DIR = Path(__file__).parent
 DATA_DIR = SCRIPT_DIR.parent / "data"
-TOKENS_CSS = Path(__file__).resolve().parents[4] / "assets" / "design-tokens.css"
-TOKENS_JSON = Path(__file__).resolve().parents[4] / "assets" / "design-tokens.json"
-OUTPUT_DIR = Path(__file__).resolve().parents[4] / "assets" / "designs" / "slides"
+PROJECT_ROOT = _find_project_root()
+TOKENS_CSS = PROJECT_ROOT / "assets" / "design-tokens.css"
+TOKENS_JSON = PROJECT_ROOT / "assets" / "design-tokens.json"
+OUTPUT_DIR = PROJECT_ROOT / "assets" / "designs" / "slides"
 
 # ============ BRAND-COMPLIANT SLIDE TEMPLATE ============
 # ALL values reference CSS variables from design-tokens.css
@@ -128,7 +150,7 @@ SLIDE_TEMPLATE = '''<!DOCTYPE html>
 
         .slide-title {{
             font-size: var(--slide-title-size);
-            background: var(--primitive-gradient-primary);
+            background: var(--primitive-gradient-primary, linear-gradient(currentColor, currentColor));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -239,7 +261,7 @@ SLIDE_TEMPLATE = '''<!DOCTYPE html>
             font-family: var(--typography-font-heading);
             font-size: var(--primitive-fontSize-6xl);
             font-weight: var(--primitive-fontWeight-bold);
-            background: var(--primitive-gradient-primary);
+            background: var(--primitive-gradient-primary, linear-gradient(currentColor, currentColor));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -348,7 +370,7 @@ SLIDE_TEMPLATE = '''<!DOCTYPE html>
 
         .bar {{
             flex: 1;
-            background: var(--primitive-gradient-primary);
+            background: var(--primitive-gradient-primary, var(--color-primary));
             border-radius: var(--primitive-radius-md) var(--primitive-radius-md) 0 0;
             position: relative;
             min-width: 40px;
@@ -384,7 +406,7 @@ SLIDE_TEMPLATE = '''<!DOCTYPE html>
 
         .progress-fill {{
             height: 100%;
-            background: var(--primitive-gradient-primary);
+            background: var(--primitive-gradient-primary, var(--color-primary));
             border-radius: var(--primitive-radius-full);
         }}
 
@@ -752,13 +774,15 @@ def main():
         print(f"Demo deck generated: {output_path}")
 
     elif args.json:
-        with open(args.json, 'r') as f:
+        with open(args.json, 'r', encoding='utf-8') as f:
             data = json.load(f)
 
         html = generate_deck(data.get('slides', []), data.get('title', 'Presentation'))
 
         output_path = Path(args.output) if args.output else OUTPUT_DIR / f"deck-{datetime.now().strftime('%y%m%d-%H%M')}.html"
         output_path.parent.mkdir(parents=True, exist_ok=True)
+        tokens_link = Path(os.path.relpath(TOKENS_CSS, output_path.resolve().parent)).as_posix()
+        html = html.replace('../../../assets/design-tokens.css', tokens_link)  # right only for the default folder
         output_path.write_text(html, encoding='utf-8')
         print(f"Deck generated: {output_path}")
 

@@ -113,7 +113,8 @@ def agent_files():
         for f in sorted(os.listdir(folder)):
             path = os.path.join(folder, f)
             if f.endswith('.md') and f not in ADS_SKIP and not os.path.islink(path):
-                yield 'ads', path, ADS_FIX.sub(r'claude-ads-ads/\1', open(path, 'rb').read().decode('utf-8'))
+                yield 'ads', path, ADS_FIX.sub(r'claude-ads-ads/\1', open(path, 'rb').read().decode('utf-8')
+                                                .replace('<plugin_root>/ads/references/', '<plugin_root>/references/'))
 
 
 rows, slugs, ids = [], {}, {}

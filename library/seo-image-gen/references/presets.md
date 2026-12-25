@@ -54,16 +54,18 @@ but the preset has bright lighting, follow the user's instruction.
 
 ## Managing Presets
 
+On Windows, use `py -3` instead of `python3`.
+
 ```bash
 # List presets
-presets.py list
+python3 "${CLAUDE_SKILL_DIR}/../seo/extensions/banana/scripts/presets.py" list
 
 # Show details
-presets.py show tech-saas
+python3 "${CLAUDE_SKILL_DIR}/../seo/extensions/banana/scripts/presets.py" show tech-saas
 
 # Create interactively (Claude fills in details from conversation)
-presets.py create NAME --colors "#hex,#hex" --style "..." --mood "..."
+python3 "${CLAUDE_SKILL_DIR}/../seo/extensions/banana/scripts/presets.py" create NAME --colors "#hex,#hex" --style "..." --mood "..."
 
 # Delete
-presets.py delete NAME --confirm
+python3 "${CLAUDE_SKILL_DIR}/../seo/extensions/banana/scripts/presets.py" delete NAME --confirm
 ```

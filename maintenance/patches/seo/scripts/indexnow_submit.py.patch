@@ -1,0 +1,14 @@
+Show why a submission failed: it stopped with an error of its own.
+
+--- a/seo/scripts/indexnow_submit.py
++++ b/seo/scripts/indexnow_submit.py
+@@ -247,7 +247,8 @@
+     else:
+         status = "OK" if result["ok"] else "FAIL"
+         print(f"IndexNow: {status} (status={result.get('status_code')})")
+-        print(f"  Submitted: {result['submitted']} URLs to {result['endpoint']}")
++        if result.get("endpoint"):
++            print(f"  Submitted: {result['submitted']} URLs to {result['endpoint']}")
+         if result.get("engines"):
+             print(f"  Engines:   {', '.join(result['engines'])}")
+         if not result["ok"]:

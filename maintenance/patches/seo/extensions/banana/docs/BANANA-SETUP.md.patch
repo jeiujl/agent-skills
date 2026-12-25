@@ -1,0 +1,68 @@
+Commands and paths that work in this library, how to remove the connection, and how to set it up for Codex.
+
+--- a/seo/extensions/banana/docs/BANANA-SETUP.md
++++ b/seo/extensions/banana/docs/BANANA-SETUP.md
+@@ -1,7 +1,7 @@
+ # Banana Extension Setup Guide
+ 
+ > **In this library** the `seo-image-gen` skill is already installed, so its setup script only asks for your key and connects the service. Run it yourself, in your own terminal:
+-> `bash ~/.claude/skills/seo/extensions/banana/install.sh`. There is no uninstall script here: remove the server with `claude mcp remove`, and the skill with this library's installer.
++> `bash ~/.claude/skills/seo/extensions/banana/install.sh`. On Windows, run the setup helper below instead. If you added the skills for Codex only, they are in `~/.agents/skills` instead of `~/.claude/skills`: change that part of the commands on this page. There is no uninstall script here: remove the server with `claude mcp remove nanobanana-mcp`, and remove the skill with this library's installer.
+ 
+ ## Google AI API Key
+ 
+@@ -32,22 +32,48 @@
+ }
+ ```
+ 
+-Scripted setup helper:
++On Windows, use `"command": "cmd"` and
++`"args": ["/c", "npx", "-y", "@ycse/nanobanana-mcp@1.1.1"]`.
++
++Setup helper. It asks for the key without showing it, and also replaces a key
++that is already saved:
+ ```bash
+-"$HOME/.claude/skills/seo/scripts/claude-seo" run --extension banana setup_mcp.py --key YOUR_KEY
++python3 ~/.claude/skills/seo/extensions/banana/scripts/setup_mcp.py
++```
++Windows PowerShell:
++```powershell
++py -3 "$HOME\.claude\skills\seo\extensions\banana\scripts\setup_mcp.py"
++```
++
++## Codex
++
++The setup script connects Claude Code only. For Codex, add this to
++`~/.codex/config.toml` yourself, then restart Codex:
++
++```toml
++[mcp_servers.nanobanana-mcp]
++command = "npx"
++args = ["-y", "@ycse/nanobanana-mcp@1.1.1"]
++env = { GOOGLE_AI_API_KEY = "your-api-key-here" }
++startup_timeout_sec = 60
+ ```
+ 
++`codex mcp list` then shows `nanobanana-mcp`. It hides the values under `env`.
++
+ ## Verifying Installation
+ 
+-Run the validation script:
++Run the validation script. It checks the Claude Code setup, not the key itself:
+ ```bash
+-"$HOME/.claude/skills/seo/scripts/claude-seo" run --extension banana validate_setup.py
++python3 ~/.claude/skills/seo/extensions/banana/scripts/validate_setup.py
++```
++Windows PowerShell:
++```powershell
++py -3 "$HOME\.claude\skills\seo\extensions\banana\scripts\validate_setup.py"
+ ```
+ 
+ Or check manually:
+ 1. `ls ~/.claude/skills/seo-image-gen/SKILL.md`:skill file exists
+-2. `ls ~/.claude/agents/seo-image-gen.md`:agent file exists
+-3. `grep nanobanana ~/.claude.json`:MCP configured
++2. `claude mcp list`:MCP configured
+ 
+ ## Common Issues
+ 

@@ -1,0 +1,28 @@
+Give the tools one place to look up the command they are run with.
+
+--- a/seo/scripts/runtime.py
++++ b/seo/scripts/runtime.py
+@@ -16,6 +16,7 @@
+ import json
+ import os
+ import re
++import shlex
+ import shutil
+ import subprocess
+ import sys
+@@ -73,6 +74,15 @@
+     return Path(__file__).resolve().parent.parent
+ 
+ 
++def launcher_command(*args: str) -> str:
++    """A command line for these tools that the user can paste into a terminal."""
++    folder = Path(__file__).resolve().parent
++    if sys.platform == "win32":
++        quoted = [arg if re.fullmatch(r"[\w.:/\\+-]+", arg) else f'"{arg}"' for arg in args]
++        return " ".join(["py -3", f'"{folder / "runtime.py"}"', *quoted])
++    return shlex.join([str(folder / "claude-seo"), *args])
++
++
+ def _plugin_version(root: Path) -> str:
+     for manifest in (root / ".claude-plugin" / "plugin.json", root / "runtime-plugin.json"):
+         try:

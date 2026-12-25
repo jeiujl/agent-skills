@@ -39,3 +39,5 @@ vercel-labs/agent-skills
 vercel-labs/skills
 wheresryan22/anatomy
 zarazhangrui/frontend-slides
+haibindev/repo-scan
+zubair-trabzada/ai-ads-claude

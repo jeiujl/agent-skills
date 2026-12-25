@@ -1,0 +1,33 @@
+A new project got a CSS file without --color-primary: start from the starter tokens.
+
+--- a/uupm-brand/scripts/sync-brand-to-tokens.cjs
++++ b/uupm-brand/scripts/sync-brand-to-tokens.cjs
+@@ -286,11 +286,12 @@
+   tokens.primitive.color = primitiveColors;
+ 
+   // Update ALL semantic color references
+-  if (tokens.semantic?.color) {
++  if (tokens.semantic?.color && primitiveColors[colors.primary.name]) {
+     const sem = tokens.semantic.color;
+     const p = colors.primary.name;
+-    const s = colors.secondary.name;
+-    const a = colors.accent.name;
++    // A role without a color of its own uses the primary one, or the CSS would point at a scale that isn't there
++    const s = primitiveColors[colors.secondary.name] ? colors.secondary.name : p;
++    const a = primitiveColors[colors.accent.name] ? colors.accent.name : p;
+ 
+     // Primary variants
+     sem.primary = { "$value": `{primitive.color.${p}.500}`, "$type": "color" };
+@@ -374,8 +375,10 @@
+   // Read existing tokens
+   const tokensPath = path.resolve(projectRoot, DESIGN_TOKENS_JSON);
+   let tokens = {};
+-  if (fs.existsSync(tokensPath)) {
+-    tokens = JSON.parse(fs.readFileSync(tokensPath, 'utf-8'));
++  const starterPath = path.join(path.dirname(GENERATE_TOKENS_SCRIPT), '..', 'templates', 'design-tokens-starter.json');
++  const startFrom = fs.existsSync(tokensPath) ? tokensPath : starterPath; // the starter has --color-primary and the like
++  if (fs.existsSync(startFrom)) {
++    tokens = JSON.parse(fs.readFileSync(startFrom, 'utf-8'));
+   }
+ 
+   // Update tokens

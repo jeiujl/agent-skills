@@ -132,6 +132,32 @@ function Expand-Names([string[]]$tokens) {
   return $out
 }
 
+# Some skills use files from another skill's folder (profiles/requires.tsv): add those too
+$Requires = @{}
+foreach ($line in (Get-Content (Join-Path $Root 'profiles/requires.tsv'))) {
+  $cells = $line -split "`t"
+  if (-not $line.StartsWith('#') -and $cells.Count -gt 1 -and $cells[1]) { $Requires[$cells[0]] = $cells[1] -split ',' }
+}
+function Add-Required([string[]]$names) {
+  $out = [System.Collections.Generic.List[string]]::new()
+  foreach ($n in $names) { if (-not $out.Contains($n)) { $out.Add($n) } }
+  for ($i = 0; $i -lt $out.Count; $i++) {
+    foreach ($n in $Requires[$out[$i]]) { if (-not $out.Contains($n)) { $out.Add($n) } }
+  }
+  return $out
+}
+
+# After a removal: name the skills left behind without one they need
+function Write-Orphans([string[]]$names) {
+  foreach ($n in ($names | Sort-Object)) {
+    foreach ($gone in $Requires[$n]) {
+      if ($gone -and $names -notcontains $gone) {
+        Write-Host "  ! $n needs $gone, which isn't installed any more (.\install.ps1 -Add $n puts it back)"
+      }
+    }
+  }
+}
+
 # Turn divisions and agent names into agent index rows
 function Expand-Agents([string[]]$tokens) {
   $out = [System.Collections.Generic.List[object]]::new()
@@ -219,8 +245,13 @@ foreach ($dir in $skillDirs) {
     }
   }
 
+  if ($dropTokens.Count -and -not $wantTokens.Count -and -not $DryRun) { Write-Orphans $managed.ToArray() }
+
   if ($wantTokens.Count) {
-    foreach ($name in (Expand-Names $wantTokens)) {
+    $names = @(Expand-Names $wantTokens)
+    # A plain run also refreshes what was added earlier, as far as the library still has it
+    if ($defaultRun) { $names += @($managed | Where-Object { $ByName.ContainsKey($_) }) }
+    foreach ($name in (Add-Required $names)) {
       $row = $ByName[$name]
       $dest = Join-Path $dir $name
       if ((Test-Path $dest) -and -not $managed.Contains($name)) {

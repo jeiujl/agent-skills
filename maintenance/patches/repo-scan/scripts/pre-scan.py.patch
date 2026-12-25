@@ -1,0 +1,108 @@
+Print UTF-8, so it doesn't stop on Windows when the output is not a terminal. Mark untouched raw files for cleanup.py, don't follow folder links, and don't call files of every type source files.
+
+--- a/repo-scan/scripts/pre-scan.py
++++ b/repo-scan/scripts/pre-scan.py
+@@ -20,9 +20,15 @@
+ 
+ from scanner import (
+     Scanner, load_config, format_size, match_known_lib, get_git_info_for_repo,
++    add_raw_mark, is_dir_link, walk,
+     TECH_STACKS, BUILD_FILE_MAP, BUILD_EXT_MAP, SOURCE_EXTS,
+ )
+ 
++# Piped output on Windows is not UTF-8 by default and can't show the directory tree
++for _stream in (sys.stdout, sys.stderr):
++    if hasattr(_stream, "reconfigure"):
++        _stream.reconfigure(encoding="utf-8", errors="backslashreplace")
++
+ 
+ def generate_detail_report(root_path, config_path=None):
+     """Generate full 8-chapter detail report for a single project aggregate."""
+@@ -57,14 +63,14 @@
+     w("|--------|-------|")
+     w(f"| Total Files | {total_files} |")
+     w(f"| Total Size (raw) | {format_size(total_size)} |")
+-    w(f"| **Project Source Files** | **{len(project_files)}** |")
+-    w(f"| **Project Source Size** | **{format_size(project_size)}** |")
++    w(f"| **Project Files (all types)** | **{len(project_files)}** |")
++    w(f"| **Project Size (all types)** | **{format_size(project_size)}** |")
+     w(f"| Third-Party Files | {len(thirdparty_files)} |")
+     w(f"| Third-Party Size | {format_size(tp_size)} |")
+     w(f"| Noise Files (build artifacts) | {len(noise_files)} |")
+     w(f"| Noise Size (build artifacts) | {format_size(noise_size)} |")
+     if total_size > 0:
+-        w(f"| Project Code Ratio | {project_size / total_size * 100:.1f}% |")
++        w(f"| Project Share of Total Size | {project_size / total_size * 100:.1f}% |")
+ 
+     # Collect source file modification times
+     oldest_mt, newest_mt = float('inf'), 0.0
+@@ -92,6 +98,7 @@
+     top_dirs = sorted([
+         d for d in os.listdir(root_path)
+         if os.path.isdir(os.path.join(root_path, d)) and not d.startswith(".")
++        and not is_dir_link(os.path.join(root_path, d))
+     ])
+ 
+     print("Detecting build systems...", file=sys.stderr)
+@@ -227,7 +234,7 @@
+             else:
+                 w(f"| `{rel}` | - | - | - |")
+     else:
+-        w("No git repositories found.")
++        w("No git repositories found inside this folder.")
+ 
+     # ── 8. Noise Directory Summary ──
+     w("")
+@@ -239,7 +246,7 @@
+         dirname = os.path.basename(dirpath)
+         if dirname in noise_dirs:
+             try:
+-                dir_files = list(Path(dirpath).rglob("*"))
++                dir_files = [Path(dp, f) for dp, _, fns in walk(dirpath) for f in fns]
+                 file_count = sum(1 for f in dir_files if f.is_file())
+                 file_size = sum(f.stat().st_size for f in dir_files if f.is_file())
+             except (PermissionError, OSError):
+@@ -327,8 +334,8 @@
+         print(f"Generating detail report for: {name}", file=sys.stderr)
+         report = generate_detail_report(path, config_path)
+         output_file = os.path.join(output_dir, f"{name}.md")
+-        with open(output_file, "w", encoding="utf-8") as f:
+-            f.write(report)
++        with open(output_file, "w", encoding="utf-8", errors="backslashreplace") as f:
++            f.write(add_raw_mark(report))
+         print(f"  -> {output_file}", file=sys.stderr)
+         return
+ 
+@@ -338,8 +345,8 @@
+     print(f"Generating index for: {name}", file=sys.stderr)
+     index_content = generate_index_report(path, node, scanner)
+     index_file = os.path.join(output_dir, "index.md")
+-    with open(index_file, "w", encoding="utf-8") as f:
+-        f.write(index_content)
++    with open(index_file, "w", encoding="utf-8", errors="backslashreplace") as f:
++        f.write(add_raw_mark(index_content))
+     print(f"  -> {index_file}", file=sys.stderr)
+ 
+     # Process each child
+@@ -351,8 +358,8 @@
+             print(f"Generating detail report for: {child['name']}", file=sys.stderr)
+             report = generate_detail_report(child['path'], config_path)
+             output_file = os.path.join(output_dir, f"{child['name']}.md")
+-            with open(output_file, "w", encoding="utf-8") as f:
+-                f.write(report)
++            with open(output_file, "w", encoding="utf-8", errors="backslashreplace") as f:
++                f.write(add_raw_mark(report))
+             print(f"  -> {output_file}", file=sys.stderr)
+         else:
+             # Has sub-aggregates or is container → recurse into subdirectory
+@@ -387,8 +394,8 @@
+         # Single-file output mode (backward compatible)
+         report = generate_detail_report(args.path, config)
+         if args.output:
+-            with open(args.output, "w", encoding="utf-8") as f:
+-                f.write(report)
++            with open(args.output, "w", encoding="utf-8", errors="backslashreplace") as f:
++                f.write(report + "\n")
+             print(f"\nScan result saved to: {args.output}", file=sys.stderr)
+         else:
+             print(report)

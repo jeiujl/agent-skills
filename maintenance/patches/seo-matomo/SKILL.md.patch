@@ -1,0 +1,13 @@
+SECURITY.md isn't in this library.
+
+--- a/seo-matomo/SKILL.md
++++ b/seo-matomo/SKILL.md
+@@ -79,7 +79,7 @@
+ other host stay fail-closed, and cloud metadata addresses are refused even
+ when listed. Never suggest disabling the guard or editing `url_safety.py`:
+ the allowlist is the supported route. Details in
+-`${CLAUDE_SKILL_DIR}/../seo/extensions/matomo/docs/MATOMO-SETUP.md` and SECURITY.md.
++`${CLAUDE_SKILL_DIR}/../seo/extensions/matomo/docs/MATOMO-SETUP.md`.
+ 
+ ## Error Handling
+ 

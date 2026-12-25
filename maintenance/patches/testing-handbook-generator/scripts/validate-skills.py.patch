@@ -1,0 +1,13 @@
+Print UTF-8, so it doesn't stop on Windows when the output is not a terminal.
+
+--- a/testing-handbook-generator/scripts/validate-skills.py
++++ b/testing-handbook-generator/scripts/validate-skills.py
+@@ -608,6 +608,8 @@
+     Returns:
+         Exit code (0 for success, 1 for validation failures).
+     """
++    if hasattr(sys.stdout, "reconfigure"):
++        sys.stdout.reconfigure(encoding="utf-8")  # Windows can't print these symbols otherwise
+     parser = argparse.ArgumentParser(
+         description="Validate generated skills for testing-handbook-generator",
+         formatter_class=argparse.RawDescriptionHelpFormatter,

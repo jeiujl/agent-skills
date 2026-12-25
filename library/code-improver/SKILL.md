@@ -39,9 +39,9 @@ built-in and project workflows, so a marketplace-installed one may not answer to
 `code-improver:improve`. Try in order, first hit wins — the home directories come before
 `.` so an installed copy beats a checkout of this marketplace:
 
-1. `Bash: ls -d -- "${CLAUDE_PLUGIN_ROOT}/workflows/improve.js"`
-2. `Bash: ls -d -- "${CODEX_PLUGIN_ROOT}/workflows/improve.js"` (if that variable is set instead)
-3. `Bash: find ~/.claude ~/.codex . -maxdepth 7 -path '*/code-improver/workflows/improve.js' -print -quit 2>/dev/null`
+1. `Bash: (cd -- "${CLAUDE_SKILL_DIR}/../code-improver" && ls -d -- "$PWD/workflows/improve.js")` (`${CLAUDE_SKILL_DIR}` is the folder this SKILL.md is in)
+2. `Bash: ls -d -- "${CLAUDE_PLUGIN_ROOT}/workflows/improve.js"`
+3. `Bash: find ~/.claude ~/.agents ~/.codex . -maxdepth 7 -path '*/code-improver/workflows/improve.js' -print -quit 2>/dev/null`
 
 Use the path exactly as printed. Its plugin directory — the path with
 `/workflows/improve.js` removed — is `pluginRoot`. If all three come back empty, try

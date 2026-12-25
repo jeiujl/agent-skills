@@ -8,7 +8,7 @@ description: "Find and use the best specialist skill or agent from Jerry's agent
 Only a small core set of skills and agents is installed, to keep every session cheap. The full library stays on disk, and this skill picks from it when a task calls for it.
 
 **Library location:** `{{AGENT_SKILLS_ROOT}}`
-(If that folder doesn't exist, for example in a cloud session, say so and carry on with what's installed. The library is the private GitHub repo `jeiujl/agent-skills`.)
+(If that folder doesn't exist, for example in a cloud session, say so and carry on with what's installed. The library is the public GitHub repo https://github.com/jeiujl/agent-skills.)
 
 ## When to use it
 - The task needs specialist knowledge that no installed skill or agent covers well (check the installed ones first).
