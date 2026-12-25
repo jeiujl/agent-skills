@@ -258,18 +258,25 @@ fetch_remote() {
   # Check for SKILL.md, not just the folder: an interrupted download can leave an empty folder
   if [ ! -f "$cache/$path/SKILL.md" ]; then
     command -v git >/dev/null || { echo "  ! git is needed to install $repo skills" >&2; return 1; }
-    mkdir -p "$cache"
-    if [ ! -d "$cache/.git" ]; then
-      git -c gc.auto=0 -C "$cache" init -q
-      git -c gc.auto=0 -C "$cache" remote add origin "https://github.com/$repo"
-      git -c gc.auto=0 -C "$cache" fetch -q --depth 1 --filter=blob:none origin "$commit"
-    fi
-    if ! git -c gc.auto=0 -C "$cache" checkout -q FETCH_HEAD -- "$path" || [ ! -f "$cache/$path/SKILL.md" ]; then
-      # Start clean next time instead of reusing a half-finished download
+    local try opts=(-c gc.auto=0 -c maintenance.auto=false -c core.autocrlf=false -C "$cache")
+    for try in 1 2; do
+      if [ ! -d "$cache/.git" ]; then
+        mkdir -p "$cache"
+        git "${opts[@]}" init -q
+        git "${opts[@]}" remote add origin "https://github.com/$repo"
+        # Fetch the files too (a few MB). With --filter=blob:none, git fetched them during the
+        # checkout, and on Windows that failed with "unable to read sha1 file".
+        git "${opts[@]}" fetch -q --depth 1 origin "$commit" || true
+      fi
+      if git "${opts[@]}" checkout -q FETCH_HEAD -- "$path" && [ -f "$cache/$path/SKILL.md" ]; then
+        echo "$cache/$path"
+        return 0
+      fi
+      # Start clean instead of reusing a half-finished download
       rm -rf "$cache"
-      echo "  ! Could not download $path from $repo. Run the installer again to retry." >&2
-      return 1
-    fi
+    done
+    echo "  ! Could not download $path from $repo. Run the installer again to retry." >&2
+    return 1
   fi
   echo "$cache/$path"
 }

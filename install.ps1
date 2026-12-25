@@ -197,19 +197,22 @@ function Get-RemoteSkill($row) {
   # Check for SKILL.md, not just the folder: an interrupted download can leave an empty folder
   if (-not (Test-Path (Join-Path $source 'SKILL.md'))) {
     if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw "git is needed to install $($row.repo) skills" }
-    New-Item -ItemType Directory -Force -Path $cache | Out-Null
-    if (-not (Test-Path (Join-Path $cache '.git'))) {
-      git -c gc.auto=0 -C $cache init -q
-      git -c gc.auto=0 -C $cache remote add origin "https://github.com/$($row.repo)"
-      git -c gc.auto=0 -C $cache fetch -q --depth 1 --filter=blob:none origin $row.commit
-      if ($LASTEXITCODE -ne 0) { Remove-Item -Recurse -Force $cache; throw "Could not download $($row.name) from $($row.repo)" }
-    }
-    git -c gc.auto=0 -C $cache checkout -q FETCH_HEAD -- $row.path
-    if ($LASTEXITCODE -ne 0 -or -not (Test-Path (Join-Path $source 'SKILL.md'))) {
-      # Start clean next time instead of reusing a half-finished download
+    $opts = @('-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-c', 'core.autocrlf=false', '-C', $cache)
+    foreach ($try in 1, 2) {
+      if (-not (Test-Path (Join-Path $cache '.git'))) {
+        New-Item -ItemType Directory -Force -Path $cache | Out-Null
+        git @opts init -q
+        git @opts remote add origin "https://github.com/$($row.repo)"
+        # Fetch the files too (a few MB). With --filter=blob:none, git fetched them during the
+        # checkout, and on Windows that failed with "unable to read sha1 file".
+        git @opts fetch -q --depth 1 origin $row.commit
+      }
+      git @opts checkout -q FETCH_HEAD -- $row.path
+      if ($LASTEXITCODE -eq 0 -and (Test-Path (Join-Path $source 'SKILL.md'))) { return $source }
+      # Start clean instead of reusing a half-finished download
       Remove-Item -Recurse -Force $cache -ErrorAction SilentlyContinue
-      throw "Could not download $($row.name) from $($row.repo). Run the installer again to retry."
     }
+    throw "Could not download $($row.name) from $($row.repo). Run the installer again to retry."
   }
   return $source
 }
