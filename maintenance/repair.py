@@ -763,6 +763,17 @@ def ai_ads():
         'Write that data file first, as `skills/ads-report-pdf/SKILL.md` describes: without one there is no report.'))
 
 
+def folder_names():
+    """The folder skill sends people to another skill for its naming rules: that skill goes in as a reference."""
+    skill, guide = 'folder-structure-designer/SKILL.md', 'folder-structure-designer/references/filename-convention.md'
+    copy(src('mohitagw15856_pm-claude-skills', 'skills', 'filename-convention', 'SKILL.md'), lib(guide))
+    promo = '\n\nRun this skill in your browser: https://mohitagw15856.github.io/pm-claude-skills/skill/%s.html\n'
+    sub(skill, ('(../filename-convention/SKILL.md)', '(references/filename-convention.md)'),
+        ('- "Our files are chaos."' + promo % 'folder-structure-designer', '- "Our files are chaos."\n'))
+    sub(guide, ('(../folder-structure-designer/SKILL.md)', '(../SKILL.md)'),
+        ('- "Fix the v2-final-FINAL problem."' + promo % 'filename-convention', '- "Fix the v2-final-FINAL problem."\n'))
+
+
 # ---------------------------------------------------------------- corrections, one patch per file
 
 def patches():
@@ -782,7 +793,7 @@ def patches():
             problems.append(f'{name}: the patch does not fit any more: ' + git('--check').stderr.strip()[:200])
 
 
-GROUPS = [claude_seo, claude_ads, trail_of_bits, addyosmani, anatomy, uupm, stitch, link_building, cavecrew, antislop, n8n, ecc, repo_scan, windows, ai_ads, patches]
+GROUPS = [claude_seo, claude_ads, trail_of_bits, addyosmani, anatomy, uupm, stitch, link_building, cavecrew, antislop, n8n, ecc, repo_scan, windows, ai_ads, folder_names, patches]
 
 
 def main():

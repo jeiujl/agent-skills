@@ -173,6 +173,7 @@ false-flag-humanizer	library	writing	jeiujl (supplied)		library/false-flag-human
 find-animation-opportunities	library	motion	emilkowalski/skills	2d228630ba1446365f614a108cb8252f1feda202	skills/find-animation-opportunities
 find-skills	library	agents	vercel-labs/skills	a80e4c9d12d607631249d4d7d059f835d4b2f13a	skills/find-skills
 finishing-a-development-branch	library	workflow	obra/superpowers	2ce8aa15d05bd57213e6f746f953aafb7ded7a8b	skills/finishing-a-development-branch
+folder-structure-designer	library	workflow	mohitagw15856/pm-claude-skills	8e4c830eec2b106b50e32b7caeed43837dafa32b	skills/folder-structure-designer
 follow-up	library	sales	Jakeschincariol/closer-skill	0b0107690e202010710a59eb7d0b47d331255e59	follow-up
 forecaster	library	sales	Jakeschincariol/closer-skill	0b0107690e202010710a59eb7d0b47d331255e59	forecaster
 free-tools	library	marketing	coreyhaines31/marketingskills	e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b	skills/free-tools
@@ -242,6 +243,7 @@ html-weekly-update	library	html	nexu-io/html-anything	975fb3bcb98f1777781fb4c738
 html-wireframe-sketch	library	html	nexu-io/html-anything	975fb3bcb98f1777781fb4c738902d36e32c8c46	next/src/lib/templates/skills/wireframe-sketch
 humanizer	library	writing	blader/humanizer		library/humanizer
 iannuttall-seo	library	seo	iannuttall/seo	69a8ea2f86909a4054ba7bc72eadd9fe86053407	skills/seo
+icm-architect	library	workflow	RinDig/icm-architect	8bc2f5610d3843b3ffa31a142effe6b6337fef3c	.
 idea-refine	library	workflow	addyosmani/agent-skills	aeac41d4d005999432bb7312f7ff06383a91d59d	skills/idea-refine
 image	library	marketing	coreyhaines31/marketingskills	e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b	skills/image
 image-to-ui	library	design	uizze/uizze	40b0ee439ba88aecb65d68bcb379da0e716b899e	skills/image-to-ui

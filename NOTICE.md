@@ -13,6 +13,7 @@ The skills in `library/` are copied from the projects below. They are unchanged 
 | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | MIT | 1 |
 | [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) | MIT | 1 |
 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | MIT | 1 |
+| [RinDig/icm-architect](https://github.com/RinDig/icm-architect) | MIT | 1 |
 | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT | 25 |
 | [affaan-m/ecc](https://github.com/affaan-m/ecc) | MIT | 70 |
 | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | 14 |
@@ -33,6 +34,7 @@ The skills in `library/` are copied from the projects below. They are unchanged 
 | [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill) | MIT | 1 |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | 38 |
 | [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) | MIT | 6 |
+| [mohitagw15856/pm-claude-skills](https://github.com/mohitagw15856/pm-claude-skills) | MIT | 1 |
 | [morluto/rea](https://github.com/morluto/rea) | MIT | 1 |
 | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | MIT | 1 |
 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | 7 |
@@ -81,6 +83,8 @@ Mistakes in the files themselves were corrected too. `maintenance/patches/` has 
 - **Jakeschincariol/closer-skill** (MIT): `contract-writer` also finds Chrome and Edge on Windows, and says so when no PDF was made. It and `proposal-writer` keep the earlier file when the same company gets a second deal; the shared `pipeline/deals.py` picks the name (all three patched).
 - **haibindev/repo-scan** (MIT, commit `2742664ebcad1450c208eda0ae45d3c17fad5dd8`): replaces ecc's pointer to it. `SKILL.md` is a new English introduction written for this library; the original (Chinese) instructions are in `workflow.md`. Patched: seven scripts, the three page templates, two instruction files and the list of folders to skip.
 - **miqdadbadjuber/anti-slop** (MIT): a note in `antislop` says where its five parts are, and each part says where the core is.
+- **mohitagw15856/pm-claude-skills** (MIT, added 2026-12-25): `folder-structure-designer` sends people to that project's `filename-convention` skill, so that skill was added as `references/filename-convention.md`. The links between the two were changed to match, and the closing line that advertises a web version was left out of both.
+- **RinDig/icm-architect** (MIT, added 2026-12-25): `SKILL.md`, `references/`, `assets/` and `scripts/` are copied; the project's README is not. Patched: the page `viz.py` makes no longer runs HTML that is inside a note.
 
 ## Agents
 

@@ -2464,6 +2464,20 @@
   "core": false
  },
  {
+  "name": "folder-structure-designer",
+  "kind": "library",
+  "category": "workflow",
+  "source": "mohitagw15856/pm-claude-skills",
+  "license": "MIT",
+  "commit": "8e4c830eec2b106b50e32b7caeed43837dafa32b",
+  "path": "skills/folder-structure-designer",
+  "original": "folder-structure-designer",
+  "desc": "Design a shallow folder structure people actually file into: a one-sentence rule for each folder, an inbox for the undecided, file naming rules and a gentle plan for the old mess.",
+  "needs": "",
+  "scripts": false,
+  "core": false
+ },
+ {
   "name": "follow-up",
   "kind": "library",
   "category": "sales",
@@ -3427,6 +3441,20 @@
   "desc": "Free Google Search Console MCP server and CLI for AI agents.",
   "needs": "Node; `npx seo login` for your Search Console data",
   "scripts": false,
+  "core": false
+ },
+ {
+  "name": "icm-architect",
+  "kind": "library",
+  "category": "workflow",
+  "source": "RinDig/icm-architect",
+  "license": "MIT",
+  "commit": "8bc2f5610d3843b3ffa31a142effe6b6337fef3c",
+  "path": ".",
+  "original": "icm-architect",
+  "desc": "Turn a process, a body of knowledge or a messy folder into a workspace an AI agent can run: numbered steps, one clear job per folder, and a check after each step.",
+  "needs": "Python 3 (optional, for its checking scripts)",
+  "scripts": true,
   "core": false
  },
  {

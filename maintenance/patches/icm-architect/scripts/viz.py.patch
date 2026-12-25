@@ -1,0 +1,27 @@
+HTML inside a note ran as code in the page, and so did javascript: links. Notes can hold text from transcripts and web pages.
+
+--- a/icm-architect/scripts/viz.py
++++ b/icm-architect/scripts/viz.py
+@@ -520,7 +520,10 @@ window.BUNDLE = __DATA__;
+     }
+ 
+     const body = bundle.bodies[conceptId] || "";
+-    const html = marked.parse(body, { breaks: false, gfm: true });
++    // Notes can hold text from outside sources: show HTML in them as text instead of running it
++    const renderer = new marked.Renderer();
++    renderer.html = (raw) => raw.replace(/&/g, "&amp;").replace(/</g, "&lt;");
++    const html = marked.parse(body, { breaks: false, gfm: true, renderer });
+     const bodyEl = document.getElementById("detail-body");
+     bodyEl.innerHTML = html;
+     rewriteInternalLinks(bodyEl);
+@@ -567,6 +570,10 @@ window.BUNDLE = __DATA__;
+           return;
+         }
+       }
++      if (!/^(https?:|mailto:|[^:]*$)/i.test(href)) {  // javascript: and the like
++        a.removeAttribute("href");
++        return;
++      }
+       a.className = "external";
+       a.setAttribute("target", "_blank");
+       a.setAttribute("rel", "noopener");

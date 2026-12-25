@@ -29,6 +29,7 @@ email-ops	a Gmail connector
 github-ops	GitHub CLI (gh), signed in
 google-workspace-ops	a Google Drive connector
 iannuttall-seo	Node; `npx seo login` for your Search Console data
+icm-architect	Python 3 (optional, for its checking scripts)
 image	a key for one image service, or an image connector
 lead-intelligence	APOLLO_API_KEY, EXA_API_KEY; X developer keys for the X part
 modern-python	uv

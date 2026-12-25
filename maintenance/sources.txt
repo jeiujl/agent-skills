@@ -41,3 +41,5 @@ wheresryan22/anatomy
 zarazhangrui/frontend-slides
 haibindev/repo-scan
 zubair-trabzada/ai-ads-claude
+mohitagw15856/pm-claude-skills
+RinDig/icm-architect

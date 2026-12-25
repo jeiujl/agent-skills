@@ -1,8 +1,8 @@
 # Agent skills
 
-A library of **546 agent skills** and **306 agents** for **Claude Code** and **Codex**. The skills come from 51 open-source projects plus a few added by hand, and focus on design and UI/UX, animation, token savers, and coding workflow, plus marketing, sales, SEO, automation and security. The agents are [The Agency](https://github.com/msitarzewski/agency-agents) (specialist personas from frontend developer to brand strategist) plus the ads workers from [claude-ads](https://github.com/AgriciDaniel/claude-ads).
+A library of **548 agent skills** and **306 agents** for **Claude Code** and **Codex**. The skills come from 53 open-source projects plus a few added by hand, and focus on design and UI/UX, animation, token savers, and coding workflow, plus marketing, sales, SEO, automation and security. The agents are [The Agency](https://github.com/msitarzewski/agency-agents) (specialist personas from frontend developer to brand strategist) plus the ads workers from [claude-ads](https://github.com/AgriciDaniel/claude-ads).
 
-- **519** skills are copied in `library/`. **27** more are downloaded from their own repo when you install them, because their licence doesn't allow copying them here.
+- **521** skills are copied in `library/`. **27** more are downloaded from their own repo when you install them, because their licence doesn't allow copying them here.
 - **67** of the best are the **core set** (`profiles/core.txt`), installed by default. The rest wait in the library until you add them.
 - **306 agents** in `agents/`. The **23** best are installed by default (`profiles/agents-core.txt`); the rest stay in the repo (see [Agents](#agents)).
 - **`library-router`** (a core skill) searches the whole library when a task needs a specialist, and reads only the 1-3 skills or agents that fit. So nothing is ever removed, and you only pay for what a task uses.
@@ -60,7 +60,7 @@ Some skills use files from another one: the SEO skills share the tools in `seo`,
 
 ## Why only 67 skills and 23 agents are active
 
-Every installed skill's and agent's name and description is loaded into every session, so all 546 skills and 306 agents would cost tens of thousands of tokens each time. They'd also make it harder for Claude to pick the right one. So only the best are installed, and everything else stays in the repo:
+Every installed skill's and agent's name and description is loaded into every session, so all 548 skills and 306 agents would cost tens of thousands of tokens each time. They'd also make it harder for Claude to pick the right one. So only the best are installed, and everything else stays in the repo:
 
 - **`library-router`** finds the right specialist on demand. When a task needs one (a Meta ads audit, programmatic SEO, a niche framework), it searches `catalog.json` and `agents/index.tsv`, then reads only the 1-3 that fit. It tells you which one it used, and suggests installing it if you keep needing it.
 - **Add a category** when a project needs it for a while, such as `-Add seo` for an SEO job.

@@ -1,6 +1,6 @@
 # Catalog
 
-519 skills in `library/`, plus 27 installed from their source repo. **67** are in the core set (★), installed by default. The 306 agents are listed [at the end](#agents); 23 of them are installed by default. The core skill `library-router` picks anything else from this catalog when a task needs it.
+521 skills in `library/`, plus 27 installed from their source repo. **67** are in the core set (★), installed by default. The 306 agents are listed [at the end](#agents); 23 of them are installed by default. The core skill `library-router` picks anything else from this catalog when a task needs it.
 
 Install any of them by name or by category, e.g. `./install.sh --add gsap-timeline` or `./install.sh --add motion` (Windows: `.\install.ps1 -Add motion`).
 
@@ -240,7 +240,7 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `ultracave` | Caveman at maximum compression: fragments, one word when one word is enough, each fact once. | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) |  |
 | `verify-and-stop` | Prove existing work meets acceptance conditions without expanding scope. | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) |  |
 
-## Workflow & planning (`workflow`, 52)
+## Workflow & planning (`workflow`, 54)
 
 | Skill | What it does | Source | Needs |
 |---|---|---|---|
@@ -262,12 +262,14 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `doubt-driven-development` | Subjects every non-trivial decision to a fresh-context adversarial review before it stands. | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) |  |
 | `error-handling` | Patterns for robust error handling across TypeScript, Python, and Go. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
 | `finishing-a-development-branch` | Use when implementation is complete, all tests pass, and you need to decide how to integrate the work | [obra/superpowers](https://github.com/obra/superpowers) |  |
+| `folder-structure-designer` | Design a shallow folder structure people actually file into: a one-sentence rule for each folder, an inbox for the undecided, file naming rules and a gentle plan for the old mess. | [mohitagw15856/pm-claude-skills](https://github.com/mohitagw15856/pm-claude-skills) |  |
 | `git-guardrails-claude-code` | Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. | [mattpocock/skills](https://github.com/mattpocock/skills) |  |
 | `git-workflow` | Git workflow patterns including branching strategies, commit conventions, keeping history clean and readable, tidying local commits before merging, merge vs rebase, conflict resolu | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
 | `git-workflow-and-versioning` | Structures git workflow practices. | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) |  |
 | `github-ops` | GitHub repository operations, automation, and management. | [affaan-m/ecc](https://github.com/affaan-m/ecc) | GitHub CLI (gh), signed in |
 | `google-workspace-ops` | Operate across Google Drive, Docs, Sheets, and Slides as one workflow surface for plans, trackers, decks, and shared documents. | [affaan-m/ecc](https://github.com/affaan-m/ecc) | a Google Drive connector |
 | `grilling` | Grill the user relentlessly about a plan, decision, or idea. | [mattpocock/skills](https://github.com/mattpocock/skills) |  |
+| `icm-architect` | Turn a process, a body of knowledge or a messy folder into a workspace an AI agent can run: numbered steps, one clear job per folder, and a check after each step. | [RinDig/icm-architect](https://github.com/RinDig/icm-architect) | Python 3 (optional, for its checking scripts) |
 | `idea-refine` | Refines raw ideas into sharp, actionable concepts through structured divergent and convergent thinking. | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) |  |
 | `implement` | Implement a piece of work based on a spec or set of tickets. | [mattpocock/skills](https://github.com/mattpocock/skills) |  |
 | `implement-spec` | Implement the result of /to-spec and /to-tickets in code. | [mattpocock/skills](https://github.com/mattpocock/skills) |  |

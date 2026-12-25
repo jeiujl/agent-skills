@@ -31,3 +31,4 @@ doubt-driven-development/references/orchestration-patterns.md	agents/*.md	descri
 marketing-plan/references/idea-cross-reference.md	skills/marketing-ideas/SKILL.md	names a source in the original project
 vercel-react-best-practices/AGENTS.md	./*.md	links that are broken in the original; the files are in rules/
 vercel-react-view-transitions/AGENTS.md	*.md	links that are broken in the original; the files are in references/
+icm-architect/assets/templates/entry.md	setup/questionnaire.md	a file in the workspace the template is for

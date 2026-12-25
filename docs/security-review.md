@@ -56,6 +56,7 @@ Most skills are just instructions. These also ship scripts that Claude may run w
 | `git-guardrails-claude-code` | 1 | none |  |
 | `github-triage` | 1 | none |  |
 | `hallmark` | 10 | upload.wikimedia.org, github.com, api.together.xyz | optional TOGETHER_API_KEY for images |
+| `icm-architect` | 4 | none (the page `viz.py` makes loads cytoscape and marked from cdn.jsdelivr.net) | Python 3 (optional, for its checking scripts) |
 | `idea-refine` | 1 | none |  |
 | `impeccable` | 7 | local only |  |
 | `last30days` | 131 | github.com, api.github.com, www.youtube.com, www.reddit.com, x.ai, x.com | Python 3; optional keys for more sources |
@@ -144,6 +145,12 @@ Upstream also ships an agent skill (`agent-skill/Scrapling-Skill`); it was read 
 ## God's Eye View addition
 
 `library/gods-eye-view` was written for this library: Markdown only, no scripts, binaries or credentials. On request it clones [bilawalsidhu/gods-eye-view](https://github.com/bilawalsidhu/gods-eye-view) at commit `6d4230ff04d8e0c28d47a152dcdbf09d16268f84` (MIT) and adds its stdio MCP server to Claude Code or Codex. That commit was read before adding: `package.json` has no install hooks and 18 runtime dependencies; the dev server binds to `localhost` with restricted allowed hosts; `/mcp` answers only direct local requests; server-side keys never reach the browser; optional OpenAI voice can reuse a local Codex sign-in (opt-in). The app reads public feeds and can spend the user's own API keys. This is a read of the source and its SECURITY.md, not a full audit of its npm dependencies. The skill forbids using it to follow or identify people, keeps it on localhost, and never asks for keys in chat. See [setup](../tools/SETUP.md#gods-eye-view-live-3d-world-globe-for-your-agents).
+
+## Folder skills (added 2026-12-25)
+
+Both were read in full and run through the same scan as the rest of the library, with no flags and no hidden characters.
+- **`folder-structure-designer`** (mohitagw15856/pm-claude-skills, commit `8e4c830`): instructions only, with one reference file. Only this skill and the naming guide it links to were read, not the rest of that project.
+- **`icm-architect`** (RinDig/icm-architect, commit `8bc2f56`): instructions, templates and four Python scripts that use only the standard library and make no network calls. `index.py` writes an `_index.md` in the folders you name, `links.py` and `viz.py` write the graph and page you ask for, and `quotes.py` only reads. The page from `viz.py` loads two pinned libraries (cytoscape and marked) from cdn.jsdelivr.net when you open it. It holds the full text of your notes, so treat it as you would the notes. As published it also ran any HTML found inside a note; here that HTML is shown as text.
 
 ## Before you trust a new skill
 

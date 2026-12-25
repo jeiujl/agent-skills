@@ -27,6 +27,8 @@ The 11 `sales` skills (`contract-writer`, `follow-up`, `forecaster`, `pipeline`,
 
 `gods-eye-view` was written by hand for this library (Markdown only) and points at [bilawalsidhu/gods-eye-view](https://github.com/bilawalsidhu/gods-eye-view) commit `6d4230ff04d8e0c28d47a152dcdbf09d16268f84`. Keep it and its rows in `index.tsv`, `catalog.json`, `CATALOG.md` and `NOTICE.md` after a rebuild. To move to a newer God's Eye View, read the new commit (install hooks, scripts, network binding, MCP endpoint) and update the commit in the skill, `tools/SETUP.md`, `docs/security-review.md`, `index.tsv`, `catalog.json` and `NOTICE.md`.
 
+`folder-structure-designer` and `icm-architect` were added by hand on 2026-12-25, from [mohitagw15856/pm-claude-skills](https://github.com/mohitagw15856/pm-claude-skills) (one skill of that project's many) and [RinDig/icm-architect](https://github.com/RinDig/icm-architect) (the project is the skill: copy `SKILL.md`, `references/`, `assets/` and `scripts/`), at the commits in `index.tsv`. `build.py` doesn't pick them up, so copy them back after a rebuild with their rows in `index.tsv`, `catalog.json` and `CATALOG.md`, then run `repair.py`.
+
 ## Repairs, links and lists
 
 `build.py` copies each skill's own folder and nothing else, so skills that lean on files elsewhere in their project arrive broken. Three scripts deal with that. Run them after a rebuild, and after adding or editing a skill:
