@@ -14,6 +14,8 @@ argument-hint: "[listen | card <objection> | review]"
 
 # sales-coach
 
+**Needs:** Reviewing a pasted transcript works anywhere. Live coaching needs Google Meet in Chrome on the PC, captions on, and Claude in Chrome.
+
 The coach sits beside the user on a live call, reads the captions as they appear, and answers one
 question the whole time: what do I say next? It never speaks on the call. It only shows the user a card.
 

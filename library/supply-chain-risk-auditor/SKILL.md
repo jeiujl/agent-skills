@@ -6,6 +6,8 @@ allowed-tools: Read Write Bash Glob Grep
 
 # Supply Chain Risk Auditor
 
+**Needs:** uv. Signing in to `gh` avoids a low hourly GitHub limit.
+
 Generates a supply-chain risk report for a project's direct dependencies (npm, PyPI,
 Go), plus an advisory sweep of everything its lockfile resolves. Two deterministic
 scripts do the measuring; your job is the judgment they refuse to automate.
@@ -42,8 +44,8 @@ The scripts enforce two rules worth knowing before you read their output:
    asked otherwise:
 
    ```sh
-   uv run {baseDir}/scripts/collect.py <project-dir> --json <out-dir>/findings.json
-   uv run {baseDir}/scripts/render.py <out-dir>/findings.json --out <out-dir>/report.md
+   uv run "${CLAUDE_SKILL_DIR}"/scripts/collect.py <project-dir> --json <out-dir>/findings.json
+   uv run "${CLAUDE_SKILL_DIR}"/scripts/render.py <out-dir>/findings.json --out <out-dir>/report.md
    ```
 
    Expect a few minutes for ~50 dependencies — several HTTP requests per dependency,

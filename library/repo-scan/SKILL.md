@@ -8,6 +8,8 @@ metadata:
 
 # repo-scan
 
+**Needs:** Python 3. On Windows, Git Bash is the reliable shell for its scripts.
+
 A Python script does the counting; you read a few files per module and make the judgement calls. It needs Python 3.7 or newer and nothing else; with git installed it also reports commit activity.
 
 The full method is in [workflow.md](workflow.md), written in Chinese by its author. Read it before you start and follow it. This page is the short version in English. **Write the report in the user's language**, whatever language the method is in.

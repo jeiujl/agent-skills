@@ -5,6 +5,8 @@ description: Creates devcontainers with Claude Code, language-specific tooling (
 
 # Devcontainer Setup Skill
 
+**Needs:** Writing the files needs nothing extra. Running them needs Docker Desktop and VS Code or the devcontainer CLI.
+
 Creates a pre-configured devcontainer with Claude Code and language-specific tooling.
 
 ## When to Use

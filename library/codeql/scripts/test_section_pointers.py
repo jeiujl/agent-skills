@@ -32,7 +32,8 @@ WORKFLOW_JS = PLUGIN_ROOT / "workflows" / "codeql-build.js"
 # a template literal, `$SKILL_DIR/references/x.md` in the one prompt that runs before it is
 # known. Both spellings mean this directory.
 RUNTIME_ROOT_VAR = "SKILL_DIR"
-RUNTIME_PREFIX = re.compile(r"^\$\{?" + RUNTIME_ROOT_VAR + r"\}?/")
+# Claude Code fills in CLAUDE_SKILL_DIR. SKILL_DIR is the older plugin spelling.
+RUNTIME_PREFIX = re.compile(r"^\$\{?(?:CLAUDE_)?" + RUNTIME_ROOT_VAR + r"\}?/")
 
 HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*$", re.MULTILINE)
 # [label](path.md#anchor) — only links carrying an anchor.
@@ -81,7 +82,7 @@ def _resolve(target: str, source_file: Path, constants: dict[str, str]) -> Path 
     # Rewriting it onto this checkout keeps it checkable; without this it reads as an
     # unresolvable string and every pointer in the workflow is skipped in silence.
     resolved = RUNTIME_PREFIX.sub(f"{SKILL_ROOT}/", resolved)
-    if "${" in resolved or "{baseDir}" in resolved:
+    if "${" in resolved:
         return None
     candidates = [Path(resolved), PLUGIN_ROOT.parent.parent / resolved]
     if not resolved.startswith("/"):

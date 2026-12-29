@@ -15,9 +15,11 @@ allowed-tools: Bash Read Write Edit Glob Grep AskUserQuestion TaskCreate TaskLis
 
 # CodeQL Analysis
 
+**Needs:** the CodeQL CLI, jq, and uv on PATH. On Windows, install CodeQL and put `codeql` on PATH before scanning.
+
 Supported languages: Python, JavaScript/TypeScript, Go, Java/Kotlin, C/C++, C#, Ruby, Swift.
 
-**Skill resources:** Reference files and templates are located at `{baseDir}/references/` and `{baseDir}/workflows/`.
+**Skill resources:** Reference files and templates are located at `${CLAUDE_SKILL_DIR}/references/` and `${CLAUDE_SKILL_DIR}/workflows/`.
 
 ## Essential Principles
 
@@ -27,7 +29,7 @@ Supported languages: Python, JavaScript/TypeScript, Go, Java/Kotlin, C/C++, C#, 
 
 3. **Explicit suite references prevent silent query dropping.** Never pass pack names to `codeql database analyze` — each pack's `defaultSuiteFile` applies hidden filters that can produce zero results. Always generate a `.qls`.
 
-4. **Zero findings needs investigation, not celebration.** It can mean poor extraction, missing models, the wrong packs, or suite filtering. Run `{baseDir}/scripts/check_db_quality.py` after the build, confirm `{baseDir}/scripts/verify_query_suite.py` exited zero for the suite in use — the generation scripts run it, so invoke it by hand only for a reused or hand-edited suite — and say in the report that both passed.
+4. **Zero findings needs investigation, not celebration.** It can mean poor extraction, missing models, the wrong packs, or suite filtering. Run `${CLAUDE_SKILL_DIR}/scripts/check_db_quality.py` after the build, confirm `${CLAUDE_SKILL_DIR}/scripts/verify_query_suite.py` exited zero for the suite in use — the generation scripts run it, so invoke it by hand only for a reused or hand-edited suite — and say in the report that both passed.
 
 5. **macOS Apple Silicon requires workarounds for compiled languages.** Exit code 137 is an `arm64e`/`arm64` mismatch, not a build failure. Try Homebrew arm64 tools or Rosetta before falling back to `build-mode=none`.
 
@@ -104,7 +106,7 @@ by the next call, and the run concludes there is no database:
 # Command substitution, not `done < <(...)`: a process substitution discards the script's
 # exit status, so "codeql is not on this shell's PATH" (exit 2) would arrive as an empty
 # list and route to "build a new database" with three good ones sitting on disk.
-if ! DB_LIST=$("{baseDir}/scripts/find_databases.sh" "${OUTPUT_DIR:-.}" .); then
+if ! DB_LIST=$("${CLAUDE_SKILL_DIR}/scripts/find_databases.sh" "${OUTPUT_DIR:-.}" .); then
   echo "ERROR: database discovery failed — see the message above" >&2
   exit 1
 fi
@@ -284,9 +286,9 @@ A complete CodeQL analysis run should satisfy:
 
 - [ ] Output directory resolved (user-specified or auto-incremented default)
 - [ ] All generated files stored inside `$OUTPUT_DIR`
-- [ ] Database built (discovered via `codeql-database.yml` marker) and `{baseDir}/scripts/check_db_quality.py` exited zero
+- [ ] Database built (discovered via `codeql-database.yml` marker) and `${CLAUDE_SKILL_DIR}/scripts/check_db_quality.py` exited zero
 - [ ] Data extensions evaluated — either created in `$OUTPUT_DIR/extensions/` or explicitly skipped with justification
-- [ ] Analysis run with explicit suite reference (not default pack suite), and `{baseDir}/scripts/verify_query_suite.py` exited zero for it
+- [ ] Analysis run with explicit suite reference (not default pack suite), and `${CLAUDE_SKILL_DIR}/scripts/verify_query_suite.py` exited zero for it
 - [ ] All installed query packs (official + Trail of Bits + Community) used or explicitly excluded
 - [ ] Selected query packs logged to `$OUTPUT_DIR/rulesets.txt`
 - [ ] Unfiltered results preserved in `$OUTPUT_DIR/raw/results.sarif`

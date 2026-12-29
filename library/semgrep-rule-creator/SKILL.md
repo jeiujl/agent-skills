@@ -6,6 +6,8 @@ allowed-tools: Bash Read Write Edit Glob Grep WebFetch
 
 # Semgrep Rule Creator
 
+**Needs:** the Semgrep CLI to test the rules this skill writes.
+
 Create production-quality Semgrep rules with proper testing and validation.
 
 ## When to Use
@@ -134,8 +136,8 @@ Run tests (from rule directory): `semgrep --test --config <rule-id>.yaml <rule-i
 
 ## Quick Reference
 
-- For commands, pattern operators, and taint mode syntax, see [quick-reference.md]({baseDir}/references/quick-reference.md).
-- For detailed workflow and examples, you MUST see [workflow.md]({baseDir}/references/workflow.md)
+- For commands, pattern operators, and taint mode syntax, see [quick-reference.md](${CLAUDE_SKILL_DIR}/references/quick-reference.md).
+- For detailed workflow and examples, you MUST see [workflow.md](${CLAUDE_SKILL_DIR}/references/workflow.md)
 
 ## Workflow
 

@@ -18,6 +18,8 @@ metadata:
 
 # Scrapling
 
+**Needs:** Python 3.10+ and `scrapling[fetchers]==0.5.2` in its own virtual environment. See Install below. Public pages only.
+
 [Scrapling](https://github.com/D4Vinci/Scrapling) is a Python scraping library by Karim Shoair (BSD-3-Clause). This skill pins release **0.5.2** (commit `e00416f065f4793e2f2f01a48b2c8787560fbdda`), the version this library reviewed. Before acting, say "using the scrapling skill".
 
 ## Rules (always)

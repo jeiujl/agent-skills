@@ -7,6 +7,8 @@ allowed-tools: Bash Glob Read TaskOutput TaskStop Workflow
 
 # Skill Improver
 
+**Needs:** Claude Code with the Workflow tool, the `code-improver` skill installed next to this one, and the `plugin-dev` plugin from `claude-plugins-official` (it provides the `plugin-dev:skill-reviewer` agent). If any of those is missing, stop and say which one.
+
 Improve a Claude Code skill by running `/code-improver:improve` — a dynamic workflow
 that loops a reviewer and a fixer subagent until a review reports zero critical/major
 findings, then strips its own residue. This entry point wires the loop to the

@@ -5,6 +5,8 @@ description: "Use when building, editing, validating, testing, or debugging an n
 
 # Using the n8n-mcp Skills
 
+**Needs:** the n8n-mcp server (`npx n8n-mcp`). Changing the user's workflows also needs N8N_API_URL and N8N_API_KEY.
+
 This is a **router**, not a reference. It tells you which skill owns the rules for what
 you're about to do. The skill bodies hold the actual guidance — invoke them with the
 Skill tool. When in doubt, load more skills rather than fewer.

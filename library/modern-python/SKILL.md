@@ -5,6 +5,8 @@ description: Configures Python projects with modern tooling (uv, ruff, ty). Use 
 
 # Modern Python
 
+**Needs:** uv.
+
 Guide for modern Python tooling and best practices, based on [trailofbits/cookiecutter-python](https://github.com/trailofbits/cookiecutter-python).
 
 ## When to Use This Skill

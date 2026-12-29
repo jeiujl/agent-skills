@@ -93,7 +93,7 @@ set -euo pipefail
 SUITE_FILE="$OUTPUT_DIR/raw/important-only.qls"
 CODEQL_LANG="${CODEQL_LANG:-}" OUTPUT_DIR="${OUTPUT_DIR:-}" \
   INSTALLED_THIRD_PARTY_PACKS="${INSTALLED_THIRD_PARTY_PACKS:-}" \
-  {baseDir}/scripts/generate_suite.sh important-only
+  ${CLAUDE_SKILL_DIR}/scripts/generate_suite.sh important-only
 ```
 
 `codeql database analyze` accepts a suite that resolves to zero queries. It writes an empty

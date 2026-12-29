@@ -53,7 +53,7 @@ set -euo pipefail
 SUITE_FILE="$OUTPUT_DIR/raw/run-all.qls"
 CODEQL_LANG="${CODEQL_LANG:-}" OUTPUT_DIR="${OUTPUT_DIR:-}" \
   INSTALLED_THIRD_PARTY_PACKS="${INSTALLED_THIRD_PARTY_PACKS:-}" \
-  {baseDir}/scripts/generate_suite.sh run-all
+  ${CLAUDE_SKILL_DIR}/scripts/generate_suite.sh run-all
 ```
 
 Run-all imports whole upstream suites. A typo in `$CODEQL_LANG` gives a suite that resolves

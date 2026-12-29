@@ -7,6 +7,8 @@ allowed-tools: Bash Glob Read TaskOutput TaskStop Workflow
 
 # PR Improver
 
+**Needs:** Claude Code with the Workflow tool, the `code-improver` skill installed next to this one, and a PR-review skill. The default reviewer is `pr-review-toolkit:review-pr` from the pr-review-toolkit plugin. If that plugin or the Workflow tool is missing, stop and say which one.
+
 Improve the current branch by running `/code-improver:improve` — a dynamic workflow that
 loops a PR reviewer and a fixer subagent over the branch's changes until a review
 reports zero critical/major findings. The loop, its ledger, and its guards live in the

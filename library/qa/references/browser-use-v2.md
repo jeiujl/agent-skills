@@ -24,7 +24,7 @@ back to the Claude subagent to avoid credits.
 ## Key resolution — via browser-harness (it stores the key)
 
 The v2 API authenticates with `BROWSER_USE_API_KEY` — the same key `methodology.md` step 0 resolves
-(browser-harness's `.env`, the process env, or self-signup). The cleanest way to use
+(browser-harness's `.env` or the process env). The user supplies the key. The cleanest way to use
 *browser-harness's stored key* is to run the calls **inside a `browser-harness` heredoc**, where
 the key is already loaded into `os.environ` — no separate plumbing, no re-exporting. (Plain `curl`
 with `$BROWSER_USE_API_KEY` also works if it's exported. The v2 task itself runs on a Browser Use

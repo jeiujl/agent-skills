@@ -5,6 +5,8 @@ description: "Health-check and clean up the user's central brain (Obsidian vault
 
 # Clean up the brain
 
+**Needs:** the same CentralBrain setup as `brain-save`, plus Python.
+
 ## Find the vault
 Use the first one that exists:
 1. The `CENTRALBRAIN_DIR` environment variable.

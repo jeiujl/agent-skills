@@ -7,6 +7,8 @@ metadata:
 
 # Social Publisher (SocialClaw)
 
+**Needs:** a SocialClaw account, SC_API_KEY, and each social account connected there.
+
 Connects Claude Code to [SocialClaw](https://getsocialclaw.com) for agent-driven social media publishing across 13 platforms through a single workspace API key.
 
 ## When to Activate

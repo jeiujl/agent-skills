@@ -7,6 +7,8 @@ metadata:
 
 # Security Scan Skill
 
+**Needs:** Node.js. `npx` fetches the scanner. The `--opus` option also needs a paid Anthropic key.
+
 Audit your Claude Code configuration for security issues using [AgentShield](https://github.com/affaan-m/agentshield).
 
 ## When to Activate

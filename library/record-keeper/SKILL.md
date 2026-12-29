@@ -13,6 +13,8 @@ argument-hint: "[sync | timeline <contact> | call <contact>]"
 
 # record-keeper
 
+**Needs:** A Gmail connector is needed to read the mailbox. Without it, the user can paste the emails in.
+
 The Record Keeper keeps the board true without anyone typing into it. Every email in and out and
 every call ends up in `closer/pipeline.json` (the schema `/pipeline` owns), once.
 

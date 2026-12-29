@@ -336,6 +336,18 @@ The 11 Closer sales skills (`sales` category) also come as a plugin. If you use 
 /plugin install closer-skill@closer-skill
 ```
 
+## Skills installed from their own repo
+
+`docx`, `xlsx`, `pdf`, and `pptx` are downloaded from Anthropic's skills repo at install time. Their licence does not allow copying them into this library, so a Windows fix cannot be patched in here.
+
+`docx` and `xlsx` convert files with LibreOffice through `scripts/office/soffice.py`. That helper probes Unix sockets and, when the probe fails, tries to compile a shim with `gcc`. On Windows that compile step can fail even when LibreOffice is installed. If it does, call LibreOffice directly:
+
+```powershell
+& "$env:ProgramFiles\LibreOffice\program\soffice.exe" --headless --convert-to pdf output.docx
+```
+
+`pdf` needs Poppler (`pdftoppm`) to turn pages into images. `pptx` needs Node and `pptxgenjs` to build a deck from scratch.
+
 ## The `skills` command
 [skills.sh](https://skills.sh) has a command that installs single skills from GitHub into Claude Code, Codex and other agents. For example, the one you mentioned:
 ```

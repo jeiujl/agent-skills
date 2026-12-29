@@ -1,10 +1,10 @@
 # Catalog
 
-521 skills in `library/`, plus 27 installed from their source repo. **67** are in the core set (★), installed by default. The 306 agents are listed [at the end](#agents); 23 of them are installed by default. The core skill `library-router` picks anything else from this catalog when a task needs it.
+530 skills in `library/`, plus 27 installed from their source repo. **67** are in the core set (★), installed by default. The 306 agents are listed [at the end](#agents); 23 of them are installed by default. The core skill `library-router` picks anything else from this catalog when a task needs it.
 
 Install any of them by name or by category, e.g. `./install.sh --add gsap-timeline` or `./install.sh --add motion` (Windows: `.\install.ps1 -Add motion`).
 
-## Design & UI/UX (`design`, 53)
+## Design & UI/UX (`design`, 57)
 
 | Skill | What it does | Source | Needs |
 |---|---|---|---|
@@ -14,7 +14,11 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | ★ `frontend-design` | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. | [anthropics/skills](https://github.com/anthropics/skills) |  |
 | ★ `impeccable` | Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboar | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) |  |
 | ★ `make-interfaces-feel-better` | Apply concrete design-engineering details that make interfaces feel polished. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
-| ★ `ui-ux-pro-max` | UI/UX design intelligence for web, mobile, and desktop. | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |  |
+| `nano-banana-parallax` | Builds scroll-driven 4K multi-plane 2.5D parallax storytelling websites using Gemini image generation and Playwright checks. | [google-gemini/demolab](https://github.com/google-gemini/demolab) | GEMINI_API_KEY or GOOGLE_API_KEY; Node 22+; Playwright |
+| `stageshow` | Build faux product UI that looks like a real product, as a still illustration or an animated demo with a cursor. | [benjitaylor/skills](https://github.com/benjitaylor/skills) | Node.js 20.19+; Playwright Chromium to film |
+| `ui-research` | Study existing products, components, and docs before designing a UI, then recommend exact implementation details. | [emilkowalski/skills](https://github.com/emilkowalski/skills) |  |
+| ★ `ui-ux-pro-max` | UI/UX design intelligence for web, mobile, and desktop. | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Python 3 |
+| `unslop` | Redesign generic AI-looking pages through ordered passes over spacing, color, type, layout, copy, and motion. By Damir Sokolovsky. | [heydamir/unslop](https://github.com/heydamir/unslop) | Node.js; Playwright for snapshots; ffmpeg for story video |
 | ★ `web-design-guidelines` | Review UI code for Web Interface Guidelines compliance. | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · from source | git (installed from source) |
 | `algorithmic-art` | Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. | [anthropics/skills](https://github.com/anthropics/skills) |  |
 | `anatomy` | Build crafted, highly detailed, interactive isometric SVG figures that explain a technical idea as a real physical object (a test rig, a dial gauge, a cabinet of drawers, a plotter | [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) | Node.js 20.10+ and Chrome |
@@ -41,12 +45,12 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `prototype` | Build a throwaway prototype to answer a design question. | [mattpocock/skills](https://github.com/mattpocock/skills) |  |
 | `site-md` | Analyze a project description or site requirements and synthesize a project constitution into SITE.md for the Stitch Build Loop | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) |  |
 | `slack-gif-creator` | Knowledge and utilities for creating animated GIFs optimized for Slack. | [anthropics/skills](https://github.com/anthropics/skills) | pip install pillow imageio numpy |
-| `stitch-code-to-design` | - Convert frontend code (Vite, React, Angular, Vue, etc.) to a Stitch Design by chaining static HTML extraction, design system extraction, and file upload. | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Stitch MCP server |
+| `stitch-code-to-design` | - Convert frontend code (Vite, React, Angular, Vue, etc.) to a Stitch Design by chaining static HTML extraction, design system extraction, and file upload. | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Stitch account + MCP server; Node and Chrome |
 | `stitch-extract-design-md` | - Extract a comprehensive design system (DESIGN.md) directly from frontend source code — React, Vue, Svelte, Angular, plain HTML/CSS, or any web framework. | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Stitch MCP server |
 | `stitch-extract-static-html` | - Extract self-contained static HTML from a built web application or React components by inlining CSS and images. | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Node, Chrome and puppeteer |
-| `stitch-generate-design` | - Generate new screens from text prompts or images, edit existing screens with prompts and design system tokens, and generate design variants using Stitch MCP. | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Stitch MCP server |
-| `stitch-loop` | Teaches agents to iteratively build websites using Stitch with an autonomous baton-passing loop pattern | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Stitch MCP server |
-| `stitch-manage-design-system` | - Manage design systems in Stitch using MCP tools. | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Stitch MCP server |
+| `stitch-generate-design` | - Generate new screens from text prompts or images, edit existing screens with prompts and design system tokens, and generate design variants using Stitch MCP. | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Stitch account + MCP server |
+| `stitch-loop` | Teaches agents to iteratively build websites using Stitch with an autonomous baton-passing loop pattern | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Stitch account + MCP server |
+| `stitch-manage-design-system` | - Manage design systems in Stitch using MCP tools. | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Stitch account + MCP server |
 | `stitch-upload-to-stitch` | - Upload local assets (images, mockups, extracted HTML, design markdown) to a Stitch project. | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Stitch account + key |
 | `taste` | Creative-direction layer for music videos and short-form edits in the angelcore / cloud-trance / hyperpop family — a named-genre aesthetic vocabulary, mood + color + light system,  | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
 | `taste-application` | Generate new video against a distilled style pack and cut it into a finished piece - plan takes from the reference's cut rhythm, generate on fal, grade with the pack's measured LUT | [affaan-m/ecc](https://github.com/affaan-m/ecc) | FAL_KEY + FFmpeg to make new clips |
@@ -62,11 +66,12 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `uupm-design-system` | Token architecture, component specifications, and slide generation. | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |  |
 | `uupm-ui-styling` | Create beautiful, accessible user interfaces with shadcn/ui components (built on Radix UI + Tailwind), Tailwind CSS utility-first styling, and canvas-based visual designs. | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |  |
 
-## Animation & motion (`motion`, 33)
+## Animation & motion (`motion`, 34)
 
 | Skill | What it does | Source | Needs |
 |---|---|---|---|
 | ★ `animation-performance` | Keep web animations inside the frame budget — animate composite-only properties, keep motion off the main thread when the page is busy, and find the cause when an animation drops f | [emilkowalski/skills](https://github.com/emilkowalski/skills) |  |
+| `gestures` | Build drag, swipe, and sheet interactions that track the finger 1:1 and stay interruptible. | [emilkowalski/skills](https://github.com/emilkowalski/skills) |  |
 | ★ `gsap-core` | Official GSAP skill for the core API — gsap.to(), from(), fromTo(), easing, duration, stagger, defaults, gsap.matchMedia() (responsive, prefers-reduced-motion). | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) |  |
 | ★ `gsap-scrolltrigger` | Official GSAP skill for ScrollTrigger — scroll-linked animations, pinning, scrub, triggers. | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) |  |
 | ★ `improve-animations` | Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained implementation plans for other agents (or cheaper mode | [emilkowalski/skills](https://github.com/emilkowalski/skills) |  |
@@ -155,8 +160,8 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `react-performance` | React and Next.js performance optimization patterns adapted from Vercel Engineering's React Best Practices (https://github.com/vercel-labs/agent-skills). | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
 | `react-vite-dashboard` | Convert Stitch designs into production React + Vite dashboards with TanStack Query, accessible tokens from DESIGN.md, and Web3-ready patterns (ethers/viem). | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) |  |
 | `shadcn-ui` | Expert guidance for integrating and building applications with shadcn/ui components, including component discovery, installation, customization, and best practices. | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) |  |
-| `stitch-react-components` | - Converts Stitch designs into modular Vite and React components, or syncs/updates existing React components to align with the latest Stitch designs, using system-level networking  | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Stitch MCP server |
-| `stitch-react-native` | - Convert Stitch HTML designs to React Native components, or syncs/updates existing native components to align with the latest Stitch designs, using StyleSheet. | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Stitch MCP server |
+| `stitch-react-components` | - Converts Stitch designs into modular Vite and React components, or syncs/updates existing React components to align with the latest Stitch designs, using system-level networking  | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Stitch account + MCP server |
+| `stitch-react-native` | - Convert Stitch HTML designs to React Native components, or syncs/updates existing native components to align with the latest Stitch designs, using StyleSheet. | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Google Stitch account + MCP server |
 | `vercel-composition-patterns` | React composition patterns that scale. | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · from source | git (installed from source) |
 | `vercel-optimize` | Use for Vercel cost and performance optimization on deployed projects, especially Next.js, SvelteKit, Nuxt, and limited Astro apps. | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · from source | git (installed from source) |
 | `vercel-react-best-practices` | React and Next.js performance optimization guidelines from Vercel Engineering. | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · from source | git (installed from source) |
@@ -167,7 +172,7 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `web-artifacts-builder` | Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). | [anthropics/skills](https://github.com/anthropics/skills) |  |
 | `write-swift` | How to write modern Swift well — modeling with value types, Swift 6 data-race safety and approachable concurrency (@concurrent, main-actor-by-default, actors, task groups), protoco | [emilkowalski/skills](https://github.com/emilkowalski/skills) |  |
 
-## Backend & data (`backend`, 28)
+## Backend & data (`backend`, 29)
 
 | Skill | What it does | Source | Needs |
 |---|---|---|---|
@@ -186,7 +191,7 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `postgres-patterns` | PostgreSQL database patterns for query optimization, schema design, indexing, and security. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
 | `prisma-cli` | Prisma ORM 7 CLI reference for existing Prisma 7 applications or explicitly selected Prisma 7 workflows. | [prisma/skills](https://github.com/prisma/skills) |  |
 | `prisma-client-api` | Prisma Client API reference covering model queries, filters, operators, and client methods. | [prisma/skills](https://github.com/prisma/skills) |  |
-| `prisma-compute` | Deploy and operate apps on Prisma Compute with the Prisma 8 CLI. | [prisma/skills](https://github.com/prisma/skills) | Prisma Data Platform account |
+| `prisma-compute` | Deploy and operate apps on Prisma Compute with the Prisma 8 CLI. | [prisma/skills](https://github.com/prisma/skills) | optional free Prisma account to deploy |
 | `prisma-database-setup` | Deprecated compatibility name for prisma-orm-setup. | [prisma/skills](https://github.com/prisma/skills) |  |
 | `prisma-driver-adapter-implementation` | Required reference for Prisma ORM 7 SQL driver adapter work. | [prisma/skills](https://github.com/prisma/skills) |  |
 | `prisma-mongodb-upgrade` | Decision and migration guide for Prisma ORM MongoDB projects on v6, which have no upgrade path to v7. | [prisma/skills](https://github.com/prisma/skills) |  |
@@ -199,6 +204,7 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `supabase` | Use when doing ANY task involving Supabase. | [supabase/agent-skills](https://github.com/supabase/agent-skills) | Supabase account (MCP server or CLI sign-in) |
 | `supabase-postgres-best-practices` | Postgres best practices maintained by Supabase, for Postgres running anywhere. | [supabase/agent-skills](https://github.com/supabase/agent-skills) |  |
 | `vercel-cli-with-tokens` | Deploy and manage projects on Vercel using token-based authentication. | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · from source | git (installed from source) |
+| `workers-best-practices` | Cloudflare Workers best practices for production applications. | [cloudflare/skills](https://github.com/cloudflare/skills) | Cloudflare account only to deploy |
 
 ## Token & context savers (`tokens`, 35)
 
@@ -206,7 +212,7 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 |---|---|---|---|
 | ★ `caveman` | Terse caveman voice: answer first, fluff gone, every technical fact kept. | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) |  |
 | ★ `context-budget` | Routes live context checks to the native Codex or Claude Code meter without scanning files, and performs a bounded static component audit only when explicitly requested. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
-| ★ `graphify` | Use for any question about a codebase, its architecture, file relationships, or project content — especially when graphify-out/ exists, where the question should be treated as a gr | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | Python 3.10+ and the graphifyy package (install.ps1 -SetupGraphify) |
+| ★ `graphify` | Use for any question about a codebase, its architecture, file relationships, or project content — especially when graphify-out/ exists, where the question should be treated as a gr | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | graphifyy (`-SetupGraphify`) |
 | ★ `ponytail` | Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy human understands in one read. | [dietrichgebert/ponytail](https://github.com/dietrichgebert/ponytail) |  |
 | ★ `strategic-compact` | Suggests manual context compaction at logical intervals to preserve context through task phases rather than arbitrary auto-compaction. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
 | ★ `token-budget-advisor` | Offer a choice of response depth (25%/50%/75%/100%) with token estimates before answering, then answer at that level. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
@@ -299,11 +305,12 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `wait-what` | Stop. That last message did not land: re-pitch it. | [mattpocock/skills](https://github.com/mattpocock/skills) |  |
 | `wayfinder` | Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the dest | [mattpocock/skills](https://github.com/mattpocock/skills) |  |
 
-## Testing, debugging & code review (`testing`, 33)
+## Testing, debugging & code review (`testing`, 34)
 
 | Skill | What it does | Source | Needs |
 |---|---|---|---|
 | ★ `requesting-code-review` | Use when completing tasks, implementing major features, or before merging to verify work meets requirements | [obra/superpowers](https://github.com/obra/superpowers) |  |
+| `statechart` | Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid. | [cursor/plugins](https://github.com/cursor/plugins) | Node 22.18+; Java and TLC, or Lean v4.34.1 |
 | ★ `systematic-debugging` | Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes | [obra/superpowers](https://github.com/obra/superpowers) |  |
 | ★ `test-driven-development` | Use when implementing any feature or bugfix, before writing implementation code | [obra/superpowers](https://github.com/obra/superpowers) |  |
 | ★ `verification-before-completion` | Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any succ | [obra/superpowers](https://github.com/obra/superpowers) |  |
@@ -369,7 +376,7 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `supply-chain-risk-auditor` | Audits a project's dependencies for supply-chain risk: version-matched advisories for direct dependencies and the full lockfile tree, abandoned or archived upstreams, npm publisher | [trailofbits/skills](https://github.com/trailofbits/skills) | uv; GitHub CLI sign-in recommended |
 | `variant-analysis` | Hunts for the other instances of a bug already found — the variants of one root cause across a codebase. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
 
-## Marketing & growth (`marketing`, 47)
+## Marketing & growth (`marketing`, 48)
 
 | Skill | What it does | Source | Needs |
 |---|---|---|---|
@@ -413,6 +420,7 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `public-relations` | When the user wants help with public relations, earned media, press coverage, journalist outreach, or media strategy (not pull requests). | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `reddit-automation` | Find Reddit threads where people are genuinely asking for what you offer, then draft short, genuinely helpful replies — disclosing your affiliation honestly and naming your product | [flowkit-labs/skills](https://github.com/flowkit-labs/skills) |  |
 | `referrals` | When the user wants to create, optimize, or analyze a referral program, affiliate program, or word-of-mouth strategy. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
+| `reverse-engineer-marketing` | Reconstruct how a company grew from public data and identify weaknesses and marketing opportunities. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | Node.js 18+; optional paid data keys |
 | `revops` | When the user wants help with revenue operations, lead lifecycle management, or marketing-to-sales handoff processes. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `sales-enablement` | When the user wants to create sales collateral, pitch decks, one-pagers, objection handling docs, or demo scripts. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `shipping-and-launch` | Prepares production launches. Use when preparing to deploy to production, or when asking what needs to be in place before shipping. | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) |  |
@@ -421,22 +429,23 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `social` | When the user wants help creating, scheduling, or optimizing social media content for LinkedIn, Twitter/X, Instagram, TikTok, or Facebook, or wants to do social listening and engag | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `social-publisher` | Agent-driven scheduling and publishing of social media posts across 13 platforms via SocialClaw. | [affaan-m/ecc](https://github.com/affaan-m/ecc) | SocialClaw account (SC_API_KEY) |
 
-## Sales (`sales`, 11)
+## Sales (`sales`, 12)
 
-The [Closer](https://github.com/Jakeschincariol/closer-skill) suite: 11 skills that share one CRM file (`closer/pipeline.json`) in your project folder. Install them together with `./install.sh --add sales`. Every email, invite and contract waits for your "yes" before it goes out. Connect Claude's Gmail and Google Calendar connectors so messages go out from your own accounts, and run `/pipeline init` first in a project folder.
+The [Closer](https://github.com/Jakeschincariol/closer-skill) suite: 11 skills that share one CRM file (`closer/pipeline.json`) in your project folder. Install them together with `./install.sh --add sales`. Every email, invite and contract waits for your "yes" before it goes out. Connect Claude's Gmail and Google Calendar connectors so messages go out from your own accounts, and run `/pipeline init` first in a project folder. `draft-outreach` is a separate sales skill: it drafts outreach and does not send, enroll, or change a CRM record without an explicit yes.
 
 | Skill | What it does | Source | Needs |
 |---|---|---|---|
 | ★ `contract-writer` | Turns what was agreed on the call into a plain-English services agreement and PDF, and sends it only after your yes. | [Jakeschincariol/closer-skill](https://github.com/Jakeschincariol/closer-skill) | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
+| `draft-outreach` | Draft a personalized outreach email or multi-touch sequence. Draft-only until the user explicitly approves a send, a sequence enrollment, or a CRM change. | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | optional email or CRM connector; explicit approval before any send, sequence add, or CRM write |
 | ★ `follow-up` | Keeps following up until a call is booked, then stops: drafts each follow-up, waits for your yes, stops at the first "no". | [Jakeschincariol/closer-skill](https://github.com/Jakeschincariol/closer-skill) | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
 | ★ `forecaster` | Tells you what you'll close this month: commit, likely and best case, deal by deal. | [Jakeschincariol/closer-skill](https://github.com/Jakeschincariol/closer-skill) | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
 | ★ `pipeline` | The deal board (CRM) the other ten Closer skills share: contacts, deals, stages, every email and call, next steps. | [Jakeschincariol/closer-skill](https://github.com/Jakeschincariol/closer-skill) | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
 | ★ `proposal-writer` | Turns the call into a priced proposal the same day, with two or three clearly priced options. | [Jakeschincariol/closer-skill](https://github.com/Jakeschincariol/closer-skill) | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
 | ★ `prospector` | Finds local businesses from public listings, checks each one's website for the gap you fix, and drafts cold emails that wait for your yes. | [Jakeschincariol/closer-skill](https://github.com/Jakeschincariol/closer-skill) | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
-| ★ `record-keeper` | Logs every email and call to the board from your inbox and call notes, so you never update a CRM by hand. | [Jakeschincariol/closer-skill](https://github.com/Jakeschincariol/closer-skill) | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
+| ★ `record-keeper` | Logs every email and call to the board from your inbox and call notes, so you never update a CRM by hand. | [Jakeschincariol/closer-skill](https://github.com/Jakeschincariol/closer-skill) | a Gmail connector, or pasted emails |
 | ★ `researcher` | Reads a prospect's public website before the call and writes a one-page brief. | [Jakeschincariol/closer-skill](https://github.com/Jakeschincariol/closer-skill) | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
-| ★ `sales-coach` | Reads your sales call's live captions and suggests what to say when an objection comes up, plus a post-call review. | [Jakeschincariol/closer-skill](https://github.com/Jakeschincariol/closer-skill) | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together; Claude in Chrome for live calls |
-| ★ `scheduler` | Turns "Thursday at 2 works" into a calendar invite with a Meet link, checking for clashes first. | [Jakeschincariol/closer-skill](https://github.com/Jakeschincariol/closer-skill) | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
+| ★ `sales-coach` | Reads your sales call's live captions and suggests what to say when an objection comes up, plus a post-call review. | [Jakeschincariol/closer-skill](https://github.com/Jakeschincariol/closer-skill) | pasted transcript works anywhere; live coaching needs Meet + Claude in Chrome |
+| ★ `scheduler` | Turns "Thursday at 2 works" into a calendar invite with a Meet link, checking for clashes first. | [Jakeschincariol/closer-skill](https://github.com/Jakeschincariol/closer-skill) | Google Calendar and Gmail connectors, or a calendar file |
 | ★ `win-back` | Brings back deals that went quiet, with one well-timed try per deal. | [Jakeschincariol/closer-skill](https://github.com/Jakeschincariol/closer-skill) | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
 
 ## SEO (`seo`, 43)
@@ -534,14 +543,14 @@ The [Closer](https://github.com/Jakeschincariol/closer-skill) suite: 11 skills t
 | Skill | What it does | Source | Needs |
 |---|---|---|---|
 | ★ `deep-research` | Produce cited research reports from multiple web sources using firecrawl and exa MCP tools — plan sub-questions, search and deep-read sources, then synthesize findings with inline  | [affaan-m/ecc](https://github.com/affaan-m/ecc) | optional Exa or Firecrawl MCP server |
-| ★ `last30days` | Research what people actually say about any topic in the last 30 days. | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | Python 3; optional keys for more sources |
-| `agent-reach` | Read and search platform content when built-in web tools cannot retrieve it; manage Agent Reach channels and sessions. | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | uv + Agent Reach CLI (official GitHub package; see tools/SETUP.md) |
+| ★ `last30days` | Research what people actually say about any topic in the last 30 days. | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | Python 3; optional keys for TikTok, Instagram, Threads, LinkedIn, X, Bluesky |
+| `agent-reach` | Read and search platform content when built-in web tools cannot retrieve it; manage Agent Reach channels and sessions. | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | uv + the pinned Agent Reach install in tools/SETUP.md |
 | `best-skills` | Daily cross-platform rankings of AI agent skills (skills.sh, ClawHub, Tencent SkillHub, GitHub, X/HN/Bluesky). | [LinklyAI/best-skills](https://github.com/LinklyAI/best-skills) |  |
 | `competitor-profiling` | When the user wants to research, profile, or analyze competitors from their URLs. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `competitors` | When the user wants to create competitor comparison or alternative pages for SEO and buyer-facing use. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `customer-research` | When the user wants to conduct, analyze, or synthesize customer research. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `documentation-lookup` | Use up-to-date library and framework docs via Context7 MCP instead of training data. | [affaan-m/ecc](https://github.com/affaan-m/ecc) | Context7 MCP server (https://mcp.context7.com/mcp; free) |
-| `gods-eye-view` | God's Eye View: a live 3D globe of public signals (flights, ships, satellites, cameras, quakes, fires, weather) that Claude can drive through its MCP server. | [bilawalsidhu/gods-eye-view](https://github.com/bilawalsidhu/gods-eye-view) | git + Node.js 24.14+ (or Pinokio); optional keys; MCP via claude mcp add (see tools/SETUP.md) |
+| `gods-eye-view` | God's Eye View: a live 3D globe of public signals (flights, ships, satellites, cameras, quakes, fires, weather) that Claude can drive through its MCP server. | [bilawalsidhu/gods-eye-view](https://github.com/bilawalsidhu/gods-eye-view) | Node.js 24.14+ or Pinokio; optional keys for ship and fire layers |
 | `market-research` | Conduct market research, competitive analysis, investor due diligence, and industry intelligence with source attribution and decision-oriented summaries. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
 | `research` | Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. | [mattpocock/skills](https://github.com/mattpocock/skills) |  |
 
@@ -559,9 +568,9 @@ The [Closer](https://github.com/Jakeschincariol/closer-skill) suite: 11 skills t
 | ★ `agent-system-blueprints` | Design a done-for-you AI agent system for a client from 11 worked blueprints (sales, marketing, social, ads, finance, research, store, trades office, company brain) and their shared patterns. | jeiujl (written for this library) |  |
 | ★ `agent-browser` | Browser automation CLI for AI agents. | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | agent-browser CLI (`npm i -g agent-browser && agent-browser install`) |
 | ★ `n8n-workflow-patterns` | Proven workflow architectural patterns from real n8n workflows. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) |  |
-| ★ `scrapling` | Scrape public web pages politely with Scrapling: HTTP fetcher, adaptive selectors that survive redesigns, a CLI that saves pages as Markdown, spiders that obey robots.txt, and an MCP server. No logins, no anti-bot bypass. | [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) | Python 3.10+ and scrapling[fetchers]==0.5.2 (pip); optional browser and MCP server (see tools/SETUP.md) |
+| ★ `scrapling` | Scrape public web pages politely with Scrapling: HTTP fetcher, adaptive selectors that survive redesigns, a CLI that saves pages as Markdown, spiders that obey robots.txt, and an MCP server. No logins, no anti-bot bypass. | [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) | Python 3.10+ and scrapling[fetchers]==0.5.2 |
 | `browser-qa` | Run automated post-deploy UI verification with a browser automation MCP (claude-in-chrome, Playwright, or Puppeteer): console-error and Core Web Vitals smoke checks, form and auth- | [affaan-m/ecc](https://github.com/affaan-m/ecc) | a browser the agent can control (Claude in Chrome or Playwright) |
-| `browser-use` | Direct browser control via CDP for web interaction: automation, scraping, testing, screenshots, and site/app work. | [browser-use/browser-use](https://github.com/browser-use/browser-use) | browser-use CLI (uv tool install browser-use) |
+| `browser-use` | Direct browser control via CDP for web interaction: automation, scraping, testing, screenshots, and site/app work. | [browser-use/browser-use](https://github.com/browser-use/browser-use) | uv tool install browser-use; Chrome remote debugging on the PC |
 | `dogfood` | Systematically explore and test a web application to find bugs, UX issues, and other problems. | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | agent-browser CLI |
 | `n8n-agents` | Design n8n AI agents the right way. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | n8n-mcp server; your n8n address and N8N_API_KEY |
 | `n8n-binary-and-data` | Handle files and binary data in n8n correctly. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) |  |
@@ -574,10 +583,10 @@ The [Closer](https://github.com/Jakeschincariol/closer-skill) suite: 11 skills t
 | `n8n-multi-instance` | Use when an n8n-mcp account targets more than one n8n instance — i.e. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | n8n-mcp connected to two or more n8n servers |
 | `n8n-node-configuration` | Operation-aware node configuration guidance. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | n8n-mcp server (free; no key for lookups) |
 | `n8n-self-hosting` | Deploy a production self-hosted n8n end-to-end to a fresh Linux VM over SSH, using Docker Compose behind a Caddy reverse proxy with automatic HTTPS. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | a Linux server with SSH and a domain |
-| `n8n-subworkflows` | Build reusable, composable n8n sub-workflows. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | n8n-mcp server (N8N_API_KEY) |
+| `n8n-subworkflows` | Build reusable, composable n8n sub-workflows. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | n8n-mcp server; your n8n address and N8N_API_KEY |
 | `n8n-validation-expert` | Interpret validation errors and guide fixing them. | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | n8n-mcp server (free; no key for pasted workflows) |
 | `qa` | QA-test a website or web app and return a 1-5 quality score (5 = flawless, 1 = broken) with evidence. | [browser-use/browser-use](https://github.com/browser-use/browser-use) | Browser Use Cloud account + key; uv |
-| `using-n8n-mcp-skills` | Use when building, editing, validating, testing, or debugging an n8n workflow through the n8n-mcp MCP server — designing a flow, configuring a node, writing an expression or Code n | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | n8n-mcp server (N8N_API_KEY) |
+| `using-n8n-mcp-skills` | Use when building, editing, validating, testing, or debugging an n8n workflow through the n8n-mcp MCP server — designing a flow, configuring a node, writing an expression or Code n | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | n8n-mcp server (npx n8n-mcp) |
 
 ## Desktop control (`desktop`, 10)
 
@@ -585,13 +594,13 @@ Let the agent use your computer. `agent-desktop` operates any app through its ac
 
 | Skill | What it does | Source | Needs |
 |---|---|---|---|
-| ★ `agent-desktop` | Operate desktop apps on macOS, Windows, and Linux through native accessibility trees with agent-desktop. | [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | agent-desktop CLI (`-SetupAgentDesktop`) |
+| ★ `agent-desktop` | Operate desktop apps on macOS, Windows, and Linux through native accessibility trees with agent-desktop. | [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | agent-desktop CLI (`-SetupAgentDesktop`); controls this PC, not a cloud machine |
 | `agent-desktop-windows` | Windows setup and troubleshooting for agent-desktop: PowerShell refs, interactive sessions, UIPI, foreground-safe routes, and verification. | [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | a Windows PC + agent-desktop CLI (`-SetupAgentDesktop`) |
 | `agent-desktop-macos` | macOS setup and troubleshooting for agent-desktop: accessibility permissions, native element identity, application-owned surfaces, and headless refusals. | [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | a Mac + agent-desktop CLI (`--setup-agent-desktop`) |
 | `agent-desktop-linux` | Linux setup and troubleshooting for agent-desktop: the AT-SPI bus, toolkit identity, X11 versus Wayland, capture consent, and headless refusals. | [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | a Linux desktop + agent-desktop CLI (`--setup-agent-desktop`) |
 | `desktop-commander-overview` | Use for Desktop Commander MCP capabilities — persistent shells and REPLs, long-running processes, filesystem beyond the workspace, structured files (.xlsx, .docx, .pdf, images) and | [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) | Desktop Commander MCP server |
-| `terminal` | Use Desktop Commander for terminal and command-line work, especially anything that needs a shell whose state persists across turns: Python/Node REPLs, database shells, dev servers  | [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) | Desktop Commander MCP server |
-| `computer-health-check` | Run a comprehensive, read-only health check on the user's computer and return a scored chat summary with prioritized, plain-English recommendations and safe cleanup suggestions. | [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) | Desktop Commander MCP server |
+| `terminal` | Use Desktop Commander for terminal and command-line work, especially anything that needs a shell whose state persists across turns: Python/Node REPLs, database shells, dev servers  | [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) | Desktop Commander MCP server; Claude Code shell already runs commands |
+| `computer-health-check` | Run a comprehensive, read-only health check on the user's computer and return a scored chat summary with prioritized, plain-English recommendations and safe cleanup suggestions. | [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) | run on the PC being checked; Claude Code shell is enough |
 | `knowledge-base` | Create and maintain a Markdown knowledge base that any AI agent can read, search, and update. | [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) | Desktop Commander MCP server |
 | `ai-tools-setup` | Set up, connect, validate, and repair Claude Desktop and MCP servers using Desktop Commander — inspecting and fixing mcp.json / claude_desktop_config.json, getting MCP servers to c | [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) | Desktop Commander MCP server |
 | `obsidian-vault` | Organize Obsidian vaults with MOCs, wikilinks, frontmatter/properties, dashboards, orphan-note checks, and cleanup workflows. | [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP) | Desktop Commander MCP server, Obsidian |
@@ -602,10 +611,10 @@ Your Obsidian vault as the shared memory of every AI agent you use (Karpathy's "
 
 | Skill | What it does | Source | Needs |
 |---|---|---|---|
-| ★ `brain-save` | Save the current session into your central brain (Obsidian vault): session note, updated project, repo, client and tool notes, log, maps, commit and push. | jeiujl (written for this library) | central brain vault (`-SetupCentralBrain`) |
-| ★ `brain-query` | Answer from your central brain instead of re-reading old chats, citing the notes used; keeps answers worth reusing as knowledge notes. | jeiujl (written for this library) | central brain vault (`-SetupCentralBrain`) |
-| ★ `brain-ingest` | File new sources from the vault's raw inbox (web clippings, claude.ai or ChatGPT exports, Codex logs, files) into session, knowledge and project notes. | jeiujl (written for this library) | central brain vault (`-SetupCentralBrain`) |
-| ★ `brain-lint` | Health-check the central brain: broken links and properties, contradictions, stale statuses, duplicates, orphan notes and inbox items. | jeiujl (written for this library) | central brain vault (`-SetupCentralBrain`) |
+| ★ `brain-save` | Save the current session into your central brain (Obsidian vault): session note, updated project, repo, client and tool notes, log, maps, commit and push. | jeiujl (written for this library) | CentralBrain vault (`-SetupCentralBrain`) |
+| ★ `brain-query` | Answer from your central brain instead of re-reading old chats, citing the notes used; keeps answers worth reusing as knowledge notes. | jeiujl (written for this library) | CentralBrain vault (`-SetupCentralBrain`) |
+| ★ `brain-ingest` | File new sources from the vault's raw inbox (web clippings, claude.ai or ChatGPT exports, Codex logs, files) into session, knowledge and project notes. | jeiujl (written for this library) | CentralBrain vault (`-SetupCentralBrain`) |
+| ★ `brain-lint` | Health-check the central brain: broken links and properties, contradictions, stale statuses, duplicates, orphan notes and inbox items. | jeiujl (written for this library) | CentralBrain vault (`-SetupCentralBrain`) + Python |
 
 ## Writing, docs & decks (`writing`, 27)
 

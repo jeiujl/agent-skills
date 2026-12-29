@@ -16,6 +16,8 @@ metadata:
 
 # Hreflang & International SEO
 
+**Needs:** Python 3.11+ (`seo` setup)
+
 This skill's folder is `${CLAUDE_SKILL_DIR}`. If you see a variable there and not a path, your agent doesn't fill it in: use the full path of the folder this SKILL.md is in. Do the same for `CLAUDE_SKILL_DIR` in the reference files, where it is never filled in.
 
 Validate existing hreflang implementations or generate correct hreflang tags

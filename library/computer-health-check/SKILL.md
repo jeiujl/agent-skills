@@ -11,12 +11,14 @@ description: >-
   a "tune-up", "checkup", "system report", "health check", or "is my Mac/PC/laptop
   healthy". Trigger even on casual phrasing like "my laptop feels slow", "why is my fan
   so loud", "my computer is laggy", "running out of space", or "clean up my machine".
-  Works on macOS, Windows, and Linux. This is a Desktop Commander skill: it relies on a
-  real local shell (start_process / interact_with_process) and is strictly read-only by
-  default — it never needs sudo and only performs cleanups the user explicitly approves.
+  Works on macOS, Windows, and Linux. It needs a real local shell (Claude Code's own
+  shell, or Desktop Commander) and is strictly read-only by default — it never needs
+  sudo and only performs cleanups the user explicitly approves.
 ---
 
 # Computer Health Check
+
+**Needs:** Run this on the PC being checked, in Claude Code or Codex. Claude's own shell is enough. Desktop Commander is optional.
 
 ## What this skill does
 
@@ -24,9 +26,12 @@ Give the user a fast, trustworthy picture of their computer's health and a short
 of actions worth taking — the way a good technician would: look first, explain plainly,
 fix only with permission.
 
-It runs entirely through Desktop Commander's local shell, gathers a batch of **read-only**
-diagnostics, scores each area, prints a concise summary **in the chat**, and then offers
-cleanup suggestions the user can approve one by one.
+It runs in a real local shell on the computer being checked: Claude Code's own
+Bash or PowerShell tool is enough. Desktop Commander's `start_process` works too
+when that server is connected. The commands are **read-only**. The skill scores
+each area, prints a concise summary **in the chat**, and then offers cleanup
+suggestions the user can approve one by one. Run it on the PC you want checked.
+A cloud session would check the cloud machine.
 
 ## The safety contract (read this first)
 
@@ -51,10 +56,9 @@ This is the part that makes users trust the skill, so honor it strictly:
 
 Determine the platform before doing anything else, because the commands differ.
 
-- Quickest: read Desktop Commander's config (`get_config`) and use the
-  `systemInfo.isMacOS` / `isWindows` / `isLinux` booleans (or `platformName`) to
-  pick the platform.
-- Or run `uname` (macOS/Linux) — if it fails, assume Windows.
+- Run `uname` (macOS/Linux). If that command is missing, this is Windows.
+- If Desktop Commander is connected, `get_config` also reports
+  `systemInfo.isMacOS` / `isWindows` / `isLinux`.
 
 Then open the matching reference file and use its command set:
 
@@ -67,8 +71,10 @@ plus interpretation notes and cleanup commands.
 
 ### Step 2 — Collect (read-only)
 
-Run the batched collection script from the reference file with `start_process`. Batching
-everything into one call is much faster than many small calls and keeps the output tidy.
+Run the batched collection script from the reference file in one shell call
+(Claude Code's Bash or PowerShell, or Desktop Commander's `start_process`).
+Batching everything into one call is much faster than many small calls and keeps
+the output tidy. On Windows, run the PowerShell in `references/windows.md`.
 
 Guidance:
 - Keep outputs bounded (`head`, `Select-Object -First`, etc.) so a long process list or

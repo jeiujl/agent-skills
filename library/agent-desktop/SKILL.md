@@ -11,6 +11,8 @@ description: >
 
 # agent-desktop
 
+**Needs:** the agent-desktop CLI. Windows: `.\install.ps1 -SetupAgentDesktop` in the agent-skills folder. Mac/Linux: `./install.sh --setup-agent-desktop`. This controls the local PC, not a cloud machine.
+
 ## Critical: headless only by default
 
 Every operation runs headless, which is the default. Add `--headed` only when the user explicitly asked for a visible, foreground, or physical operation. Some operations exist only in headed mode and return `POLICY_DENIED` headless. Then stop and tell the user which operation needs headed mode. Never add `--headed` on your own; never switch to headed mode to recover from a headless failure, even if an error suggestion proposes it.

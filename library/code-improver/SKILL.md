@@ -7,6 +7,8 @@ allowed-tools: Bash Glob Read TaskOutput TaskStop Workflow
 
 # Code Improver
 
+**Needs:** Claude Code with the Workflow tool, and `uv` for the metrics script. The loop lives in `workflows/improve.js` in this skill's folder, or in the `code-improver` skill installed next to this one. If the Workflow tool is missing, stop and say so.
+
 Improve any code target by running `/code-improver:improve` — a dynamic workflow that
 loops the named reviewer and a fixer subagent until a review reports zero critical/major
 findings, then strips its own residue. The loop, its ledger, and its guards live in the

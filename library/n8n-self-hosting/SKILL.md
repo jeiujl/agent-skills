@@ -5,6 +5,8 @@ description: Deploy a production self-hosted n8n end-to-end to a fresh Linux VM 
 
 # Deploying self-hosted n8n
 
+**Needs:** a Linux server reachable over SSH, and a domain pointed at it.
+
 This skill takes a **fresh Linux VM** (Ubuntu/Debian, root or sudo SSH) to a **running,
 HTTPS, production n8n** via Docker Compose behind **Caddy** (automatic Let's Encrypt TLS).
 It is for **self-hosted n8n on Docker** — not n8n Cloud, and not for building workflows

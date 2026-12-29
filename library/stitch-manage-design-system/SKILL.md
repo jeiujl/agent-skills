@@ -13,6 +13,8 @@ allowed-tools:
 
 # Design-System
 
+**Needs:** the same Google Stitch setup as `design-md`. The upload script is in the `stitch-upload-to-stitch` skill next to this one.
+
 This skill's folder is `${CLAUDE_SKILL_DIR}`. If you see a variable there and not a path, your agent doesn't fill it in: use the full path of the folder this SKILL.md is in. Do the same for `CLAUDE_SKILL_DIR` in the reference files, where it is never filled in.
 
 Create a "source of truth" for your project's design language to ensure

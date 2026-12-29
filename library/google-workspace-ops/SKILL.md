@@ -7,6 +7,8 @@ metadata:
 
 # Google Workspace Ops
 
+**Needs:** a Google Drive connector.
+
 This skill is for operating shared docs, spreadsheets, and decks as working systems, not just editing one file in isolation.
 
 ## When to Use

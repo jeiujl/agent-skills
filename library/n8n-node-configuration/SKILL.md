@@ -5,6 +5,8 @@ description: Operation-aware node configuration guidance. Use when configuring n
 
 # n8n Node Configuration
 
+**Needs:** the n8n-mcp server (`npx n8n-mcp`). Lookups need no key.
+
 Expert guidance for operation-aware node configuration with property dependencies.
 
 ---

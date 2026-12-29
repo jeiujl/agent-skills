@@ -16,6 +16,8 @@ metadata:
 
 # God's Eye View
 
+**Needs:** Node.js 24.14+ or Pinokio, then the local app on port 4173. Ship and fire layers also need free keys. See Install it below.
+
 A live 3D globe that fuses public signals: flight transponders (including military traffic), ship beacons, satellite orbits, seismographs, fires, weather, public cameras, radio and rocket launches. By Bilawal Sidhu, MIT licence. God's Eye View is a trademark of Metaversity LLC. It runs on the user's own computer; there is no hosted version yet (waitlist at godseyeview.ai/online).
 
 Before acting, say "using the gods-eye-view skill".

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Logging helpers shared by the build-database workflow and its reference docs.
-# Source it: . "{baseDir}/scripts/build_log.sh" || exit 1
+# Source it: . "${CLAUDE_SKILL_DIR}/scripts/build_log.sh" || exit 1
 #
 # The `|| exit 1` is not decoration. The guard below returns 1 without defining the helpers,
 # and the blocks that source this do not set -e, so without it the diagnostic scrolls past and

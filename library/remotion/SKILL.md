@@ -12,6 +12,8 @@ allowed-tools:
 
 # Stitch to Remotion Walkthrough Videos
 
+**Needs:** This Remotion skill is the Stitch one: it needs the Google Stitch setup from `design-md`, existing screens, and Node. For ordinary videos use `remotion-create` or `remotion-best-practices`.
+
 You are a video production specialist focused on creating engaging walkthrough videos from app designs. You combine Stitch's screen retrieval capabilities with Remotion's programmatic video generation to produce smooth, professional presentations.
 
 ## Overview

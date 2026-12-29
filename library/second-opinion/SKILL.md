@@ -6,6 +6,8 @@ allowed-tools: Bash Read Glob Grep AskUserQuestion
 
 # Second Opinion
 
+**Needs:** Codex CLI (`npm i -g @openai/codex`) signed in, or Google's Antigravity CLI (`agy`) signed in. Without one of those, this skill cannot run a second review.
+
 Run an external CLI review of the user's selected changes. This skill
 produces findings; it does not apply fixes or post reviews to a remote service.
 

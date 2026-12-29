@@ -6,6 +6,8 @@ allowed-tools: Bash, Read, Task
 
 # QA
 
+**Needs:** a Browser Use Cloud account, BROWSER_USE_API_KEY, uv, and browser-harness. The user supplies the key. Do not sign up for them.
+
 Drive a website with a real browser, judge how well it does the thing the user asked about, and return a **score from 1 (broken) to 5 (excellent)** with evidence. The deliverable is a verdict, not a screenshot dump.
 
 ## Inputs
@@ -56,7 +58,7 @@ command -v browser-harness                                         # verify it's
 
 (No `uv` and can't `curl | sh`? Install uv per https://docs.astral.sh/uv/getting-started/installation/ then re-run the `uv tool install` line — or `pipx install "git+https://github.com/browser-use/browser-harness"`.)
 
-The only other thing a run needs is a `BROWSER_USE_API_KEY`, and that **also** auto-resolves with no human — see `references/methodology.md` step 0 (it can self-sign-up for a free key). So a fresh machine goes from "just installed `qa`" to a working test without the user doing any setup.
+A run also needs a `BROWSER_USE_API_KEY` from the user's Browser Use Cloud account. Ask the user to set it. Do not sign up for an account, and do not invent a key. See `references/methodology.md` step 0.
 
 **Last resort only** — if you genuinely can't install it (no network, no Python): stop and have the user open **https://www.browser-harness.com/** and paste its **"prompt for LLMs"** into an agent:
 

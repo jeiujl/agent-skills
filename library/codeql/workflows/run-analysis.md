@@ -48,7 +48,7 @@ if [ -z "${DB_NAME:-}" ]; then
   # exit status, so exit 2 ("codeql not on this shell's PATH" — a fresh shell each block,
   # so the preflight's PATH does not carry) would arrive here as an empty list and be
   # reported as "No CodeQL database found" for a project that has several.
-  if ! DB_LIST=$("{baseDir}/scripts/find_databases.sh" "${OUTPUT_DIR:-.}" .); then
+  if ! DB_LIST=$("${CLAUDE_SKILL_DIR}/scripts/find_databases.sh" "${OUTPUT_DIR:-.}" .); then
     echo "ERROR: database discovery failed — see the message above" >&2
     exit 1
   fi
@@ -211,7 +211,7 @@ here is already checked. **Run it explicitly only if the suite came from somewhe
 reused from a previous run, or hand-edited:
 
 ```bash
-uv run {baseDir}/scripts/verify_query_suite.py "$SUITE_FILE"
+uv run "${CLAUDE_SKILL_DIR}"/scripts/verify_query_suite.py "$SUITE_FILE"
 ```
 
 #### Run analysis

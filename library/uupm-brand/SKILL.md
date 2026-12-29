@@ -9,6 +9,8 @@ metadata:
 
 # Brand
 
+**Needs:** Token scripts live in the `uupm-design-system` skill next to this one.
+
 Brand identity, voice, messaging, asset management, and consistency frameworks.
 
 ## When to Use

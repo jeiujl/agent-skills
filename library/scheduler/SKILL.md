@@ -12,6 +12,8 @@ argument-hint: "[parse <reply> | free | book <contact> <time>]"
 
 # scheduler
 
+**Needs:** Google Calendar and Gmail connectors send the invite. Without them, write a calendar file the user sends.
+
 The moment someone says yes to a call, the Scheduler gets it on both calendars before the moment
 passes. One booked call is worth more than ten more follow-ups.
 

@@ -793,7 +793,21 @@ def patches():
             problems.append(f'{name}: the patch does not fit any more: ' + git('--check').stderr.strip()[:200])
 
 
-GROUPS = [claude_seo, claude_ads, trail_of_bits, addyosmani, anatomy, uupm, stitch, link_building, cavecrew, antislop, n8n, ecc, repo_scan, windows, ai_ads, folder_names, patches]
+def claude_paths():
+    """Claude Code fills in ${CLAUDE_SKILL_DIR}. It leaves {baseDir} as literal text, so a command that uses it cannot find the skill's own scripts."""
+    for root, dirs, files in os.walk(LIB):
+        dirs[:] = [d for d in dirs if d not in ('node_modules', '__pycache__')]
+        for name in files:
+            if not name.endswith(('.md', '.py', '.sh', '.js', '.txt')):
+                continue
+            path = os.path.join(root, name)
+            text = read(path)
+            if '{baseDir}' not in text:
+                continue
+            write(path, text.replace('{baseDir}', SKILL_DIR))
+
+
+GROUPS = [claude_seo, claude_ads, trail_of_bits, addyosmani, anatomy, uupm, stitch, link_building, cavecrew, antislop, n8n, ecc, repo_scan, windows, ai_ads, folder_names, claude_paths, patches]
 
 
 def main():

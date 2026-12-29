@@ -12,6 +12,8 @@ metadata:
 
 # SEO: Universal SEO Analysis Skill
 
+**Needs:** Python 3.11 to 3.14. First use: run the setup command in the Runtime section. PDF reports also need Pango; otherwise use HTML.
+
 **Invocation:** `/seo $1 $2` where `$1` is the command and `$2` is the URL or argument.
 
 **Runtime:** This skill's folder is `${CLAUDE_SKILL_DIR}`. If you see a variable there and not a path, your agent doesn't fill it in: use the full path of the folder this SKILL.md is in. Do the same for `CLAUDE_SKILL_DIR` in the reference files, where it is never filled in.

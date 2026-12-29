@@ -5,6 +5,8 @@ description: "Process new sources dropped in the user's central brain (Obsidian 
 
 # Ingest sources into the brain
 
+**Needs:** the same CentralBrain setup as `brain-save`, plus files in the vault's `05 Raw` folder.
+
 ## Find the vault
 Use the first one that exists:
 1. The `CENTRALBRAIN_DIR` environment variable.

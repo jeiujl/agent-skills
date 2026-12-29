@@ -12,6 +12,8 @@ allowed-tools:
 
 # Extract Static HTML
 
+**Needs:** Node, Chrome, and puppeteer. No Stitch account.
+
 Extract a self-contained static HTML file from any web application.
 
 ## Which Strategy to Use

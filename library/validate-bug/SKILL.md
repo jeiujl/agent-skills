@@ -5,6 +5,8 @@ description: Use when a bug PoC package needs an independent rerun and judgment 
 
 # Validate Bug
 
+**Needs:** uv, or Python 3.13+, and the `patching-bugs` skill next to this one.
+
 ## When to Use
 
 Use after `reproduce-bug` has supplied a finding and PoC package. Read the

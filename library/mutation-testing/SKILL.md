@@ -7,6 +7,8 @@ allowed-tools: Read Write Bash Grep
 
 # Mutation Testing (mewt/muton)
 
+**Needs:** Running mutation tests needs mewt or muton. Explaining results the user already has needs neither.
+
 Routes to the right mutation testing workflow and loads the references that workflow needs.
 
 > **Note**: muton and mewt share identical interfaces. Examples use `mewt`; substitute `muton` and its file names (`muton.toml`, `muton.sqlite`) for muton projects.

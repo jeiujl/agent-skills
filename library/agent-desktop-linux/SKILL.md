@@ -10,6 +10,8 @@ description: >
 
 # agent-desktop on Linux
 
+**Needs:** a Linux desktop and the agent-desktop CLI.
+
 Use the core skill's headless observe, act, verify workflow. A platform capability
 never authorizes `--headed`; only the user's explicit request does.
 

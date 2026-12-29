@@ -4,7 +4,7 @@ All commands here are read-only and run **without sudo**. Verified on macOS 26 /
 
 ## Collection script (run as one batched process)
 
-Run this with `start_process` (timeout ~30s). It prints labeled sections you can parse.
+Run this in one shell call (timeout ~30s). It prints labeled sections you can parse.
 
 ```bash
 zsh -c '

@@ -7,6 +7,8 @@ hidden: true
 
 # agent-browser
 
+**Needs:** Install once: `npm i -g agent-browser && agent-browser install`. That downloads Chrome. On Windows, run the same commands in a terminal where npm is on PATH.
+
 Fast browser automation CLI for AI agents. Chrome/Chromium via CDP with accessibility-tree snapshots and compact `@eN` element refs.
 
 Install: `npm i -g agent-browser && agent-browser install`

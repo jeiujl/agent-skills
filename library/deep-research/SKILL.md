@@ -7,6 +7,8 @@ metadata:
 
 # Deep Research
 
+**Needs:** Uses Exa or Firecrawl when those MCP servers are connected. Without them, use your own web search.
+
 > **Drift-prone skill.** Firecrawl/Exa MCP tool names, quotas, and result
 > shapes change. Verify the configured MCP tools and current API docs before
 > promising coverage or quoting live source counts.

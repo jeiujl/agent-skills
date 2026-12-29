@@ -158,7 +158,7 @@ MUST_PASS = (
     # The wrapper sets pipefail itself.
     'run_logged codeql database create "$DB_NAME" --language=cpp',
     # `. build_log.sh` runs `set -o pipefail`, so the rest of the block is genuinely safe.
-    f'. "{{baseDir}}/scripts/build_log.sh"\n{_BARE_TEE}\n',
+    f'. "{${CLAUDE_SKILL_DIR}}/scripts/build_log.sh"\n{_BARE_TEE}\n',
 )
 
 
@@ -209,7 +209,7 @@ def test_helper_uses_are_sourced_in_the_same_block() -> None:
     assert not offenders, (
         "a block uses a build_log.sh helper without sourcing it. Each block is a separate "
         "Bash call, so the helper is undefined there and the line exits 127. Add `. "
-        '"{baseDir}/scripts/build_log.sh" || exit 1` to the block:\n  ' + "\n  ".join(offenders)
+        '"${CLAUDE_SKILL_DIR}/scripts/build_log.sh" || exit 1` to the block:\n  ' + "\n  ".join(offenders)
     )
 
 
@@ -221,8 +221,8 @@ HELPERS_MUST_FLAG = (
 )
 
 HELPERS_MUST_PASS = (
-    '. "{baseDir}/scripts/build_log.sh" || exit 1\nlog_step "building"',
-    "source {baseDir}/scripts/build_log.sh\nrun_logged make",
+    '. "${CLAUDE_SKILL_DIR}/scripts/build_log.sh" || exit 1\nlog_step "building"',
+    "source ${CLAUDE_SKILL_DIR}/scripts/build_log.sh\nrun_logged make",
     # A comment about the helpers, not a call. Blocks carry those.
     "# run_logged returns the build's exit status. Check it before moving on.",
 )
@@ -578,20 +578,20 @@ def test_discovery_exit_status_is_observed() -> None:
     assert not offenders, (
         "a block reads find_databases.sh through a process substitution, whose exit status "
         "is unobservable, so exit 2 (no codeql on PATH) reads as an empty result. Use "
-        '`if ! DB_LIST=$("{baseDir}/scripts/find_databases.sh" …); then … fi` and loop over '
+        '`if ! DB_LIST=$("${CLAUDE_SKILL_DIR}/scripts/find_databases.sh" …); then … fi` and loop over '
         '`<<<"$DB_LIST"`:\n  ' + "\n  ".join(offenders)
     )
 
 
 DISCOVERY_MUST_FLAG = (
-    'done < <("{baseDir}/scripts/find_databases.sh" "${OUTPUT_DIR:-.}" .)',
+    'done < <("${CLAUDE_SKILL_DIR}/scripts/find_databases.sh" "${OUTPUT_DIR:-.}" .)',
     "done < <(find_databases.sh)",
     # Spacing between the redirect and the substitution is the caller's habit, not a signal.
-    'done <  <("{baseDir}/scripts/find_databases.sh" .)',
+    'done <  <("${CLAUDE_SKILL_DIR}/scripts/find_databases.sh" .)',
 )
 
 DISCOVERY_MUST_PASS = (
-    'if ! DB_LIST=$("{baseDir}/scripts/find_databases.sh" "${OUTPUT_DIR:-.}" .); then',
+    'if ! DB_LIST=$("${CLAUDE_SKILL_DIR}/scripts/find_databases.sh" "${OUTPUT_DIR:-.}" .); then',
     'done <<<"$DB_LIST"',
     # Prose about the script, which the blocks carry above every call site.
     "# Command substitution, not `done < <(...)`: find_databases.sh exits 2 when codeql is "

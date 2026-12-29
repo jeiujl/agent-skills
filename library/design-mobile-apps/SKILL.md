@@ -7,6 +7,8 @@ metadata:
 
 # Designing with Sleek
 
+**Needs:** a Sleek account and SLEEK_API_KEY. Never ask for the key in chat.
+
 [![Design mobile apps in minutes](https://raw.githubusercontent.com/sleekdotdesign/agent-skills/main/assets/hero.png)](https://sleek.design)
 
 ## Overview

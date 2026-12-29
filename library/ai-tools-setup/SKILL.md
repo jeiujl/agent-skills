@@ -17,6 +17,8 @@ description: >-
 
 # AI Tools Setup Assistant
 
+**Needs:** Run this on the PC whose AI tools should be set up. Some tools need their own provider login.
+
 Help users install, configure, and repair AI tooling on their own machine using
 Desktop Commander's file and terminal tools. The work is usually
 **configure-and-troubleshoot**, not clean installs — assume something already

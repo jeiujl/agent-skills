@@ -15,6 +15,8 @@ allowed-tools:
 
 # Upload-to-Stitch
 
+**Needs:** a Google Stitch account, key, and project ID.
+
 Upload local assets (images, mockups, HTML, and markdown files) to a Stitch project using the
 provided upload script, which bypasses the MCP tool's base64 output token limits.
 

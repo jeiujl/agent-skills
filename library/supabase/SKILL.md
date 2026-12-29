@@ -8,6 +8,8 @@ metadata:
 
 # Supabase
 
+**Needs:** a Supabase account, signed in through its MCP server or CLI.
+
 ## Core Principles
 
 **1. Supabase changes frequently — verify against changelog and current docs before implementing.**

@@ -560,6 +560,62 @@
   "core": true
  },
  {
+  "name": "agent-desktop",
+  "kind": "library",
+  "category": "desktop",
+  "source": "vercel-labs/agent-desktop",
+  "license": "Apache-2.0",
+  "commit": "ae0ebde7055adf08990b02e92cbd47dddf2c56ef",
+  "path": "skills/agent-desktop",
+  "original": "agent-desktop",
+  "desc": "Operate desktop apps on macOS, Windows, and Linux through native accessibility trees with agent-desktop.",
+  "needs": "agent-desktop CLI (`-SetupAgentDesktop`); controls this PC, not a cloud machine",
+  "scripts": false,
+  "core": true
+ },
+ {
+  "name": "agent-desktop-linux",
+  "kind": "library",
+  "category": "desktop",
+  "source": "vercel-labs/agent-desktop",
+  "license": "Apache-2.0",
+  "commit": "ae0ebde7055adf08990b02e92cbd47dddf2c56ef",
+  "path": "skills/agent-desktop-linux",
+  "original": "agent-desktop-linux",
+  "desc": "Linux setup and troubleshooting for agent-desktop: the AT-SPI bus, toolkit identity, X11 versus Wayland, capture consent, and headless refusals.",
+  "needs": "a Linux desktop + agent-desktop CLI (`--setup-agent-desktop`)",
+  "scripts": false,
+  "core": false
+ },
+ {
+  "name": "agent-desktop-macos",
+  "kind": "library",
+  "category": "desktop",
+  "source": "vercel-labs/agent-desktop",
+  "license": "Apache-2.0",
+  "commit": "ae0ebde7055adf08990b02e92cbd47dddf2c56ef",
+  "path": "skills/agent-desktop-macos",
+  "original": "agent-desktop-macos",
+  "desc": "macOS setup and troubleshooting for agent-desktop: accessibility permissions, native element identity, application-owned surfaces, and headless refusals.",
+  "needs": "a Mac + agent-desktop CLI (`--setup-agent-desktop`)",
+  "scripts": false,
+  "core": false
+ },
+ {
+  "name": "agent-desktop-windows",
+  "kind": "library",
+  "category": "desktop",
+  "source": "vercel-labs/agent-desktop",
+  "license": "Apache-2.0",
+  "commit": "ae0ebde7055adf08990b02e92cbd47dddf2c56ef",
+  "path": "skills/agent-desktop-windows",
+  "original": "agent-desktop-windows",
+  "desc": "Windows setup and troubleshooting for agent-desktop: PowerShell refs, interactive sessions, UIPI, foreground-safe routes, and verification.",
+  "needs": "a Windows PC + agent-desktop CLI (`-SetupAgentDesktop`)",
+  "scripts": false,
+  "core": false
+ },
+ {
   "name": "agent-reach",
   "kind": "library",
   "category": "research",
@@ -569,7 +625,7 @@
   "path": "agent_reach/skill",
   "original": "agent-reach",
   "desc": "Read and search platform content when built-in web tools cannot retrieve it; manage Agent Reach channels and sessions.",
-  "needs": "uv + Agent Reach CLI (official GitHub package; see tools/SETUP.md)",
+  "needs": "uv + the pinned Agent Reach install in tools/SETUP.md",
   "scripts": false,
   "core": false
  },
@@ -628,6 +684,20 @@
   "needs": "",
   "scripts": false,
   "core": true
+ },
+ {
+  "name": "ai-tools-setup",
+  "kind": "library",
+  "category": "desktop",
+  "source": "wonderwhy-er/DesktopCommanderMCP",
+  "license": "MIT",
+  "commit": "d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b",
+  "path": "skills/ai-tools-setup",
+  "original": "ai-tools-setup",
+  "desc": "Set up, connect, validate, and repair Claude Desktop and MCP servers using Desktop Commander — inspecting and fixing mcp.json / claude_desktop_config.json, getting MCP servers to c",
+  "needs": "Desktop Commander MCP server",
+  "scripts": false,
+  "core": false
  },
  {
   "name": "algorithmic-art",
@@ -994,6 +1064,62 @@
   "core": false
  },
  {
+  "name": "brain-ingest",
+  "kind": "library",
+  "category": "brain",
+  "source": "jeiujl (written for this library)",
+  "license": "",
+  "commit": "",
+  "path": "library/brain-ingest",
+  "original": "brain-ingest",
+  "desc": "File new sources from the vault's raw inbox (web clippings, claude.ai or ChatGPT exports, Codex logs, files) into session, knowledge and project notes.",
+  "needs": "CentralBrain vault (`-SetupCentralBrain`)",
+  "scripts": false,
+  "core": true
+ },
+ {
+  "name": "brain-lint",
+  "kind": "library",
+  "category": "brain",
+  "source": "jeiujl (written for this library)",
+  "license": "",
+  "commit": "",
+  "path": "library/brain-lint",
+  "original": "brain-lint",
+  "desc": "Health-check the central brain: broken links and properties, contradictions, stale statuses, duplicates, orphan notes and inbox items.",
+  "needs": "CentralBrain vault (`-SetupCentralBrain`) + Python",
+  "scripts": false,
+  "core": true
+ },
+ {
+  "name": "brain-query",
+  "kind": "library",
+  "category": "brain",
+  "source": "jeiujl (written for this library)",
+  "license": "",
+  "commit": "",
+  "path": "library/brain-query",
+  "original": "brain-query",
+  "desc": "Answer from your central brain instead of re-reading old chats, citing the notes used; keeps answers worth reusing as knowledge notes.",
+  "needs": "CentralBrain vault (`-SetupCentralBrain`)",
+  "scripts": false,
+  "core": true
+ },
+ {
+  "name": "brain-save",
+  "kind": "library",
+  "category": "brain",
+  "source": "jeiujl (written for this library)",
+  "license": "",
+  "commit": "",
+  "path": "library/brain-save",
+  "original": "brain-save",
+  "desc": "Save the current session into your central brain (Obsidian vault): session note, updated project, repo, client and tool notes, log, maps, commit and push.",
+  "needs": "CentralBrain vault (`-SetupCentralBrain`)",
+  "scripts": false,
+  "core": true
+ },
+ {
   "name": "brainstorming",
   "kind": "library",
   "category": "workflow",
@@ -1101,7 +1227,7 @@
   "path": "skills/browser-use",
   "original": "browser-use",
   "desc": "Direct browser control via CDP for web interaction: automation, scraping, testing, screenshots, and site/app work.",
-  "needs": "browser-use CLI (uv tool install browser-use)",
+  "needs": "uv tool install browser-use; Chrome remote debugging on the PC",
   "scripts": false,
   "core": false
  },
@@ -1652,6 +1778,20 @@
   "core": false
  },
  {
+  "name": "computer-health-check",
+  "kind": "library",
+  "category": "desktop",
+  "source": "wonderwhy-er/DesktopCommanderMCP",
+  "license": "MIT",
+  "commit": "d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b",
+  "path": "skills/computer-health-check",
+  "original": "computer-health-check",
+  "desc": "Run a comprehensive, read-only health check on the user's computer and return a scored chat summary with prioritized, plain-English recommendations and safe cleanup suggestions.",
+  "needs": "run on the PC being checked; Claude Code shell is enough",
+  "scripts": false,
+  "core": false
+ },
+ {
   "name": "constraint-driven-development",
   "kind": "library",
   "category": "workflow",
@@ -2016,6 +2156,20 @@
   "core": true
  },
  {
+  "name": "desktop-commander-overview",
+  "kind": "library",
+  "category": "desktop",
+  "source": "wonderwhy-er/DesktopCommanderMCP",
+  "license": "MIT",
+  "commit": "d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b",
+  "path": "skills/desktop-commander-overview",
+  "original": "desktop-commander-overview",
+  "desc": "Use for Desktop Commander MCP capabilities — persistent shells and REPLs, long-running processes, filesystem beyond the workspace, structured files (.xlsx, .docx, .pdf, images) and",
+  "needs": "Desktop Commander MCP server",
+  "scripts": false,
+  "core": false
+ },
+ {
   "name": "devcontainer-setup",
   "kind": "library",
   "category": "backend",
@@ -2250,6 +2404,20 @@
   "original": "doubt-driven-development",
   "desc": "Subjects every non-trivial decision to a fresh-context adversarial review before it stands.",
   "needs": "",
+  "scripts": false,
+  "core": false
+ },
+ {
+  "name": "draft-outreach",
+  "kind": "library",
+  "category": "sales",
+  "source": "anthropics/knowledge-work-plugins",
+  "license": "Apache-2.0",
+  "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+  "path": "sales/skills/draft-outreach",
+  "original": "draft-outreach",
+  "desc": "Draft a personalized outreach email or multi-touch sequence. Draft-only until the user explicitly approves a send, a sequence enrollment, or a CRM change.",
+  "needs": "optional email or CRM connector; explicit approval before any send, sequence add, or CRM write",
   "scripts": false,
   "core": false
  },
@@ -2604,6 +2772,20 @@
   "core": false
  },
  {
+  "name": "gestures",
+  "kind": "library",
+  "category": "motion",
+  "source": "emilkowalski/skills",
+  "license": "MIT",
+  "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+  "path": "skills/gestures",
+  "original": "gestures",
+  "desc": "Build drag, swipe, and sheet interactions that track the finger 1:1 and stay interruptible.",
+  "needs": "",
+  "scripts": false,
+  "core": false
+ },
+ {
   "name": "gh-cli",
   "kind": "library",
   "category": "security",
@@ -2697,7 +2879,7 @@
   "path": "library/gods-eye-view",
   "original": "gods-eye-view",
   "desc": "God's Eye View: a live 3D globe of public signals (flights, ships, satellites, cameras, quakes, fires, weather) that Claude can drive through its MCP server.",
-  "needs": "git + Node.js 24.14+ (or Pinokio); optional keys; MCP via claude mcp add (see tools/SETUP.md)",
+  "needs": "Node.js 24.14+ or Pinokio; optional keys for ship and fire layers",
   "scripts": false,
   "core": false
  },
@@ -2725,7 +2907,7 @@
   "path": "graphify",
   "original": "graphify",
   "desc": "Use for any question about a codebase, its architecture, file relationships, or project content — especially when graphify-out/ exists, where the question should be treated as a gr",
-  "needs": "Python 3.10+ and the graphifyy package (install.ps1 -SetupGraphify)",
+  "needs": "graphifyy (`-SetupGraphify`)",
   "scripts": false,
   "core": true
  },
@@ -3682,6 +3864,20 @@
   "core": true
  },
  {
+  "name": "knowledge-base",
+  "kind": "library",
+  "category": "desktop",
+  "source": "wonderwhy-er/DesktopCommanderMCP",
+  "license": "MIT",
+  "commit": "d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b",
+  "path": "skills/knowledge-base",
+  "original": "knowledge-base",
+  "desc": "Create and maintain a Markdown knowledge base that any AI agent can read, search, and update.",
+  "needs": "Desktop Commander MCP server",
+  "scripts": false,
+  "core": false
+ },
+ {
   "name": "last30days",
   "kind": "library",
   "category": "research",
@@ -3691,7 +3887,7 @@
   "path": "skills/last30days",
   "original": "last30days",
   "desc": "Research what people actually say about any topic in the last 30 days.",
-  "needs": "Python 3; optional keys for more sources",
+  "needs": "Python 3; optional keys for TikTok, Instagram, Threads, LinkedIn, X, Bluesky",
   "scripts": true,
   "core": true
  },
@@ -4237,7 +4433,7 @@
   "path": "skills/n8n-subworkflows",
   "original": "n8n-subworkflows",
   "desc": "Build reusable, composable n8n sub-workflows.",
-  "needs": "n8n-mcp server (N8N_API_KEY)",
+  "needs": "n8n-mcp server; your n8n address and N8N_API_KEY",
   "scripts": false,
   "core": false
  },
@@ -4270,6 +4466,20 @@
   "core": true
  },
  {
+  "name": "nano-banana-parallax",
+  "kind": "library",
+  "category": "design",
+  "source": "google-gemini/demolab",
+  "license": "Apache-2.0",
+  "commit": "19edd061dae1c4d792928177b7b8a16f0de8e7b6",
+  "path": "skills/nano-banana-parallax",
+  "original": "nano-banana-parallax",
+  "desc": "Builds scroll-driven 4K multi-plane 2.5D parallax storytelling websites using Gemini image generation and Playwright checks.",
+  "needs": "GEMINI_API_KEY or GOOGLE_API_KEY; Node 22+; Playwright",
+  "scripts": true,
+  "core": false
+ },
+ {
   "name": "nextjs-turbopack",
   "kind": "library",
   "category": "frontend",
@@ -4294,6 +4504,20 @@
   "original": "observability-and-instrumentation",
   "desc": "Instruments code so production behavior is visible and diagnosable.",
   "needs": "",
+  "scripts": false,
+  "core": false
+ },
+ {
+  "name": "obsidian-vault",
+  "kind": "library",
+  "category": "desktop",
+  "source": "wonderwhy-er/DesktopCommanderMCP",
+  "license": "MIT",
+  "commit": "d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b",
+  "path": "skills/obsidian-vault",
+  "original": "obsidian-vault",
+  "desc": "Organize Obsidian vaults with MOCs, wikilinks, frontmatter/properties, dashboards, orphan-note checks, and cleanup workflows.",
+  "needs": "Desktop Commander MCP server, Obsidian",
   "scripts": false,
   "core": false
  },
@@ -4657,7 +4881,7 @@
   "path": "prisma-compute",
   "original": "prisma-compute",
   "desc": "Deploy and operate apps on Prisma Compute with the Prisma 8 CLI.",
-  "needs": "Prisma Data Platform account",
+  "needs": "optional free Prisma account to deploy",
   "scripts": false,
   "core": false
  },
@@ -5049,7 +5273,7 @@
   "path": "record-keeper",
   "original": "record-keeper",
   "desc": "Logs every email and call to the board from your inbox and call notes, so you never update a CRM by hand.",
-  "needs": "Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together",
+  "needs": "a Gmail connector, or pasted emails",
   "scripts": true,
   "core": true
  },
@@ -5376,6 +5600,20 @@
   "core": true
  },
  {
+  "name": "reverse-engineer-marketing",
+  "kind": "library",
+  "category": "marketing",
+  "source": "coreyhaines31/marketingskills",
+  "license": "MIT",
+  "commit": "47035bbd89c1b472dc54c011189d234d68e9c234",
+  "path": "skills/reverse-engineer-marketing",
+  "original": "reverse-engineer-marketing",
+  "desc": "Reconstruct how a company grew from public data and identify weaknesses and marketing opportunities.",
+  "needs": "Node.js 18+; optional paid data keys",
+  "scripts": true,
+  "core": false
+ },
+ {
   "name": "review-animations",
   "kind": "library",
   "category": "motion",
@@ -5441,7 +5679,7 @@
   "path": "sales-coach",
   "original": "sales-coach",
   "desc": "Reads your sales call's live captions and suggests what to say when an objection comes up, plus a post-call review.",
-  "needs": "Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together; Claude in Chrome for live calls",
+  "needs": "pasted transcript works anywhere; live coaching needs Meet + Claude in Chrome",
   "scripts": true,
   "core": true
  },
@@ -5497,7 +5735,7 @@
   "path": "scheduler",
   "original": "scheduler",
   "desc": "Turns \"Thursday at 2 works\" into a calendar invite with a Meet link, checking for clashes first.",
-  "needs": "Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together",
+  "needs": "Google Calendar and Gmail connectors, or a calendar file",
   "scripts": true,
   "core": true
  },
@@ -5525,7 +5763,7 @@
   "path": "library/scrapling",
   "original": "scrapling",
   "desc": "Scrape public web pages politely with Scrapling: HTTP fetcher, adaptive selectors that survive redesigns, a CLI that saves pages as Markdown, spiders that obey robots.txt, and an MCP server. No logins, no anti-bot bypass.",
-  "needs": "Python 3.10+ and scrapling[fetchers]==0.5.2 (pip); optional browser and MCP server (see tools/SETUP.md)",
+  "needs": "Python 3.10+ and scrapling[fetchers]==0.5.2",
   "scripts": false,
   "core": true
  },
@@ -6384,6 +6622,34 @@
   "core": false
  },
  {
+  "name": "stageshow",
+  "kind": "library",
+  "category": "design",
+  "source": "benjitaylor/skills",
+  "license": "MIT",
+  "commit": "299140fafd08df55a9c234e610c3f64af3f45531",
+  "path": "stageshow",
+  "original": "stageshow",
+  "desc": "Build faux product UI that looks like a real product, as a still illustration or an animated demo with a cursor.",
+  "needs": "Node.js 20.19+; Playwright Chromium to film",
+  "scripts": true,
+  "core": false
+ },
+ {
+  "name": "statechart",
+  "kind": "library",
+  "category": "testing",
+  "source": "cursor/plugins",
+  "license": "MIT",
+  "commit": "21a2ea88a5d73022a8f8079f6a710399e343113b",
+  "path": "pstack/skills/statechart",
+  "original": "statechart",
+  "desc": "Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid.",
+  "needs": "Node 22.18+; Java and TLC, or Lean v4.34.1",
+  "scripts": true,
+  "core": false
+ },
+ {
   "name": "stitch-code-to-design",
   "kind": "library",
   "category": "design",
@@ -6393,7 +6659,7 @@
   "path": "plugins/stitch-design/skills/code-to-design",
   "original": "stitch::code-to-design",
   "desc": "- Convert frontend code (Vite, React, Angular, Vue, etc.) to a Stitch Design by chaining static HTML extraction, design system extraction, and file upload.",
-  "needs": "Google Stitch MCP server",
+  "needs": "Google Stitch account + MCP server; Node and Chrome",
   "scripts": false,
   "core": false
  },
@@ -6435,7 +6701,7 @@
   "path": "plugins/stitch-design/skills/generate-design",
   "original": "stitch::generate-design",
   "desc": "- Generate new screens from text prompts or images, edit existing screens with prompts and design system tokens, and generate design variants using Stitch MCP.",
-  "needs": "Google Stitch MCP server",
+  "needs": "Google Stitch account + MCP server",
   "scripts": false,
   "core": false
  },
@@ -6449,7 +6715,7 @@
   "path": "plugins/stitch-utilities/skills/stitch-loop",
   "original": "stitch-loop",
   "desc": "Teaches agents to iteratively build websites using Stitch with an autonomous baton-passing loop pattern",
-  "needs": "Google Stitch MCP server",
+  "needs": "Google Stitch account + MCP server",
   "scripts": false,
   "core": false
  },
@@ -6463,7 +6729,7 @@
   "path": "plugins/stitch-design/skills/manage-design-system",
   "original": "stitch::manage-design-system",
   "desc": "- Manage design systems in Stitch using MCP tools.",
-  "needs": "Google Stitch MCP server",
+  "needs": "Google Stitch account + MCP server",
   "scripts": false,
   "core": false
  },
@@ -6477,7 +6743,7 @@
   "path": "plugins/stitch-build/skills/react-components",
   "original": "stitch::react-components",
   "desc": "- Converts Stitch designs into modular Vite and React components, or syncs/updates existing React components to align with the latest Stitch designs, using system-level networking ",
-  "needs": "Google Stitch MCP server",
+  "needs": "Google Stitch account + MCP server",
   "scripts": true,
   "core": false
  },
@@ -6491,7 +6757,7 @@
   "path": "plugins/stitch-build/skills/react-native",
   "original": "stitch::react-native",
   "desc": "- Convert Stitch HTML designs to React Native components, or syncs/updates existing native components to align with the latest Stitch designs, using StyleSheet.",
-  "needs": "Google Stitch MCP server",
+  "needs": "Google Stitch account + MCP server",
   "scripts": true,
   "core": false
  },
@@ -6706,6 +6972,20 @@
   "core": false
  },
  {
+  "name": "terminal",
+  "kind": "library",
+  "category": "desktop",
+  "source": "wonderwhy-er/DesktopCommanderMCP",
+  "license": "MIT",
+  "commit": "d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b",
+  "path": "skills/terminal",
+  "original": "terminal",
+  "desc": "Use Desktop Commander for terminal and command-line work, especially anything that needs a shell whose state persists across turns: Python/Node REPLs, database shells, dev servers ",
+  "needs": "Desktop Commander MCP server; Claude Code shell already runs commands",
+  "scripts": false,
+  "core": false
+ },
+ {
   "name": "test-driven-development",
   "kind": "library",
   "category": "testing",
@@ -6860,6 +7140,20 @@
   "core": false
  },
  {
+  "name": "ui-research",
+  "kind": "library",
+  "category": "design",
+  "source": "emilkowalski/skills",
+  "license": "MIT",
+  "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+  "path": "skills/ui-research",
+  "original": "ui-research",
+  "desc": "Study existing products, components, and docs before designing a UI, then recommend exact implementation details.",
+  "needs": "",
+  "scripts": false,
+  "core": false
+ },
+ {
   "name": "ui-ux-pro-max",
   "kind": "library",
   "category": "design",
@@ -6869,7 +7163,7 @@
   "path": ".claude/skills/ui-ux-pro-max",
   "original": "ui-ux-pro-max",
   "desc": "UI/UX design intelligence for web, mobile, and desktop.",
-  "needs": "",
+  "needs": "Python 3",
   "scripts": true,
   "core": true
  },
@@ -6899,6 +7193,20 @@
   "desc": "Caveman at maximum compression: fragments, one word when one word is enough, each fact once.",
   "needs": "",
   "scripts": false,
+  "core": false
+ },
+ {
+  "name": "unslop",
+  "kind": "library",
+  "category": "design",
+  "source": "heydamir/unslop",
+  "license": "CC-BY-4.0",
+  "commit": "86c7e48a902b3ebab404a79489efdf16ae068773",
+  "path": "skills/unslop",
+  "original": "unslop",
+  "desc": "Redesign generic AI-looking pages through ordered passes over spacing, color, type, layout, copy, and motion. By Damir Sokolovsky.",
+  "needs": "Node.js; Playwright for snapshots; ffmpeg for story video",
+  "scripts": true,
   "core": false
  },
  {
@@ -6939,7 +7247,7 @@
   "path": "skills/using-n8n-mcp-skills",
   "original": "using-n8n-mcp-skills",
   "desc": "Use when building, editing, validating, testing, or debugging an n8n workflow through the n8n-mcp MCP server — designing a flow, configuring a node, writing an expression or Code n",
-  "needs": "n8n-mcp server (N8N_API_KEY)",
+  "needs": "n8n-mcp server (npx n8n-mcp)",
   "scripts": false,
   "core": false
  },
@@ -7350,6 +7658,20 @@
   "core": false
  },
  {
+  "name": "workers-best-practices",
+  "kind": "library",
+  "category": "backend",
+  "source": "cloudflare/skills",
+  "license": "Apache-2.0",
+  "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+  "path": "skills/workers-best-practices",
+  "original": "workers-best-practices",
+  "desc": "Cloudflare Workers best practices for production applications.",
+  "needs": "Cloudflare account only to deploy",
+  "scripts": false,
+  "core": false
+ },
+ {
   "name": "write-swift",
   "kind": "library",
   "category": "frontend",
@@ -7474,201 +7796,5 @@
   "needs": "git (installed from source)",
   "scripts": false,
   "core": false
- },
- {
-  "name": "agent-desktop",
-  "kind": "library",
-  "category": "desktop",
-  "source": "vercel-labs/agent-desktop",
-  "license": "Apache-2.0",
-  "commit": "ae0ebde7055adf08990b02e92cbd47dddf2c56ef",
-  "path": "skills/agent-desktop",
-  "original": "agent-desktop",
-  "desc": "Operate desktop apps on macOS, Windows, and Linux through native accessibility trees with agent-desktop.",
-  "needs": "agent-desktop CLI (`-SetupAgentDesktop`)",
-  "scripts": false,
-  "core": true
- },
- {
-  "name": "agent-desktop-windows",
-  "kind": "library",
-  "category": "desktop",
-  "source": "vercel-labs/agent-desktop",
-  "license": "Apache-2.0",
-  "commit": "ae0ebde7055adf08990b02e92cbd47dddf2c56ef",
-  "path": "skills/agent-desktop-windows",
-  "original": "agent-desktop-windows",
-  "desc": "Windows setup and troubleshooting for agent-desktop: PowerShell refs, interactive sessions, UIPI, foreground-safe routes, and verification.",
-  "needs": "a Windows PC + agent-desktop CLI (`-SetupAgentDesktop`)",
-  "scripts": false,
-  "core": false
- },
- {
-  "name": "agent-desktop-macos",
-  "kind": "library",
-  "category": "desktop",
-  "source": "vercel-labs/agent-desktop",
-  "license": "Apache-2.0",
-  "commit": "ae0ebde7055adf08990b02e92cbd47dddf2c56ef",
-  "path": "skills/agent-desktop-macos",
-  "original": "agent-desktop-macos",
-  "desc": "macOS setup and troubleshooting for agent-desktop: accessibility permissions, native element identity, application-owned surfaces, and headless refusals.",
-  "needs": "a Mac + agent-desktop CLI (`--setup-agent-desktop`)",
-  "scripts": false,
-  "core": false
- },
- {
-  "name": "agent-desktop-linux",
-  "kind": "library",
-  "category": "desktop",
-  "source": "vercel-labs/agent-desktop",
-  "license": "Apache-2.0",
-  "commit": "ae0ebde7055adf08990b02e92cbd47dddf2c56ef",
-  "path": "skills/agent-desktop-linux",
-  "original": "agent-desktop-linux",
-  "desc": "Linux setup and troubleshooting for agent-desktop: the AT-SPI bus, toolkit identity, X11 versus Wayland, capture consent, and headless refusals.",
-  "needs": "a Linux desktop + agent-desktop CLI (`--setup-agent-desktop`)",
-  "scripts": false,
-  "core": false
- },
- {
-  "name": "desktop-commander-overview",
-  "kind": "library",
-  "category": "desktop",
-  "source": "wonderwhy-er/DesktopCommanderMCP",
-  "license": "MIT",
-  "commit": "d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b",
-  "path": "skills/desktop-commander-overview",
-  "original": "desktop-commander-overview",
-  "desc": "Use for Desktop Commander MCP capabilities — persistent shells and REPLs, long-running processes, filesystem beyond the workspace, structured files (.xlsx, .docx, .pdf, images) and",
-  "needs": "Desktop Commander MCP server",
-  "scripts": false,
-  "core": false
- },
- {
-  "name": "terminal",
-  "kind": "library",
-  "category": "desktop",
-  "source": "wonderwhy-er/DesktopCommanderMCP",
-  "license": "MIT",
-  "commit": "d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b",
-  "path": "skills/terminal",
-  "original": "terminal",
-  "desc": "Use Desktop Commander for terminal and command-line work, especially anything that needs a shell whose state persists across turns: Python/Node REPLs, database shells, dev servers ",
-  "needs": "Desktop Commander MCP server",
-  "scripts": false,
-  "core": false
- },
- {
-  "name": "computer-health-check",
-  "kind": "library",
-  "category": "desktop",
-  "source": "wonderwhy-er/DesktopCommanderMCP",
-  "license": "MIT",
-  "commit": "d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b",
-  "path": "skills/computer-health-check",
-  "original": "computer-health-check",
-  "desc": "Run a comprehensive, read-only health check on the user's computer and return a scored chat summary with prioritized, plain-English recommendations and safe cleanup suggestions.",
-  "needs": "Desktop Commander MCP server",
-  "scripts": false,
-  "core": false
- },
- {
-  "name": "knowledge-base",
-  "kind": "library",
-  "category": "desktop",
-  "source": "wonderwhy-er/DesktopCommanderMCP",
-  "license": "MIT",
-  "commit": "d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b",
-  "path": "skills/knowledge-base",
-  "original": "knowledge-base",
-  "desc": "Create and maintain a Markdown knowledge base that any AI agent can read, search, and update.",
-  "needs": "Desktop Commander MCP server",
-  "scripts": false,
-  "core": false
- },
- {
-  "name": "ai-tools-setup",
-  "kind": "library",
-  "category": "desktop",
-  "source": "wonderwhy-er/DesktopCommanderMCP",
-  "license": "MIT",
-  "commit": "d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b",
-  "path": "skills/ai-tools-setup",
-  "original": "ai-tools-setup",
-  "desc": "Set up, connect, validate, and repair Claude Desktop and MCP servers using Desktop Commander — inspecting and fixing mcp.json / claude_desktop_config.json, getting MCP servers to c",
-  "needs": "Desktop Commander MCP server",
-  "scripts": false,
-  "core": false
- },
- {
-  "name": "obsidian-vault",
-  "kind": "library",
-  "category": "desktop",
-  "source": "wonderwhy-er/DesktopCommanderMCP",
-  "license": "MIT",
-  "commit": "d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b",
-  "path": "skills/obsidian-vault",
-  "original": "obsidian-vault",
-  "desc": "Organize Obsidian vaults with MOCs, wikilinks, frontmatter/properties, dashboards, orphan-note checks, and cleanup workflows.",
-  "needs": "Desktop Commander MCP server, Obsidian",
-  "scripts": false,
-  "core": false
- },
- {
-  "name": "brain-save",
-  "kind": "library",
-  "category": "brain",
-  "source": "jeiujl (written for this library)",
-  "license": "",
-  "commit": "",
-  "path": "library/brain-save",
-  "original": "brain-save",
-  "desc": "Save the current session into your central brain (Obsidian vault): session note, updated project, repo, client and tool notes, log, maps, commit and push.",
-  "needs": "central brain vault (`-SetupCentralBrain`)",
-  "scripts": false,
-  "core": true
- },
- {
-  "name": "brain-query",
-  "kind": "library",
-  "category": "brain",
-  "source": "jeiujl (written for this library)",
-  "license": "",
-  "commit": "",
-  "path": "library/brain-query",
-  "original": "brain-query",
-  "desc": "Answer from your central brain instead of re-reading old chats, citing the notes used; keeps answers worth reusing as knowledge notes.",
-  "needs": "central brain vault (`-SetupCentralBrain`)",
-  "scripts": false,
-  "core": true
- },
- {
-  "name": "brain-ingest",
-  "kind": "library",
-  "category": "brain",
-  "source": "jeiujl (written for this library)",
-  "license": "",
-  "commit": "",
-  "path": "library/brain-ingest",
-  "original": "brain-ingest",
-  "desc": "File new sources from the vault's raw inbox (web clippings, claude.ai or ChatGPT exports, Codex logs, files) into session, knowledge and project notes.",
-  "needs": "central brain vault (`-SetupCentralBrain`)",
-  "scripts": false,
-  "core": true
- },
- {
-  "name": "brain-lint",
-  "kind": "library",
-  "category": "brain",
-  "source": "jeiujl (written for this library)",
-  "license": "",
-  "commit": "",
-  "path": "library/brain-lint",
-  "original": "brain-lint",
-  "desc": "Health-check the central brain: broken links and properties, contradictions, stale statuses, duplicates, orphan notes and inbox items.",
-  "needs": "central brain vault (`-SetupCentralBrain`)",
-  "scripts": false,
-  "core": true
  }
 ]

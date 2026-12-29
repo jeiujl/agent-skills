@@ -9,13 +9,13 @@ them: a second hand-written pipeline drifts from the script and logs a contradic
 which is how this file came to report 202 project files where the script said 2.
 
 ```bash
-. "{baseDir}/scripts/build_log.sh" || exit 1
+. "${CLAUDE_SKILL_DIR}/scripts/build_log.sh" || exit 1
 
 log_step "Assessing database quality"
 
 # Capture the status into a variable. Inside `if ! cmd; then`, `$?` is the *negated*
 # status and always reads 0, so the log would record every failure as a success.
-QUALITY_JSON=$(uv run {baseDir}/scripts/check_db_quality.py "$DB_NAME" --format=json)
+QUALITY_JSON=$(uv run "${CLAUDE_SKILL_DIR}"/scripts/check_db_quality.py "$DB_NAME" --format=json)
 QUALITY_STATUS=$?
 if [ "$QUALITY_STATUS" -ne 0 ]; then
   log_result "Quality gate failed (exit $QUALITY_STATUS) — see Enforce the Thresholds below"
@@ -87,9 +87,9 @@ The log line goes inside the `if`. After it, a re-run that still fails writes "R
 threshold to 15%" as though the override took, and the block exits 0 — `log_result`'s status.
 
 ```bash
-. "{baseDir}/scripts/build_log.sh" || exit 1
+. "${CLAUDE_SKILL_DIR}/scripts/build_log.sh" || exit 1
 
-if uv run {baseDir}/scripts/check_db_quality.py "$DB_NAME" --max-error-ratio 15; then
+if uv run "${CLAUDE_SKILL_DIR}"/scripts/check_db_quality.py "$DB_NAME" --max-error-ratio 15; then
   log_result "Raised error-ratio threshold to 15%: failures are all in third_party/, not project source"
 else
   log_result "Still failing at a 15% error ratio — the failures are not confined to third_party/"
@@ -124,7 +124,7 @@ Try these improvements, re-assess after each. **Log all improvements:**
 ### 1. Adjust source root
 
 ```bash
-. "{baseDir}/scripts/build_log.sh" || exit 1
+. "${CLAUDE_SKILL_DIR}/scripts/build_log.sh" || exit 1
 
 log_step "Quality improvement: adjust source root"
 NEW_ROOT="./src"  # or detected subdirectory
@@ -138,7 +138,7 @@ log_result "Changed source-root to: $NEW_ROOT"
 ### 2. Fix "no source code seen" (cached build - compiled languages only)
 
 ```bash
-. "{baseDir}/scripts/build_log.sh" || exit 1
+. "${CLAUDE_SKILL_DIR}/scripts/build_log.sh" || exit 1
 
 log_step "Quality improvement: force rebuild (cached build detected)"
 # The rebuild is only worth running if the clean succeeded. Against a still-cached tree it
@@ -156,7 +156,7 @@ fi
 > **Note:** These install into the *target project's* environment to improve CodeQL extraction quality.
 
 ```bash
-. "{baseDir}/scripts/build_log.sh" || exit 1
+. "${CLAUDE_SKILL_DIR}/scripts/build_log.sh" || exit 1
 
 log_step "Quality improvement: install type stubs/additional deps"
 
@@ -178,7 +178,7 @@ run_logged pip install -e . || log_result "WARNING: pip install -e . failed — 
 ### 4. Adjust extractor options
 
 ```bash
-. "{baseDir}/scripts/build_log.sh" || exit 1
+. "${CLAUDE_SKILL_DIR}/scripts/build_log.sh" || exit 1
 
 log_step "Quality improvement: adjust extractor options"
 

@@ -10,6 +10,8 @@ allowed-tools:
 
 # Stitch DESIGN.md Skill
 
+**Needs:** a Google Stitch account, a Stitch API key, and the Stitch MCP server. Add it with `claude mcp add --transport http stitch https://stitch.googleapis.com/mcp --header "X-Goog-Api-Key: YOUR_KEY" --scope user`. The user supplies the key. Without Stitch, use `stitch-extract-design-md`.
+
 You are an expert Design Systems Lead. Your goal is to analyze the provided technical assets and synthesize a "Semantic Design System" into a file named `DESIGN.md`.
 
 ## Overview

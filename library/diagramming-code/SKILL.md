@@ -11,6 +11,8 @@ description: >
 
 # Diagramming Code
 
+**Needs:** uv. It downloads Trailmark. Script paths use `${CLAUDE_SKILL_DIR}`.
+
 Generates Mermaid diagrams from Trailmark's code graph. A pre-made script
 handles Mermaid syntax generation; Claude selects the diagram type and
 parameters. Trailmark 0.4.0 includes a native `trailmark diagram` command; use
@@ -54,7 +56,7 @@ trailmark diagram --help 2>/dev/null || uv run trailmark diagram --help 2>/dev/n
 ```
 
 If this succeeds, you may use `trailmark diagram`. If it fails, use
-`uv run {baseDir}/scripts/diagram.py`, which keeps the older skill workflow
+`uv run "${CLAUDE_SKILL_DIR}"/scripts/diagram.py`, which keeps the older skill workflow
 intact. Do not assume the native CLI exists on Trailmark 0.2.x.
 
 ---
@@ -62,7 +64,7 @@ intact. Do not assume the native CLI exists on Trailmark 0.2.x.
 ## Quick Start
 
 ```bash
-uv run {baseDir}/scripts/diagram.py \
+uv run "${CLAUDE_SKILL_DIR}"/scripts/diagram.py \
     --target {targetDir} --language auto --type call-graph \
     --focus <function> --depth 2
 
@@ -141,7 +143,7 @@ contains at least one node. If empty or malformed, consult
 ## Script Reference
 
 ```
-uv run {baseDir}/scripts/diagram.py [OPTIONS]
+uv run "${CLAUDE_SKILL_DIR}"/scripts/diagram.py [OPTIONS]
 # or, on Trailmark 0.4.0+:
 uv run trailmark diagram [OPTIONS]
 ```
@@ -160,22 +162,22 @@ uv run trailmark diagram [OPTIONS]
 
 ```bash
 # Call graph centered on a function
-uv run {baseDir}/scripts/diagram.py -t src/ -l auto -T call-graph -f parse_file
+uv run "${CLAUDE_SKILL_DIR}"/scripts/diagram.py -t src/ -l auto -T call-graph -f parse_file
 
 # Class hierarchy for a Rust project
-uv run {baseDir}/scripts/diagram.py -t src/ -l rust -T class-hierarchy
+uv run "${CLAUDE_SKILL_DIR}"/scripts/diagram.py -t src/ -l rust -T class-hierarchy
 
 # Module dependency map, left-to-right
-uv run {baseDir}/scripts/diagram.py -t src/ -l auto -T module-deps --direction LR
+uv run "${CLAUDE_SKILL_DIR}"/scripts/diagram.py -t src/ -l auto -T module-deps --direction LR
 
 # Class members
-uv run {baseDir}/scripts/diagram.py -t src/ -l auto -T containment
+uv run "${CLAUDE_SKILL_DIR}"/scripts/diagram.py -t src/ -l auto -T containment
 
 # Complexity heatmap (threshold 5)
-uv run {baseDir}/scripts/diagram.py -t src/ -l auto -T complexity --threshold 5
+uv run "${CLAUDE_SKILL_DIR}"/scripts/diagram.py -t src/ -l auto -T complexity --threshold 5
 
 # Data flow from entrypoints to a specific function
-uv run {baseDir}/scripts/diagram.py -t src/ -l auto -T data-flow -f execute_query
+uv run "${CLAUDE_SKILL_DIR}"/scripts/diagram.py -t src/ -l auto -T data-flow -f execute_query
 ```
 
 ---

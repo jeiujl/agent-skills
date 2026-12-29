@@ -102,7 +102,7 @@ path. Set `side` explicitly so lines that occur on both sides are unambiguous.
 Run the bundled renderer with the actual paths created for this review:
 
 ```bash
-uv run --no-project {baseDir}/scripts/render_walkthrough.py \
+uv run --no-project "${CLAUDE_SKILL_DIR}"/scripts/render_walkthrough.py \
   --input /tmp/data.json \
   --diff /tmp/captured.patch \
   --output /tmp/walkthrough.html

@@ -7,6 +7,8 @@ metadata:
 
 # Documentation Lookup (Context7)
 
+**Needs:** the Context7 MCP server at https://mcp.context7.com/mcp. Add it with `claude mcp add --transport http context7 https://mcp.context7.com/mcp`.
+
 When the user asks about libraries, frameworks, or APIs, fetch current documentation via the Context7 MCP (tools `resolve-library-id` and `query-docs`) instead of relying on training data.
 
 ## Core Concepts

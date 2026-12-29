@@ -8,6 +8,8 @@ description: >
 
 # Manage eval-gated experiments
 
+**Needs:** a Caveman account, the Caveman CLI signed in, and an experiment already running.
+
 Treat every lifecycle change as a production control action. Read current state
 and results, then report one supported recommendation or block.
 Current agent MCP is intentionally read-only: control-api does not yet enforce a
