@@ -29,6 +29,8 @@ The 11 `sales` skills (`contract-writer`, `follow-up`, `forecaster`, `pipeline`,
 
 `folder-structure-designer` and `icm-architect` were added by hand on 2026-12-25, from [mohitagw15856/pm-claude-skills](https://github.com/mohitagw15856/pm-claude-skills) (one skill of that project's many) and [RinDig/icm-architect](https://github.com/RinDig/icm-architect) (the project is the skill: copy `SKILL.md`, `references/`, `assets/` and `scripts/`), at the commits in `index.tsv`. `build.py` doesn't pick them up, so copy them back after a rebuild with their rows in `index.tsv`, `catalog.json` and `CATALOG.md`, then run `repair.py`.
 
+On 2026-12-29 these were also added by hand, at the commits in `index.tsv`: `stageshow`, `unslop`, `reverse-engineer-marketing`, `ui-research`, `workers-best-practices`, `draft-outreach`, `gestures`, `nano-banana-parallax` and `statechart`. Copy them back after a rebuild, with their licence files, catalog rows and the `draft-outreach` approval rule. `reverse-engineer-marketing` also carries the tool notes it links to, under `tools/`.
+
 ## Repairs, links and lists
 
 `build.py` copies each skill's own folder and nothing else, so skills that lean on files elsewhere in their project arrive broken. Three scripts deal with that. Run them after a rebuild, and after adding or editing a skill:

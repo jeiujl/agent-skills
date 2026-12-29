@@ -16,20 +16,26 @@ The skills in `library/` are copied from the projects below. They are unchanged 
 | [RinDig/icm-architect](https://github.com/RinDig/icm-architect) | MIT | 1 |
 | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT | 25 |
 | [affaan-m/ecc](https://github.com/affaan-m/ecc) | MIT | 70 |
+| [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 | 1 |
 | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | 14 |
+| [benjitaylor/skills](https://github.com/benjitaylor/skills) | MIT | 1 |
 | [blader/humanizer](https://github.com/blader/humanizer) | MIT | 1 |
 | [browser-use/browser-use](https://github.com/browser-use/browser-use) | MIT | 2 |
 | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | MIT | 1 |
 | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | MIT | 1 |
-| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | MIT | 52 |
+| [cloudflare/skills](https://github.com/cloudflare/skills) | Apache-2.0 | 1 |
+| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | MIT | 53 |
+| [cursor/plugins](https://github.com/cursor/plugins) | MIT | 1 |
 | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | MIT | 15 |
 | [designed-by-ai/skills](https://github.com/designed-by-ai/skills) | MIT | 1 |
 | [dietrichgebert/ponytail](https://github.com/dietrichgebert/ponytail) | MIT | 6 |
-| [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | 15 |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | 17 |
 | [flowkit-labs/skills](https://github.com/flowkit-labs/skills) | MIT | 1 |
+| [google-gemini/demolab](https://github.com/google-gemini/demolab) | Apache-2.0 | 1 |
 | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | Apache-2.0 | 16 |
 | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | MIT | 8 |
 | [haibindev/repo-scan](https://github.com/haibindev/repo-scan) | MIT | 1 |
+| [heydamir/unslop](https://github.com/heydamir/unslop) | CC-BY-4.0 | 1 |
 | [iannuttall/seo](https://github.com/iannuttall/seo) | Apache-2.0 | 1 |
 | [leonxlnx/taste-skill](https://github.com/leonxlnx/taste-skill) | MIT | 1 |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | 38 |
@@ -64,6 +70,8 @@ Skills listed as "installed from source" in the catalog have no licence that all
 `reverse-engineer-anything` is copied unchanged from the published npm package `rea-agents` 6.8.0 (the release `--setup-rea` installs), from [morluto/rea](https://github.com/morluto/rea), MIT; licence in `licenses/morluto__rea.txt`.
 
 ## Changes
+
+On 2026-12-29 these skills were added by hand from their canonical repositories: `stageshow` from benjitaylor/skills (MIT; brand-asset notices stay in `kit/brands/` and `NOTICE.md`), `unslop` from heydamir/unslop (CC-BY-4.0, Damir Sokolovsky), `reverse-engineer-marketing` from coreyhaines31/marketingskills (MIT), including the tool notes it links to, `ui-research` and `gestures` from emilkowalski/skills (MIT), `workers-best-practices` from cloudflare/skills (Apache-2.0), `draft-outreach` from anthropics/knowledge-work-plugins (Apache-2.0), changed so a send, a sequence enrollment, or a CRM write waits for an explicit yes, `nano-banana-parallax` from google-gemini/demolab (Apache-2.0), and `statechart` from cursor/plugins `pstack/skills/statechart` (MIT). Commits are in `index.tsv`. Licences are in `licenses/` and, where the skill folder did not already carry one, in the skill folder.
 
 On 2026-12-29, `{baseDir}` in Trail of Bits skills was rewritten to `${CLAUDE_SKILL_DIR}`, which Claude Code fills in. Skills that need an account, key, MCP server, or local install now say so under the title. `seo-profound` and `seo-seranking` gained the public API calls, because those upstream skills name commands and ship no client. `qa` no longer creates a Browser Use account on its own. `computer-health-check` runs in Claude Code's own shell. The Needs banners are hand edits: copy them back after a rebuild, the same way as the other hand-kept skills.
 

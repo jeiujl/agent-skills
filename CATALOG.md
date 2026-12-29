@@ -1,10 +1,10 @@
 # Catalog
 
-521 skills in `library/`, plus 27 installed from their source repo. **67** are in the core set (★), installed by default. The 306 agents are listed [at the end](#agents); 23 of them are installed by default. The core skill `library-router` picks anything else from this catalog when a task needs it.
+530 skills in `library/`, plus 27 installed from their source repo. **67** are in the core set (★), installed by default. The 306 agents are listed [at the end](#agents); 23 of them are installed by default. The core skill `library-router` picks anything else from this catalog when a task needs it.
 
 Install any of them by name or by category, e.g. `./install.sh --add gsap-timeline` or `./install.sh --add motion` (Windows: `.\install.ps1 -Add motion`).
 
-## Design & UI/UX (`design`, 53)
+## Design & UI/UX (`design`, 57)
 
 | Skill | What it does | Source | Needs |
 |---|---|---|---|
@@ -14,7 +14,11 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | ★ `frontend-design` | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. | [anthropics/skills](https://github.com/anthropics/skills) |  |
 | ★ `impeccable` | Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboar | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) |  |
 | ★ `make-interfaces-feel-better` | Apply concrete design-engineering details that make interfaces feel polished. | [affaan-m/ecc](https://github.com/affaan-m/ecc) |  |
+| `nano-banana-parallax` | Builds scroll-driven 4K multi-plane 2.5D parallax storytelling websites using Gemini image generation and Playwright checks. | [google-gemini/demolab](https://github.com/google-gemini/demolab) | GEMINI_API_KEY or GOOGLE_API_KEY; Node 22+; Playwright |
+| `stageshow` | Build faux product UI that looks like a real product, as a still illustration or an animated demo with a cursor. | [benjitaylor/skills](https://github.com/benjitaylor/skills) | Node.js 20.19+; Playwright Chromium to film |
+| `ui-research` | Study existing products, components, and docs before designing a UI, then recommend exact implementation details. | [emilkowalski/skills](https://github.com/emilkowalski/skills) |  |
 | ★ `ui-ux-pro-max` | UI/UX design intelligence for web, mobile, and desktop. | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Python 3 |
+| `unslop` | Redesign generic AI-looking pages through ordered passes over spacing, color, type, layout, copy, and motion. By Damir Sokolovsky. | [heydamir/unslop](https://github.com/heydamir/unslop) | Node.js; Playwright for snapshots; ffmpeg for story video |
 | ★ `web-design-guidelines` | Review UI code for Web Interface Guidelines compliance. | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · from source | git (installed from source) |
 | `algorithmic-art` | Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. | [anthropics/skills](https://github.com/anthropics/skills) |  |
 | `anatomy` | Build crafted, highly detailed, interactive isometric SVG figures that explain a technical idea as a real physical object (a test rig, a dial gauge, a cabinet of drawers, a plotter | [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) | Node.js 20.10+ and Chrome |
@@ -62,11 +66,12 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `uupm-design-system` | Token architecture, component specifications, and slide generation. | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |  |
 | `uupm-ui-styling` | Create beautiful, accessible user interfaces with shadcn/ui components (built on Radix UI + Tailwind), Tailwind CSS utility-first styling, and canvas-based visual designs. | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |  |
 
-## Animation & motion (`motion`, 33)
+## Animation & motion (`motion`, 34)
 
 | Skill | What it does | Source | Needs |
 |---|---|---|---|
 | ★ `animation-performance` | Keep web animations inside the frame budget — animate composite-only properties, keep motion off the main thread when the page is busy, and find the cause when an animation drops f | [emilkowalski/skills](https://github.com/emilkowalski/skills) |  |
+| `gestures` | Build drag, swipe, and sheet interactions that track the finger 1:1 and stay interruptible. | [emilkowalski/skills](https://github.com/emilkowalski/skills) |  |
 | ★ `gsap-core` | Official GSAP skill for the core API — gsap.to(), from(), fromTo(), easing, duration, stagger, defaults, gsap.matchMedia() (responsive, prefers-reduced-motion). | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) |  |
 | ★ `gsap-scrolltrigger` | Official GSAP skill for ScrollTrigger — scroll-linked animations, pinning, scrub, triggers. | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) |  |
 | ★ `improve-animations` | Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained implementation plans for other agents (or cheaper mode | [emilkowalski/skills](https://github.com/emilkowalski/skills) |  |
@@ -167,7 +172,7 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `web-artifacts-builder` | Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). | [anthropics/skills](https://github.com/anthropics/skills) |  |
 | `write-swift` | How to write modern Swift well — modeling with value types, Swift 6 data-race safety and approachable concurrency (@concurrent, main-actor-by-default, actors, task groups), protoco | [emilkowalski/skills](https://github.com/emilkowalski/skills) |  |
 
-## Backend & data (`backend`, 28)
+## Backend & data (`backend`, 29)
 
 | Skill | What it does | Source | Needs |
 |---|---|---|---|
@@ -199,6 +204,7 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `supabase` | Use when doing ANY task involving Supabase. | [supabase/agent-skills](https://github.com/supabase/agent-skills) | Supabase account (MCP server or CLI sign-in) |
 | `supabase-postgres-best-practices` | Postgres best practices maintained by Supabase, for Postgres running anywhere. | [supabase/agent-skills](https://github.com/supabase/agent-skills) |  |
 | `vercel-cli-with-tokens` | Deploy and manage projects on Vercel using token-based authentication. | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · from source | git (installed from source) |
+| `workers-best-practices` | Cloudflare Workers best practices for production applications. | [cloudflare/skills](https://github.com/cloudflare/skills) | Cloudflare account only to deploy |
 
 ## Token & context savers (`tokens`, 35)
 
@@ -299,11 +305,12 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `wait-what` | Stop. That last message did not land: re-pitch it. | [mattpocock/skills](https://github.com/mattpocock/skills) |  |
 | `wayfinder` | Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the dest | [mattpocock/skills](https://github.com/mattpocock/skills) |  |
 
-## Testing, debugging & code review (`testing`, 33)
+## Testing, debugging & code review (`testing`, 34)
 
 | Skill | What it does | Source | Needs |
 |---|---|---|---|
 | ★ `requesting-code-review` | Use when completing tasks, implementing major features, or before merging to verify work meets requirements | [obra/superpowers](https://github.com/obra/superpowers) |  |
+| `statechart` | Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid. | [cursor/plugins](https://github.com/cursor/plugins) | Node 22.18+; Java and TLC, or Lean v4.34.1 |
 | ★ `systematic-debugging` | Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes | [obra/superpowers](https://github.com/obra/superpowers) |  |
 | ★ `test-driven-development` | Use when implementing any feature or bugfix, before writing implementation code | [obra/superpowers](https://github.com/obra/superpowers) |  |
 | ★ `verification-before-completion` | Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any succ | [obra/superpowers](https://github.com/obra/superpowers) |  |
@@ -369,7 +376,7 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `supply-chain-risk-auditor` | Audits a project's dependencies for supply-chain risk: version-matched advisories for direct dependencies and the full lockfile tree, abandoned or archived upstreams, npm publisher | [trailofbits/skills](https://github.com/trailofbits/skills) | uv; GitHub CLI sign-in recommended |
 | `variant-analysis` | Hunts for the other instances of a bug already found — the variants of one root cause across a codebase. | [trailofbits/skills](https://github.com/trailofbits/skills) |  |
 
-## Marketing & growth (`marketing`, 47)
+## Marketing & growth (`marketing`, 48)
 
 | Skill | What it does | Source | Needs |
 |---|---|---|---|
@@ -413,6 +420,7 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `public-relations` | When the user wants help with public relations, earned media, press coverage, journalist outreach, or media strategy (not pull requests). | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `reddit-automation` | Find Reddit threads where people are genuinely asking for what you offer, then draft short, genuinely helpful replies — disclosing your affiliation honestly and naming your product | [flowkit-labs/skills](https://github.com/flowkit-labs/skills) |  |
 | `referrals` | When the user wants to create, optimize, or analyze a referral program, affiliate program, or word-of-mouth strategy. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
+| `reverse-engineer-marketing` | Reconstruct how a company grew from public data and identify weaknesses and marketing opportunities. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | Node.js 18+; optional paid data keys |
 | `revops` | When the user wants help with revenue operations, lead lifecycle management, or marketing-to-sales handoff processes. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `sales-enablement` | When the user wants to create sales collateral, pitch decks, one-pagers, objection handling docs, or demo scripts. | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `shipping-and-launch` | Prepares production launches. Use when preparing to deploy to production, or when asking what needs to be in place before shipping. | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) |  |
@@ -421,13 +429,14 @@ Install any of them by name or by category, e.g. `./install.sh --add gsap-timeli
 | `social` | When the user wants help creating, scheduling, or optimizing social media content for LinkedIn, Twitter/X, Instagram, TikTok, or Facebook, or wants to do social listening and engag | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |  |
 | `social-publisher` | Agent-driven scheduling and publishing of social media posts across 13 platforms via SocialClaw. | [affaan-m/ecc](https://github.com/affaan-m/ecc) | SocialClaw account (SC_API_KEY) |
 
-## Sales (`sales`, 11)
+## Sales (`sales`, 12)
 
-The [Closer](https://github.com/Jakeschincariol/closer-skill) suite: 11 skills that share one CRM file (`closer/pipeline.json`) in your project folder. Install them together with `./install.sh --add sales`. Every email, invite and contract waits for your "yes" before it goes out. Connect Claude's Gmail and Google Calendar connectors so messages go out from your own accounts, and run `/pipeline init` first in a project folder.
+The [Closer](https://github.com/Jakeschincariol/closer-skill) suite: 11 skills that share one CRM file (`closer/pipeline.json`) in your project folder. Install them together with `./install.sh --add sales`. Every email, invite and contract waits for your "yes" before it goes out. Connect Claude's Gmail and Google Calendar connectors so messages go out from your own accounts, and run `/pipeline init` first in a project folder. `draft-outreach` is a separate sales skill: it drafts outreach and does not send, enroll, or change a CRM record without an explicit yes.
 
 | Skill | What it does | Source | Needs |
 |---|---|---|---|
 | ★ `contract-writer` | Turns what was agreed on the call into a plain-English services agreement and PDF, and sends it only after your yes. | [Jakeschincariol/closer-skill](https://github.com/Jakeschincariol/closer-skill) | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
+| `draft-outreach` | Draft a personalized outreach email or multi-touch sequence. Draft-only until the user explicitly approves a send, a sequence enrollment, or a CRM change. | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | optional email or CRM connector; explicit approval before any send, sequence add, or CRM write |
 | ★ `follow-up` | Keeps following up until a call is booked, then stops: drafts each follow-up, waits for your yes, stops at the first "no". | [Jakeschincariol/closer-skill](https://github.com/Jakeschincariol/closer-skill) | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
 | ★ `forecaster` | Tells you what you'll close this month: commit, likely and best case, deal by deal. | [Jakeschincariol/closer-skill](https://github.com/Jakeschincariol/closer-skill) | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
 | ★ `pipeline` | The deal board (CRM) the other ten Closer skills share: contacts, deals, stages, every email and call, next steps. | [Jakeschincariol/closer-skill](https://github.com/Jakeschincariol/closer-skill) | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |

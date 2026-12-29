@@ -39,9 +39,16 @@ ads-validate	library	ads	AgriciDaniel/claude-ads	fc3908e786c318776df89a3a098333d
 ads-x	library	ads	AgriciDaniel/claude-ads	fc3908e786c318776df89a3a098333da377364be	skills/ads-x
 ads-youtube	library	ads	AgriciDaniel/claude-ads	fc3908e786c318776df89a3a098333da377364be	skills/ads-youtube
 agent-browser	library	automation	vercel-labs/agent-browser	372ac5ce20fab885dbf45ee0c9d510ec8c3b6fdb	skills/agent-browser
+agent-desktop	library	desktop	vercel-labs/agent-desktop	ae0ebde7055adf08990b02e92cbd47dddf2c56ef	skills/agent-desktop
+agent-desktop-linux	library	desktop	vercel-labs/agent-desktop	ae0ebde7055adf08990b02e92cbd47dddf2c56ef	skills/agent-desktop-linux
+agent-desktop-macos	library	desktop	vercel-labs/agent-desktop	ae0ebde7055adf08990b02e92cbd47dddf2c56ef	skills/agent-desktop-macos
+agent-desktop-windows	library	desktop	vercel-labs/agent-desktop	ae0ebde7055adf08990b02e92cbd47dddf2c56ef	skills/agent-desktop-windows
 agent-reach	library	research	Panniantong/Agent-Reach	8d9ecc1f5521fe7d223cde782aaa4005695e2671	agent_reach/skill
+agent-system-blueprints	library	automation	jeiujl (written for this library)		library/agent-system-blueprints
 agentic-actions-auditor	library	security	trailofbits/skills	196a9073ab10d35bacf111f945e02c00b2c6883a	plugins/agentic-actions-auditor/skills/agentic-actions-auditor
+ai-ads-strategist	library	ads	zubair-trabzada/ai-ads-claude	d1df3f544249191cbc600c8301e2b9d5ddd121c8	.
 ai-seo	library	seo	coreyhaines31/marketingskills	e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b	skills/ai-seo
+ai-tools-setup	library	desktop	wonderwhy-er/DesktopCommanderMCP	d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b	skills/ai-tools-setup
 algorithmic-art	library	design	anthropics/skills	dbd4588f9e1033efb41dad4bef2f7947c8993d44	skills/algorithmic-art
 analytics	library	marketing	coreyhaines31/marketingskills	e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b	skills/analytics
 anatomy	library	design	wheresryan22/anatomy	1482e8469b0a9e0d8cc18ea2740a01423d29ae80	
@@ -68,6 +75,10 @@ audit-context-building	library	security	trailofbits/skills	196a9073ab10d35bacf11
 audit-prep-assistant	library	security	trailofbits/skills	196a9073ab10d35bacf111f945e02c00b2c6883a	plugins/building-secure-contracts/skills/audit-prep-assistant
 backend-patterns	library	backend	affaan-m/ecc	90606c8315ee09cafc303515c5f33024db6b9882	skills/backend-patterns
 best-skills	library	research	LinklyAI/best-skills	433a3886b0fb596f76c2fded656d2e14ebf4c531	
+brain-ingest	library	brain	jeiujl (written for this library)		library/brain-ingest
+brain-lint	library	brain	jeiujl (written for this library)		library/brain-lint
+brain-query	library	brain	jeiujl (written for this library)		library/brain-query
+brain-save	library	brain	jeiujl (written for this library)		library/brain-save
 brainstorming	library	workflow	obra/superpowers	2ce8aa15d05bd57213e6f746f953aafb7ded7a8b	skills/brainstorming
 brand-discovery	library	design	affaan-m/ecc	90606c8315ee09cafc303515c5f33024db6b9882	skills/brand-discovery
 brand-guidelines	library	design	anthropics/skills	dbd4588f9e1033efb41dad4bef2f7947c8993d44	skills/brand-guidelines
@@ -115,6 +126,7 @@ community-marketing	library	marketing	coreyhaines31/marketingskills	e85f3cbc2e4a
 competitive-report-structure	library	marketing	affaan-m/ecc	90606c8315ee09cafc303515c5f33024db6b9882	skills/competitive-report-structure
 competitor-profiling	library	research	coreyhaines31/marketingskills	e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b	skills/competitor-profiling
 competitors	library	research	coreyhaines31/marketingskills	e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b	skills/competitors
+computer-health-check	library	desktop	wonderwhy-er/DesktopCommanderMCP	d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b	skills/computer-health-check
 constraint-driven-development	library	workflow	addyosmani/agent-skills	aeac41d4d005999432bb7312f7ff06383a91d59d	skills/constraint-driven-development
 content-engine	library	marketing	affaan-m/ecc	90606c8315ee09cafc303515c5f33024db6b9882	skills/content-engine
 content-strategy	library	marketing	coreyhaines31/marketingskills	e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b	skills/content-strategy
@@ -141,6 +153,7 @@ design-md	library	design	google-labs-code/stitch-skills	0337446dadde6f8c94210444
 design-mobile-apps	library	design	designed-by-ai/skills	03c20aec6dcedb5fabfb03dc37982eb52ef19ed6	skills/design-mobile-apps
 design-system	library	design	affaan-m/ecc	90606c8315ee09cafc303515c5f33024db6b9882	skills/design-system
 design-taste-frontend	library	design	leonxlnx/taste-skill	6010f91a9935f1c167dfc500fb1a475681892e6b	skills/taste-skill
+desktop-commander-overview	library	desktop	wonderwhy-er/DesktopCommanderMCP	d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b	skills/desktop-commander-overview
 devcontainer-setup	library	backend	trailofbits/skills	196a9073ab10d35bacf111f945e02c00b2c6883a	plugins/devcontainer-setup/skills/devcontainer-setup
 diagnosing-bugs	library	testing	mattpocock/skills	5beb35b040e3de97e54fa9e386d7e42d15c295c2	skills/engineering/diagnosing-bugs
 diagnosing-superpowers	library	testing	obra/superpowers	2ce8aa15d05bd57213e6f746f953aafb7ded7a8b	skills/diagnosing-superpowers
@@ -158,6 +171,7 @@ docx	remote	writing	anthropics/skills	dbd4588f9e1033efb41dad4bef2f7947c8993d44	s
 dogfood	library	automation	vercel-labs/agent-browser	372ac5ce20fab885dbf45ee0c9d510ec8c3b6fdb	skill-data/dogfood
 domain-modeling	library	workflow	mattpocock/skills	5beb35b040e3de97e54fa9e386d7e42d15c295c2	skills/engineering/domain-modeling
 doubt-driven-development	library	workflow	addyosmani/agent-skills	aeac41d4d005999432bb7312f7ff06383a91d59d	skills/doubt-driven-development
+draft-outreach	library	sales	anthropics/knowledge-work-plugins	cda82fc853026cda5cfac488ea6d931cf5c89859	sales/skills/draft-outreach
 e2e-testing	library	testing	affaan-m/ecc	90606c8315ee09cafc303515c5f33024db6b9882	skills/e2e-testing
 ecc-seo	library	seo	affaan-m/ecc	90606c8315ee09cafc303515c5f33024db6b9882	skills/seo
 email-ops	library	marketing	affaan-m/ecc	90606c8315ee09cafc303515c5f33024db6b9882	skills/email-ops
@@ -183,6 +197,7 @@ frontend-design-direction	library	design	affaan-m/ecc	90606c8315ee09cafc303515c5
 frontend-patterns	library	frontend	affaan-m/ecc	90606c8315ee09cafc303515c5f33024db6b9882	skills/frontend-patterns
 frontend-slides	library	writing	zarazhangrui/frontend-slides	9906a34d640d2111f724544cbc50f7f130569ae1	plugins/frontend-slides/skills/frontend-slides
 frontend-ui-engineering	library	frontend	addyosmani/agent-skills	aeac41d4d005999432bb7312f7ff06383a91d59d	skills/frontend-ui-engineering
+gestures	library	motion	emilkowalski/skills	3ee2f065beba5b627beba0217d79d17b9c2a8423	skills/gestures
 gh-cli	library	security	trailofbits/skills	196a9073ab10d35bacf111f945e02c00b2c6883a	plugins/gh-cli/skills/gh-cli
 git-guardrails-claude-code	library	workflow	mattpocock/skills	5beb35b040e3de97e54fa9e386d7e42d15c295c2	skills/misc/git-guardrails-claude-code
 git-workflow	library	workflow	affaan-m/ecc	90606c8315ee09cafc303515c5f33024db6b9882	skills/git-workflow
@@ -260,6 +275,7 @@ investigate-first	library	tokens	JuliusBrussee/caveman	b4531dfc05a3ef0ba93b57e8b
 investor-materials	library	marketing	affaan-m/ecc	90606c8315ee09cafc303515c5f33024db6b9882	skills/investor-materials
 iterative-retrieval	library	tokens	affaan-m/ecc	90606c8315ee09cafc303515c5f33024db6b9882	skills/iterative-retrieval
 karpathy-guidelines	remote	workflow	multica-ai/andrej-karpathy-skills	2c606141936f1eeef17fa3043a72095b4765b9c2	skills/karpathy-guidelines
+knowledge-base	library	desktop	wonderwhy-er/DesktopCommanderMCP	d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b	skills/knowledge-base
 last30days	library	research	mvanhorn/last30days-skill	f3cd06a620e385ce15109ed6d3b70fc20c89eccc	skills/last30days
 launch	library	marketing	coreyhaines31/marketingskills	e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b	skills/launch
 lead-intelligence	library	marketing	affaan-m/ecc	90606c8315ee09cafc303515c5f33024db6b9882	skills/lead-intelligence
@@ -302,8 +318,10 @@ n8n-self-hosting	library	automation	czlonkowski/n8n-skills	c640094d949c5a7bfce7d
 n8n-subworkflows	library	automation	czlonkowski/n8n-skills	c640094d949c5a7bfce7d51fc9c049e3dcd3be44	skills/n8n-subworkflows
 n8n-validation-expert	library	automation	czlonkowski/n8n-skills	c640094d949c5a7bfce7d51fc9c049e3dcd3be44	skills/n8n-validation-expert
 n8n-workflow-patterns	library	automation	czlonkowski/n8n-skills	c640094d949c5a7bfce7d51fc9c049e3dcd3be44	skills/n8n-workflow-patterns
+nano-banana-parallax	library	design	google-gemini/demolab	19edd061dae1c4d792928177b7b8a16f0de8e7b6	skills/nano-banana-parallax
 nextjs-turbopack	library	frontend	affaan-m/ecc	90606c8315ee09cafc303515c5f33024db6b9882	skills/nextjs-turbopack
 observability-and-instrumentation	library	backend	addyosmani/agent-skills	aeac41d4d005999432bb7312f7ff06383a91d59d	skills/observability-and-instrumentation
+obsidian-vault	library	desktop	wonderwhy-er/DesktopCommanderMCP	d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b	skills/obsidian-vault
 offers	library	marketing	coreyhaines31/marketingskills	e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b	skills/offers
 onboarding	library	marketing	coreyhaines31/marketingskills	e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b	skills/onboarding
 open-sourcing	library	security	trailofbits/skills	196a9073ab10d35bacf111f945e02c00b2c6883a	plugins/open-sourcing/skills/open-sourcing
@@ -381,6 +399,7 @@ research	library	research	mattpocock/skills	5beb35b040e3de97e54fa9e386d7e42d15c2
 researcher	library	sales	Jakeschincariol/closer-skill	0b0107690e202010710a59eb7d0b47d331255e59	researcher
 retro	library	workflow	mattpocock/skills	5beb35b040e3de97e54fa9e386d7e42d15c295c2	skills/engineering/retro
 reverse-engineer-anything	library	security	morluto/rea		library/reverse-engineer-anything
+reverse-engineer-marketing	library	marketing	coreyhaines31/marketingskills	47035bbd89c1b472dc54c011189d234d68e9c234	skills/reverse-engineer-marketing
 review-animations	library	motion	emilkowalski/skills	2d228630ba1446365f614a108cb8252f1feda202	skills/review-animations
 review-walkthrough	library	testing	trailofbits/skills	196a9073ab10d35bacf111f945e02c00b2c6883a	plugins/review-walkthrough/skills/review-walkthrough
 revops	library	marketing	coreyhaines31/marketingskills	e85f3cbc2e4a79bf33b2a12e9bdd9087d414735b	skills/revops
@@ -453,6 +472,8 @@ social-publisher	library	marketing	affaan-m/ecc	90606c8315ee09cafc303515c5f33024
 source-driven-development	library	workflow	addyosmani/agent-skills	aeac41d4d005999432bb7312f7ff06383a91d59d	skills/source-driven-development
 spec-driven-development	library	workflow	addyosmani/agent-skills	aeac41d4d005999432bb7312f7ff06383a91d59d	skills/spec-driven-development
 spec-to-code-compliance	library	security	trailofbits/skills	196a9073ab10d35bacf111f945e02c00b2c6883a	plugins/spec-to-code-compliance/skills/spec-to-code-compliance
+stageshow	library	design	benjitaylor/skills	299140fafd08df55a9c234e610c3f64af3f45531	stageshow
+statechart	library	testing	cursor/plugins	21a2ea88a5d73022a8f8079f6a710399e343113b	pstack/skills/statechart
 stitch-code-to-design	library	design	google-labs-code/stitch-skills	0337446dadde6f8c94210444e2aa9d546126480f	plugins/stitch-design/skills/code-to-design
 stitch-extract-design-md	library	design	google-labs-code/stitch-skills	0337446dadde6f8c94210444e2aa9d546126480f	plugins/stitch-design/skills/extract-design-md
 stitch-extract-static-html	library	design	google-labs-code/stitch-skills	0337446dadde6f8c94210444e2aa9d546126480f	plugins/stitch-design/skills/extract-static-html
@@ -476,6 +497,7 @@ taste-design	library	design	google-labs-code/stitch-skills	0337446dadde6f8c94210
 tdd	library	testing	mattpocock/skills	5beb35b040e3de97e54fa9e386d7e42d15c295c2	skills/engineering/tdd
 tdd-workflow	library	testing	affaan-m/ecc	90606c8315ee09cafc303515c5f33024db6b9882	skills/tdd-workflow
 teach	library	workflow	mattpocock/skills	5beb35b040e3de97e54fa9e386d7e42d15c295c2	skills/productivity/teach
+terminal	library	desktop	wonderwhy-er/DesktopCommanderMCP	d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b	skills/terminal
 test-driven-development	library	testing	obra/superpowers	2ce8aa15d05bd57213e6f746f953aafb7ded7a8b	skills/test-driven-development
 testing-handbook-generator	library	testing	trailofbits/skills	196a9073ab10d35bacf111f945e02c00b2c6883a	plugins/testing-handbook-skills/skills/testing-handbook-generator
 theme-factory	library	design	anthropics/skills	dbd4588f9e1033efb41dad4bef2f7947c8993d44	skills/theme-factory
@@ -487,9 +509,11 @@ triage	library	workflow	mattpocock/skills	5beb35b040e3de97e54fa9e386d7e42d15c295
 ui-demo	library	design	affaan-m/ecc	90606c8315ee09cafc303515c5f33024db6b9882	skills/ui-demo
 ui-design	library	design	uizze/uizze	40b0ee439ba88aecb65d68bcb379da0e716b899e	skills/ui-design
 ui-radar	library	design	uizze/uizze	40b0ee439ba88aecb65d68bcb379da0e716b899e	skills/ui-radar
+ui-research	library	design	emilkowalski/skills	3ee2f065beba5b627beba0217d79d17b9c2a8423	skills/ui-research
 ui-ux-pro-max	library	design	nextlevelbuilder/ui-ux-pro-max-skill	d14efff8ed1faa4187f004f79926f428c8074ec7	.claude/skills/ui-ux-pro-max
 uizze-ui	library	design	uizze/uizze	40b0ee439ba88aecb65d68bcb379da0e716b899e	skills/uizze-ui
 ultracave	library	tokens	JuliusBrussee/caveman	b4531dfc05a3ef0ba93b57e8bfa5f48564a4b4d6	skills/ultracave
+unslop	library	design	heydamir/unslop	86c7e48a902b3ebab404a79489efdf16ae068773	skills/unslop
 using-agent-skills	library	agents	addyosmani/agent-skills	aeac41d4d005999432bb7312f7ff06383a91d59d	skills/using-agent-skills
 using-git-worktrees	library	workflow	obra/superpowers	2ce8aa15d05bd57213e6f746f953aafb7ded7a8b	skills/using-git-worktrees
 using-n8n-mcp-skills	library	automation	czlonkowski/n8n-skills	c640094d949c5a7bfce7d51fc9c049e3dcd3be44	skills/using-n8n-mcp-skills
@@ -522,6 +546,7 @@ web-design-guidelines	remote	design	vercel-labs/agent-skills	063bee94c3f4df84534
 webapp-testing	library	testing	anthropics/skills	dbd4588f9e1033efb41dad4bef2f7947c8993d44	skills/webapp-testing
 win-back	library	sales	Jakeschincariol/closer-skill	0b0107690e202010710a59eb7d0b47d331255e59	win-back
 wizard	library	agents	mattpocock/skills	5beb35b040e3de97e54fa9e386d7e42d15c295c2	skills/engineering/wizard
+workers-best-practices	library	backend	cloudflare/skills	632f781b4a1f889050af7dbf70e83375135ba1ad	skills/workers-best-practices
 write-swift	library	frontend	emilkowalski/skills	2d228630ba1446365f614a108cb8252f1feda202	skills/write-swift
 writing-beats	library	writing	mattpocock/skills	5beb35b040e3de97e54fa9e386d7e42d15c295c2	skills/in-progress/writing-beats
 writing-for-agents	library	writing	mattpocock/skills	5beb35b040e3de97e54fa9e386d7e42d15c295c2	skills/productivity/writing-for-agents
@@ -531,19 +556,3 @@ writing-plans	library	writing	obra/superpowers	2ce8aa15d05bd57213e6f746f953aafb7
 writing-shape	library	writing	mattpocock/skills	5beb35b040e3de97e54fa9e386d7e42d15c295c2	skills/in-progress/writing-shape
 writing-skills	library	writing	obra/superpowers	2ce8aa15d05bd57213e6f746f953aafb7ded7a8b	skills/writing-skills
 xlsx	remote	writing	anthropics/skills	dbd4588f9e1033efb41dad4bef2f7947c8993d44	skills/xlsx
-ai-ads-strategist	library	ads	zubair-trabzada/ai-ads-claude	d1df3f544249191cbc600c8301e2b9d5ddd121c8	.
-agent-system-blueprints	library	automation	jeiujl (written for this library)		library/agent-system-blueprints
-agent-desktop	library	desktop	vercel-labs/agent-desktop	ae0ebde7055adf08990b02e92cbd47dddf2c56ef	skills/agent-desktop
-agent-desktop-windows	library	desktop	vercel-labs/agent-desktop	ae0ebde7055adf08990b02e92cbd47dddf2c56ef	skills/agent-desktop-windows
-agent-desktop-macos	library	desktop	vercel-labs/agent-desktop	ae0ebde7055adf08990b02e92cbd47dddf2c56ef	skills/agent-desktop-macos
-agent-desktop-linux	library	desktop	vercel-labs/agent-desktop	ae0ebde7055adf08990b02e92cbd47dddf2c56ef	skills/agent-desktop-linux
-desktop-commander-overview	library	desktop	wonderwhy-er/DesktopCommanderMCP	d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b	skills/desktop-commander-overview
-terminal	library	desktop	wonderwhy-er/DesktopCommanderMCP	d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b	skills/terminal
-computer-health-check	library	desktop	wonderwhy-er/DesktopCommanderMCP	d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b	skills/computer-health-check
-knowledge-base	library	desktop	wonderwhy-er/DesktopCommanderMCP	d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b	skills/knowledge-base
-ai-tools-setup	library	desktop	wonderwhy-er/DesktopCommanderMCP	d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b	skills/ai-tools-setup
-obsidian-vault	library	desktop	wonderwhy-er/DesktopCommanderMCP	d8a8b1198ce7de0928b6865e92a7c0ea37ba4f6b	skills/obsidian-vault
-brain-save	library	brain	jeiujl (written for this library)		library/brain-save
-brain-query	library	brain	jeiujl (written for this library)		library/brain-query
-brain-ingest	library	brain	jeiujl (written for this library)		library/brain-ingest
-brain-lint	library	brain	jeiujl (written for this library)		library/brain-lint

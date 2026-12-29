@@ -62,6 +62,7 @@ Most skills are just instructions. These also ship scripts that Claude may run w
 | `last30days` | 131 | github.com, api.github.com, www.youtube.com, www.reddit.com, x.ai, x.com | Python 3; optional keys for TikTok, Instagram, Threads, LinkedIn, X, Bluesky |
 | `mcp-builder` | 2 | none |  |
 | `n8n-self-hosting` | 1 | none | a Linux server with SSH and a domain |
+| `nano-banana-parallax` | 2 | generativelanguage.googleapis.com | GEMINI_API_KEY or GOOGLE_API_KEY; Node 22+; Playwright |
 | `open-sourcing` | 2 | none |  |
 | `patching-bugs` | 14 | none | uv, or Python 3.13+; Mac, Linux or WSL for its regression hunt |
 | `pipeline` | 3 | none | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
@@ -72,6 +73,7 @@ Most skills are just instructions. These also ship scripts that Claude may run w
 | `remotion` | 1 | storage.googleapis.com | Google Stitch account + MCP server; Node |
 | `repo-scan` | 8 | none | Python 3 |
 | `researcher` | 2 | prospects' public websites (up to 4 pages per site) | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
+| `reverse-engineer-marketing` | 1 | the public site and archives you name; optional Scrapecreators | Node.js 18+; optional paid data keys |
 | `review-walkthrough` | 1 | none |  |
 | `sales-coach` | 2 | none | pasted transcript works anywhere; live coaching needs Meet + Claude in Chrome |
 | `sarif-parsing` | 2 | none |  |
@@ -84,6 +86,8 @@ Most skills are just instructions. These also ship scripts that Claude may run w
 | `skill-creator` | 10 | none | pip install pyyaml |
 | `slack-gif-creator` | 4 | none | pip install pillow imageio numpy |
 | `slicing-code-context` | 2 | none | uv (it downloads Trailmark) |
+| `stageshow` | 28 | local only | Node.js 20.19+; Playwright Chromium to film |
+| `statechart` | 80 | GitHub releases for pinned TLC and Lean, when those tools are missing | Node 22.18+; Java and TLC, or Lean v4.34.1 |
 | `stitch-extract-static-html` | 3 | local only | Node, Chrome and puppeteer |
 | `stitch-react-components` | 2 | local only | Google Stitch account + MCP server |
 | `stitch-react-native` | 2 | local only | Google Stitch account + MCP server |
@@ -96,6 +100,7 @@ Most skills are just instructions. These also ship scripts that Claude may run w
 | `tdd-workflow` | 5 | none |  |
 | `testing-handbook-generator` | 1 | none (uv fetches PyYAML from PyPI) | uv |
 | `ui-ux-pro-max` | 18 | local only | Python 3 |
+| `unslop` | 4 | the page you ask it to snapshot | Node.js; Playwright for snapshots; ffmpeg for story video |
 | `uupm-brand` | 5 | none |  |
 | `uupm-design` | 11 | api.atlascloud.ai, api.muapi.ai | optional GEMINI_API_KEY for images |
 | `uupm-design-system` | 10 | none |  |

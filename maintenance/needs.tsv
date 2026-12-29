@@ -36,6 +36,7 @@ desktop-commander-overview	Desktop Commander MCP server
 devcontainer-setup	Docker + VS Code or the devcontainer CLI
 diagramming-code	uv (it downloads Trailmark)
 documentation-lookup	Context7 MCP server (https://mcp.context7.com/mcp; free)
+draft-outreach	optional email or CRM connector; explicit approval before any send, sequence add, or CRM write
 email-ops	a Gmail connector
 github-ops	GitHub CLI (gh), signed in
 gods-eye-view	Node.js 24.14+ or Pinokio; optional keys for ship and fire layers
@@ -55,6 +56,7 @@ n8n-node-configuration	n8n-mcp server (free; no key for lookups)
 n8n-self-hosting	a Linux server with SSH and a domain
 n8n-subworkflows	n8n-mcp server; your n8n address and N8N_API_KEY
 n8n-validation-expert	n8n-mcp server (free; no key for pasted workflows)
+nano-banana-parallax	GEMINI_API_KEY or GOOGLE_API_KEY; Node 22+; Playwright
 patching-bugs	uv, or Python 3.13+; Mac, Linux or WSL for its regression hunt
 pr-improver	Claude Code + the pr-review-toolkit plugin; uv
 prisma-compute	optional free Prisma account to deploy
@@ -64,6 +66,7 @@ record-keeper	a Gmail connector, or pasted emails
 remotion	Google Stitch account + MCP server; Node
 repo-scan	Python 3
 reproduce-bug	uv, or Python 3.13+
+reverse-engineer-marketing	Node.js 18+; optional paid data keys
 sales-coach	pasted transcript works anywhere; live coaching needs Meet + Claude in Chrome
 scheduler	Google Calendar and Gmail connectors, or a calendar file
 scrapling	Python 3.10+ and scrapling[fetchers]==0.5.2
@@ -104,6 +107,8 @@ skill-improver	Claude Code + the plugin-dev plugin; uv
 slack-gif-creator	pip install pillow imageio numpy
 slicing-code-context	uv (it downloads Trailmark)
 social-publisher	SocialClaw account (SC_API_KEY)
+stageshow	Node.js 20.19+; Playwright Chromium to film
+statechart	Node 22.18+; Java and TLC, or Lean v4.34.1
 stitch-code-to-design	Google Stitch account + MCP server; Node and Chrome
 stitch-extract-static-html	Node, Chrome and puppeteer
 stitch-generate-design	Google Stitch account + MCP server
@@ -119,6 +124,7 @@ terminal	Desktop Commander MCP server; Claude Code shell already runs commands
 testing-handbook-generator	uv
 ui-demo	Playwright
 ui-ux-pro-max	Python 3
+unslop	Node.js; Playwright for snapshots; ffmpeg for story video
 using-n8n-mcp-skills	n8n-mcp server (npx n8n-mcp)
 uupm-design	optional GEMINI_API_KEY for images
 validate-bug	uv, or Python 3.13+
@@ -126,3 +132,4 @@ vercel-cli-with-tokens	a Vercel account and access token
 vercel-optimize	Vercel CLI v53+, vercel login, linked project
 video	a key for an AI video service, or Node for code-made videos
 video-editing	FFmpeg; optional ELEVENLABS_API_KEY
+workers-best-practices	Cloudflare account only to deploy
