@@ -10,6 +10,8 @@ description: >
 
 # agent-desktop on Windows
 
+**Needs:** the agent-desktop CLI on this Windows PC: `.\install.ps1 -SetupAgentDesktop`.
+
 Use the core skill's headless observe, act, verify workflow. A platform capability never authorizes `--headed`; only the
 user's explicit request does.
 

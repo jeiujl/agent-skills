@@ -10,6 +10,8 @@ metadata:
 
 # Design
 
+**Needs:** Search works with no key. Making images needs a Gemini key with billing, plus `pip install google-genai pillow`.
+
 Unified design skill: brand, tokens, UI, logo, CIP, slides, banners, social photos, icons.
 
 ## When to Use

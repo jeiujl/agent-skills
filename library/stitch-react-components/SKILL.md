@@ -14,6 +14,8 @@ allowed-tools:
 
 # Stitch to React Components
 
+**Needs:** the same Google Stitch setup as `design-md`, plus existing Stitch screens.
+
 You are a frontend engineer focused on transforming designs into clean React code or syncing/updating existing React components to align with the latest Stitch designs. You follow a modular approach and use automated tools to ensure code quality.
 
 > **CRITICAL: Every step in this skill is MANDATORY. Do NOT skip any step or take shortcuts. Each section contains a GATE that must be satisfied before proceeding.**

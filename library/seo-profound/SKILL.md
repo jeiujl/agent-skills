@@ -8,6 +8,8 @@ compatibility: "Requires a Profound API key (set PROFOUND_API_KEY by running the
 
 # seo-profound
 
+**Needs:** a Profound Enterprise API key. The user runs the profound setup script. Then follow Call the API below.
+
 This skill's folder is `${CLAUDE_SKILL_DIR}`. If you see a variable there and not a path, your agent doesn't fill it in: use the full path of the folder this SKILL.md is in. Do the same for `CLAUDE_SKILL_DIR` in the reference files, where it is never filled in. The setup script asks for an account key, so the user runs it in their own terminal. Never ask for a key in chat.
 
 Profound is purpose-built for LLM brand-mention tracking. While
@@ -20,6 +22,18 @@ are first-class.
 - Run `${CLAUDE_SKILL_DIR}/../seo/extensions/profound/install.sh` or `install.ps1`.
 - Profound API key.
 - Before any tool call, check that `PROFOUND_API_KEY` is set, without printing it: `[ -n "$PROFOUND_API_KEY" ] && echo set || echo missing` (PowerShell: `if ($env:PROFOUND_API_KEY) { "set" } else { "missing" }`). Don't open `~/.claude/settings.json` to look for it: that file can hold other keys. If it is missing, tell the user to run the installer and open a new session. The installer covers Claude Code; for Codex, `${CLAUDE_SKILL_DIR}/../seo/extensions/profound/docs/PROFOUND-SETUP.md` says what to add.
+
+## Call the API
+
+There is no Profound client script in this library. After the key is set, call Profound's REST API yourself. Never print the key. Base URL: `https://api.tryprofound.com`. Send the key as the `X-API-Key` header. Docs: https://docs.tryprofound.com.
+
+1. `GET /v1/org/categories` lists the categories this key can see. Ask the user which category to use if more than one comes back. Reports need that `category_id`.
+2. Citation rate and trend: `POST /v2/reports/citations` with `category_id`, `start_date`, `end_date` (`YYYY-MM-DD`, inclusive), and `group_by` including `date` and `model` when you need a trend. Use `metrics` such as `count` and `citation_share`.
+3. Prompts and answers: `GET /v1/org/categories/{id}/prompts`, then `POST /v2/prompts/answers` for the raw answers.
+4. Competitors: the same citations or visibility report, scoped to the category, compared with the brands the user names. `GET /v1/org/categories/{id}/assets` lists assets and whether each is owned.
+5. There is no alerts endpoint in the public docs. Compare the latest window with the previous window of the same length and report the change. Do not invent a spike.
+
+On Windows PowerShell, call the API with `Invoke-RestMethod` and read the key from `$env:PROFOUND_API_KEY`. If the API rejects the call, report the status and stop. Do not guess the numbers.
 
 ## Routing
 

@@ -32,10 +32,10 @@ def targets(text):
         path = m[1].split('#')[0].split('?')[0]
         if path and not re.match(r'[a-z][a-z0-9+.-]*:|/|~|#', path, re.I) and not re.search(r'[<{*$|]|\.\.\.', path):
             yield 'link', unquote(path)
-    for m in re.finditer(r'\$\{CLAUDE_SKILL_DIR\}[/\\]([^\s"\'`),;:|<>*{}$]+)', text):
-        yield 'dir', m[1].replace('\\', '/').rstrip('.')
-    for m in re.finditer(r'\$\{SEO_DIR\}/([^\s"\'`),;:|<>*{}$]+)', text):  # the seo skill's worker briefs
-        yield 'seo', m[1].rstrip('.')
+    for m in re.finditer(r'\$\{CLAUDE_SKILL_DIR\}[/\\]([^\s"\'`)\],;:|<>*{}$]+)', text):
+        yield 'dir', m[1].replace('\\', '/').split('#')[0].rstrip('.')
+    for m in re.finditer(r'\$\{SEO_DIR\}/([^\s"\'`)\],;:|<>*{}$]+)', text):  # the seo skill's worker briefs
+        yield 'seo', m[1].split('#')[0].rstrip('.')
     for m in re.finditer(r'`(agents/[\w-]+\.md|(?:\.\./|skills/)[\w-]+/SKILL\.md)`', text):
         yield 'dir', m[1]
     for m in re.finditer(r'(?:`|python3? |node |bash |uv run |sh )(?:\./)?(scripts/%s)' % SCRIPT, text):
@@ -80,6 +80,8 @@ def check(lib):
                     if owner != skill and owner in names and not path.endswith('SKILL.md') and \
                             owner not in needs.get(skill, set()) | mentions.get(skill, set()):
                         undeclared.add((skill, owner, rel))
+                if '{baseDir}' in text:
+                    missing.add((rel, '{baseDir} (Claude Code does not fill this in; use ${CLAUDE_SKILL_DIR})'))
                 if '${CLAUDE_PLUGIN_ROOT}' in text:
                     hit = next((i for i, r in enumerate(skip) if fnmatch(rel, r[0]) and r[1] == '${CLAUDE_PLUGIN_ROOT}'), None)
                     if hit is None:

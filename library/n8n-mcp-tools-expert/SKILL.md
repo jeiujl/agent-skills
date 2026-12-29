@@ -5,6 +5,8 @@ description: Expert guide for using n8n-mcp MCP tools effectively. Use when sear
 
 # n8n MCP Tools Expert
 
+**Needs:** the n8n-mcp server (`npx n8n-mcp`). Node lookup needs no key. The user's own workflows need N8N_API_URL and N8N_API_KEY.
+
 Master guide for using n8n-mcp MCP server tools to build workflows.
 
 ---

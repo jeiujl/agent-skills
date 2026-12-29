@@ -5,6 +5,8 @@ description: Build reusable, composable n8n sub-workflows. Use when extracting s
 
 # n8n Sub-workflows
 
+**Needs:** the n8n-mcp server, plus the user's n8n address and N8N_API_KEY.
+
 A sub-workflow is a reusable function. An **Execute Workflow Trigger** declares typed inputs, the body does the work, and the last node returns the output. A caller invokes it through an **Execute Workflow** node like any other step.
 
 That framing buys you the things functions buy you everywhere: encapsulation, reuse, testability, replaceability. It's the primary reuse mechanism in n8n, and it's badly underused. Without it, the same logic gets copy-pasted across workflows — then a bug gets fixed in two places, the third copy gets missed, and your "identical" copies quietly drift apart.

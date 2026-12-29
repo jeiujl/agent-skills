@@ -5,6 +5,8 @@ description: "Use for any question about a codebase, its architecture, file rela
 
 # /graphify
 
+**Needs:** the graphifyy package. Windows: `.\install.ps1 -SetupGraphify`.
+
 Turn any folder of files into a navigable knowledge graph with community detection, an honest audit trail, and three outputs: interactive HTML, GraphRAG-ready JSON, and a plain-language GRAPH_REPORT.md.
 
 ## Usage

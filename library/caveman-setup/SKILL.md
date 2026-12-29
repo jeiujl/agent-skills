@@ -156,6 +156,8 @@ the protocol you just wired** with the app's own model and a small cap
 
 ```bash
 # OpenAI-protocol wiring:
+
+**Needs:** a Caveman Cloud account and CAVE_API_KEY, plus the user's own paid AI provider key. The user runs setup. Never ask for a key in chat.
 curl -sS "$CAVE_GATEWAY_URL/w/<app>/v1/chat/completions" \
   -H "x-cave-api-key: $CAVE_API_KEY" \
   -H "content-type: application/json" \

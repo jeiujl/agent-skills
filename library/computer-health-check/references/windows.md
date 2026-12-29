@@ -1,6 +1,7 @@
 # Windows command set
 
-Read-only diagnostics via PowerShell. None require admin. Run through `start_process` with
+Read-only diagnostics via PowerShell. None require admin. Run them in Claude Code's
+shell, or through Desktop Commander's `start_process`, with
 `powershell -NoProfile -Command "..."` (or `pwsh`). Keep outputs bounded with `Select-Object`.
 
 ## Collection script (run as one batched process)

@@ -9,6 +9,8 @@ metadata:
 
 # Slides
 
+**Needs:** Slide search is `uupm-design-system/scripts/search-slides.py` in the skill next to this one.
+
 Strategic HTML presentation design with data visualization.
 
 ## When to Use

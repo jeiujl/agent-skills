@@ -7,6 +7,8 @@ audience: agent
 
 # Desktop Commander MCP
 
+**Needs:** the Desktop Commander plugin or MCP server on this PC. In a cloud session it controls the cloud machine, not the user's PC.
+
 Desktop Commander gives the agent reach across the user's actual computer — files, folders, terminals, processes, structured documents, and remote machines reachable over SSH. The tools' detailed schemas (parameters, return shapes, format-specific behavior) live in the MCP itself; this skill explains what they enable and how they compose into common workflows.
 
 ## What this MCP gives the agent

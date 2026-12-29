@@ -5,6 +5,8 @@ description: Free Google Search Console MCP server and CLI for AI agents. Reads 
 
 # seo
 
+**Needs:** Site crawling needs no sign-in. Search Console data needs `npx seo login` with the Google account that owns the site.
+
 `seo` reads Search Console, Google Analytics, Bing Webmaster Tools and Clicky
 data, crawls sites, checks live pages, and gets keyword and backlink data from
 DataForSEO or Ahrefs.

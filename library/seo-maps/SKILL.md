@@ -20,6 +20,8 @@ metadata:
 
 # Maps Intelligence (March 2026)
 
+**Needs:** nothing for the basics; DataForSEO credit for rank grids
+
 Maps platform analysis for local businesses. Works with external APIs to assess
 how a business appears on Google Maps, Bing Places, Apple Maps, and OpenStreetMap.
 

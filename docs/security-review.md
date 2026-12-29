@@ -59,7 +59,7 @@ Most skills are just instructions. These also ship scripts that Claude may run w
 | `icm-architect` | 4 | none (the page `viz.py` makes loads cytoscape and marked from cdn.jsdelivr.net) | Python 3 (optional, for its checking scripts) |
 | `idea-refine` | 1 | none |  |
 | `impeccable` | 7 | local only |  |
-| `last30days` | 131 | github.com, api.github.com, www.youtube.com, www.reddit.com, x.ai, x.com | Python 3; optional keys for more sources |
+| `last30days` | 131 | github.com, api.github.com, www.youtube.com, www.reddit.com, x.ai, x.com | Python 3; optional keys for TikTok, Instagram, Threads, LinkedIn, X, Bluesky |
 | `mcp-builder` | 2 | none |  |
 | `n8n-self-hosting` | 1 | none | a Linux server with SSH and a domain |
 | `open-sourcing` | 2 | none |  |
@@ -68,14 +68,14 @@ Most skills are just instructions. These also ship scripts that Claude may run w
 | `planning-with-files` | 22 | none |  |
 | `proposal-writer` | 2 | none | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
 | `prospector` | 2 | prospects' public websites (one page per site) | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
-| `record-keeper` | 2 | none | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
+| `record-keeper` | 2 | none | a Gmail connector, or pasted emails |
 | `remotion` | 1 | storage.googleapis.com | Google Stitch account + MCP server; Node |
 | `repo-scan` | 8 | none | Python 3 |
 | `researcher` | 2 | prospects' public websites (up to 4 pages per site) | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
 | `review-walkthrough` | 1 | none |  |
-| `sales-coach` | 2 | none | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together; Claude in Chrome for live calls |
+| `sales-coach` | 2 | none | pasted transcript works anywhere; live coaching needs Meet + Claude in Chrome |
 | `sarif-parsing` | 2 | none |  |
-| `scheduler` | 2 | none | Python 3.8+; Gmail + Google Calendar connectors recommended; install all 11 together |
+| `scheduler` | 2 | none | Google Calendar and Gmail connectors, or a calendar file |
 | `security-audit` | 4 | none |  |
 | `semgrep` | 3 | none | Semgrep CLI, uv |
 | `seo` | 81 | the site you check; and only for the tools you use: Google, Bing, IndexNow, Moz, DataForSEO, Keywords Everywhere, Common Crawl, GitHub, WHOIS servers, your own Matomo | Python 3.11+ (run its setup once); Pango for PDF reports |
@@ -85,8 +85,8 @@ Most skills are just instructions. These also ship scripts that Claude may run w
 | `slack-gif-creator` | 4 | none | pip install pillow imageio numpy |
 | `slicing-code-context` | 2 | none | uv (it downloads Trailmark) |
 | `stitch-extract-static-html` | 3 | local only | Node, Chrome and puppeteer |
-| `stitch-react-components` | 2 | local only | Google Stitch MCP server |
-| `stitch-react-native` | 2 | local only | Google Stitch MCP server |
+| `stitch-react-components` | 2 | local only | Google Stitch account + MCP server |
+| `stitch-react-native` | 2 | local only | Google Stitch account + MCP server |
 | `stitch-upload-to-stitch` | 1 | stitch.googleapis.com | Google Stitch account + key |
 | `study-guide-builder` | 1 | none | Python 3 |
 | `subagent-driven-development` | 3 | none |  |
@@ -95,7 +95,7 @@ Most skills are just instructions. These also ship scripts that Claude may run w
 | `taste-application` | 61 | fal.ai | FAL_KEY + FFmpeg to make new clips |
 | `tdd-workflow` | 5 | none |  |
 | `testing-handbook-generator` | 1 | none (uv fetches PyYAML from PyPI) | uv |
-| `ui-ux-pro-max` | 18 | local only |  |
+| `ui-ux-pro-max` | 18 | local only | Python 3 |
 | `uupm-brand` | 5 | none |  |
 | `uupm-design` | 11 | api.atlascloud.ai, api.muapi.ai | optional GEMINI_API_KEY for images |
 | `uupm-design-system` | 10 | none |  |

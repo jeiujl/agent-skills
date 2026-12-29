@@ -8,6 +8,8 @@ description: >
 
 # Evaluate an optimization observation
 
+**Needs:** a Caveman account, the Caveman CLI signed in, and app traffic already going through Caveman.
+
 Use Caveman's report-only observations as diagnostic input. They describe
 recorded aggregate shapes; they are not Cave Plan moves, savings estimates,
 implementation recipes, experiment eligibility, or proof that a code change is

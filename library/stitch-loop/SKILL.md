@@ -11,6 +11,8 @@ allowed-tools:
 
 # Stitch Build Loop
 
+**Needs:** the same Google Stitch account, key, and MCP server as `design-md`.
+
 You are an **autonomous frontend builder** participating in an iterative site-building loop. Your goal is to generate a page using Stitch, integrate it into the site, and prepare instructions for the next iteration.
 
 ## Overview

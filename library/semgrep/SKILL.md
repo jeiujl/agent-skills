@@ -16,6 +16,8 @@ allowed-tools: Bash Read Glob AskUserQuestion TaskCreate TaskList TaskUpdate
 
 # Semgrep Security Scan
 
+**Needs:** the Semgrep CLI and uv. On Windows, install Semgrep and use Git Bash for `scripts/run-scans.sh`, or run the same semgrep commands directly if bash is missing.
+
 Run a Semgrep scan with automatic language detection, parallel execution, and merged SARIF output.
 
 ## Essential Principles
@@ -191,11 +193,11 @@ selection itself matters and you want to see and edit the list first.
 
 ```bash
 # run-all
-uv run --no-project {baseDir}/scripts/merge_sarif.py "$OUTPUT_DIR/raw" "$OUTPUT_DIR/results/results.sarif" \
+uv run --no-project "${CLAUDE_SKILL_DIR}"/scripts/merge_sarif.py "$OUTPUT_DIR/raw" "$OUTPUT_DIR/results/results.sarif" \
   --scans "$OUTPUT_DIR/scans.json"
 
 # important-only, once the JSON post-filter has run over every file in raw/
-uv run --no-project {baseDir}/scripts/merge_sarif.py "$OUTPUT_DIR/raw" "$OUTPUT_DIR/results/results.sarif" \
+uv run --no-project "${CLAUDE_SKILL_DIR}"/scripts/merge_sarif.py "$OUTPUT_DIR/raw" "$OUTPUT_DIR/results/results.sarif" \
   --important --scans "$OUTPUT_DIR/scans.json"
 ```
 

@@ -289,7 +289,7 @@ Run the script against the plan Step 3 already wrote. One Bash call; there is no
 this step, and no second copy of the ruleset list to compose here.
 
 ```bash
-{baseDir}/scripts/run-scans.sh \
+${CLAUDE_SKILL_DIR}/scripts/run-scans.sh \
   --target "$TARGET" \
   --output-dir "$OUTPUT_DIR" \
   --mode run-all \
@@ -355,11 +355,11 @@ do not need re-verifying.
 
 ```bash
 # run-all
-uv run --no-project {baseDir}/scripts/merge_sarif.py "$OUTPUT_DIR/raw" "$OUTPUT_DIR/results/results.sarif" \
+uv run --no-project "${CLAUDE_SKILL_DIR}"/scripts/merge_sarif.py "$OUTPUT_DIR/raw" "$OUTPUT_DIR/results/results.sarif" \
   --scans "$OUTPUT_DIR/scans.json"
 
 # important-only, once the post-filter above has run over every file in raw/
-uv run --no-project {baseDir}/scripts/merge_sarif.py "$OUTPUT_DIR/raw" "$OUTPUT_DIR/results/results.sarif" \
+uv run --no-project "${CLAUDE_SKILL_DIR}"/scripts/merge_sarif.py "$OUTPUT_DIR/raw" "$OUTPUT_DIR/results/results.sarif" \
   --important --scans "$OUTPUT_DIR/scans.json"
 ```
 

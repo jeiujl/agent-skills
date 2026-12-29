@@ -7,6 +7,8 @@ metadata:
 
 # Taste Application
 
+**Needs:** Editing existing clips needs no key. Making new clips needs a fal.ai account, FAL_KEY, TASTE_FORGE_ALLOW_LIVE=1, Python, and FFmpeg.
+
 The second half of the pipeline. **taste-distillation** measures references into
 a style pack; this generates against that pack and cuts the result.
 

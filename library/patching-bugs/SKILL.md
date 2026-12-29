@@ -5,6 +5,8 @@ description: Use when a known bug or falsifiable bug hypothesis in a local codeb
 
 # Patching Bugs
 
+**Needs:** uv, or Python 3.13+. The regression hunt runs on Mac, Linux, or WSL.
+
 The skills this one hands work to come with it. When you dispatch one to a fresh agent, tell it to read and follow that file, by full path (`${CLAUDE_SKILL_DIR}` is the folder this SKILL.md is in):
 
 - `implement-patch`: `${CLAUDE_SKILL_DIR}/skills/implement-patch/SKILL.md`

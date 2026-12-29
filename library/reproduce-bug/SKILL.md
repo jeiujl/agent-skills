@@ -5,6 +5,8 @@ description: Use when a named runtime or compiler bug in a local repository need
 
 # Reproduce Bug
 
+**Needs:** uv, or Python 3.13+, and the `patching-bugs` skill next to this one.
+
 ## When to Use
 
 Use for the reproduction step of `patching-bugs` with one `finding.json` and a local

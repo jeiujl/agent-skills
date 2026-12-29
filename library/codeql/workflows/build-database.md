@@ -43,7 +43,7 @@ reference doc that uses `run_logged`:
 
 ```bash
 DB_NAME="$OUTPUT_DIR/codeql.db"
-. "{baseDir}/scripts/build_log.sh" || exit 1
+. "${CLAUDE_SKILL_DIR}/scripts/build_log.sh" || exit 1
 log_step "CodeQL database build — $DB_NAME"
 ```
 
@@ -114,7 +114,7 @@ Scan for irrelevant directories and create `$OUTPUT_DIR/codeql-config.yml` with 
 ### For Interpreted Languages
 
 ```bash
-. "{baseDir}/scripts/build_log.sh" || exit 1
+. "${CLAUDE_SKILL_DIR}/scripts/build_log.sh" || exit 1
 
 log_step "Building database for interpreted language: <LANG>"
 run_logged codeql database create "$DB_NAME" \
@@ -157,7 +157,7 @@ Try build methods in sequence until one succeeds:
 > **Skip if `IS_MACOS_ARM64E=true`.**
 
 ```bash
-. "{baseDir}/scripts/build_log.sh" || exit 1
+. "${CLAUDE_SKILL_DIR}/scripts/build_log.sh" || exit 1
 
 log_step "METHOD 1: Autobuild"
 run_logged codeql database create "$DB_NAME" \
@@ -185,7 +185,7 @@ Detect build system and use explicit command:
 Also check for project-specific build scripts (`build.sh`, `compile.sh`) and README instructions.
 
 ```bash
-. "{baseDir}/scripts/build_log.sh" || exit 1
+. "${CLAUDE_SKILL_DIR}/scripts/build_log.sh" || exit 1
 
 log_step "METHOD 2: Custom command"
 run_logged codeql database create "$DB_NAME" \
@@ -212,7 +212,7 @@ For complex builds needing fine-grained control:
 > **On macOS with `IS_MACOS_ARM64E=true`:** Only trace arm64 Homebrew binaries. Do NOT trace system tools.
 
 ```bash
-. "{baseDir}/scripts/build_log.sh" || exit 1
+. "${CLAUDE_SKILL_DIR}/scripts/build_log.sh" || exit 1
 
 log_step "METHOD 3: Multi-step build"
 
@@ -243,7 +243,7 @@ Add one `elif` per build step. A method that stops early has failed: move to Met
 > a cycle attempting this for those languages.
 
 ```bash
-. "{baseDir}/scripts/build_log.sh" || exit 1
+. "${CLAUDE_SKILL_DIR}/scripts/build_log.sh" || exit 1
 
 log_step "METHOD 4: No-build fallback (partial analysis)"
 run_logged codeql database create "$DB_NAME" \
@@ -274,7 +274,7 @@ Try fixes in order, then retry current build method. See [build-fixes.md](../ref
 Run the gate first:
 
 ```bash
-uv run {baseDir}/scripts/check_db_quality.py "$DB_NAME"
+uv run "${CLAUDE_SKILL_DIR}"/scripts/check_db_quality.py "$DB_NAME"
 ```
 
 **A non-zero exit means do not proceed to analysis.** A database in that state analyses
@@ -308,7 +308,7 @@ AskUserQuestion: "All build methods failed. Options:"
 ## Final Report
 
 ```bash
-. "{baseDir}/scripts/build_log.sh" || exit 1
+. "${CLAUDE_SKILL_DIR}/scripts/build_log.sh" || exit 1
 
 echo "=== Build Complete ===" >> "$LOG_FILE"
 echo "Finished: $(date -Iseconds)" >> "$LOG_FILE"

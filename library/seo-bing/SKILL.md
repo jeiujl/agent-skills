@@ -8,6 +8,8 @@ compatibility: "Requires BING_WEBMASTER_API_KEY and (optionally) INDEXNOW_KEY in
 
 # seo-bing
 
+**Needs:** Bing link data needs a Bing Webmaster account, a verified site, and BING_WEBMASTER_API_KEY. IndexNow only needs a key the user hosts on their site.
+
 This skill's folder is `${CLAUDE_SKILL_DIR}`. If you see a variable there and not a path, your agent doesn't fill it in: use the full path of the folder this SKILL.md is in. Do the same for `CLAUDE_SKILL_DIR` in the reference files, where it is never filled in. The shared SEO tools are in the `seo` skill, which is installed next to this one. Before their first use, tell the user and run `"${CLAUDE_SKILL_DIR}/../seo/scripts/claude-seo" setup` once: it installs Python packages into a folder of its own (Python 3.11 to 3.14). The setup script asks for an account key, so the user runs it in their own terminal. Never ask for a key in chat.
 
 The non-Google indexing surface. Google still rejects IndexNow (per

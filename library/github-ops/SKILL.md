@@ -7,6 +7,8 @@ metadata:
 
 # GitHub Operations
 
+**Needs:** the GitHub CLI (`gh`), signed in with `gh auth login`. On Windows, install GitHub CLI and run that command in PowerShell. If `gh pr` or `gh issue` is refused, use `gh api` for the same read.
+
 Manage GitHub repositories with a focus on community health, CI reliability, and contributor experience.
 
 ## When to Activate

@@ -7,6 +7,8 @@ metadata:
 
 # Browser QA — Automated Visual Testing & Interaction
 
+**Needs:** a browser Claude can control, such as Claude in Chrome or Playwright.
+
 ## When to Use
 
 - After deploying a feature to staging/preview

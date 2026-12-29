@@ -5,6 +5,8 @@ description: "Answer a question from the user's central brain (their Obsidian va
 
 # Ask the brain
 
+**Needs:** the same CentralBrain setup as `brain-save`.
+
 ## Find the vault
 Use the first one that exists:
 1. The `CENTRALBRAIN_DIR` environment variable.

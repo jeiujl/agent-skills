@@ -15,7 +15,7 @@ The strategy is to use Homebrew-installed tools (plain `arm64`, not `arm64e`) so
 Trace only the compiler invocations individually, avoiding system tools (`/usr/bin/ar`, `/bin/mkdir`) that would be killed. This requires a multi-step build: init → trace each compiler call → finalize.
 
 ```bash
-. "{baseDir}/scripts/build_log.sh" || exit 1
+. "${CLAUDE_SKILL_DIR}/scripts/build_log.sh" || exit 1
 
 log_step "METHOD 2m-a: macOS arm64 — Homebrew compiler with multi-step tracing"
 
@@ -104,7 +104,7 @@ fi
 Force the entire CodeQL pipeline to run under Rosetta, which uses the `x86_64` slice of both `libtrace.dylib` and system tools — no `arm64e` mismatch.
 
 ```bash
-. "{baseDir}/scripts/build_log.sh" || exit 1
+. "${CLAUDE_SKILL_DIR}/scripts/build_log.sh" || exit 1
 
 log_step "METHOD 2m-b: macOS arm64 — Rosetta x86_64 emulation"
 
@@ -136,7 +136,7 @@ As a verification step, try the standard autobuild with the system compiler. Thi
 > here: without `pipefail` the value is always 0 and 137 is never seen.
 
 ```bash
-. "{baseDir}/scripts/build_log.sh" || exit 1
+. "${CLAUDE_SKILL_DIR}/scripts/build_log.sh" || exit 1
 
 log_step "METHOD 2m-c: System compiler (expected to fail on arm64e)"
 
@@ -177,7 +177,7 @@ AskUserQuestion:
 
 **If "Install arm64 tools and retry":**
 ```bash
-. "{baseDir}/scripts/build_log.sh" || exit 1
+. "${CLAUDE_SKILL_DIR}/scripts/build_log.sh" || exit 1
 
 log_step "Installing Homebrew arm64 toolchain"
 run_logged brew install llvm make || {
@@ -189,7 +189,7 @@ run_logged brew install llvm make || {
 
 **If "Install Rosetta and retry":**
 ```bash
-. "{baseDir}/scripts/build_log.sh" || exit 1
+. "${CLAUDE_SKILL_DIR}/scripts/build_log.sh" || exit 1
 
 log_step "Installing Rosetta"
 run_logged softwareupdate --install-rosetta --agree-to-license || {

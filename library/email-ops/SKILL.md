@@ -7,6 +7,8 @@ metadata:
 
 # Email Ops
 
+**Needs:** a Gmail connector for the mailbox being handled. Without it, the user can paste the emails in.
+
 Use this when the real task is mailbox work: triage, drafting, replying, sending, or proving a message landed in Sent.
 
 This is not a generic writing skill. It is an operator workflow around the actual mail surface.

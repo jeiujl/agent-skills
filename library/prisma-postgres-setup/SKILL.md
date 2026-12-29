@@ -9,6 +9,8 @@ metadata:
 
 # Prisma Postgres setup
 
+**Needs:** A 24-hour test database needs no account. Keeping one needs a free Prisma account.
+
 Connect the intended database, then verify it from the application. Keep provisioning separate from ORM configuration so an existing database is reused.
 
 ## 1. Inspect the project

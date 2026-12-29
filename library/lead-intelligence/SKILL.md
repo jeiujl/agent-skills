@@ -7,6 +7,8 @@ metadata:
 
 # Lead Intelligence
 
+**Needs:** The X part needs X developer keys. Exa search is optional if a web search tool is already available.
+
 Agent-powered lead intelligence pipeline that finds, scores, and reaches high-value contacts through social graph analysis and warm path discovery.
 
 ## When to Activate

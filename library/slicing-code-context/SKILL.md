@@ -5,6 +5,8 @@ description: "Selects bounded, graph-informed source slices with Trailmark and d
 
 # Slicing Code Context
 
+**Needs:** uv. It downloads Trailmark. The script is `${CLAUDE_SKILL_DIR}/scripts/build_slice_packet.py`.
+
 Use the capable coordinator to choose relevant code. Give an external/local
 worker only the task and a deterministic Trailmark slice packet, then verify its
 response. The bundled Claude agent is a bounded-source fallback, not a strict
@@ -62,7 +64,7 @@ Line-range paths must be relative to the target root.
 ### 2. Build the packet
 
 ```bash
-uv run "{baseDir}/scripts/build_slice_packet.py" \
+uv run "${CLAUDE_SKILL_DIR}/scripts/build_slice_packet.py" \
   --target-dir "{targetDir}" \
   --symbol 'exact-node-id' \
   --mode neighborhood \
@@ -72,9 +74,7 @@ uv run "{baseDir}/scripts/build_slice_packet.py" \
   --format json
 ```
 
-Replace `{targetDir}` with the source-tree root chosen for the task. If Claude
-Code leaves the repository-standard `{baseDir}` placeholder literal, use
-`"${CLAUDE_SKILL_DIR}/scripts/build_slice_packet.py"` for the script path.
+Replace `{targetDir}` with the source-tree root chosen for the task. `${CLAUDE_SKILL_DIR}` is the folder this SKILL.md is in.
 
 The PEP 723 script requires Python 3.12+ and resolves Trailmark 0.5.x with
 `uv`. If execution fails, report the error. Do not substitute hand-selected

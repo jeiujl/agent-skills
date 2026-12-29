@@ -73,7 +73,7 @@ def _doc_files() -> list[Path]:
     )
 
 
-# An invocation names the script by path — `{baseDir}/scripts/x.py`, `${SKILL_DIR}/scripts/x.py`.
+# An invocation names the script by path — `${CLAUDE_SKILL_DIR}/scripts/x.py`, `${SKILL_DIR}/scripts/x.py`.
 # A bare mention is prose: a comment reading "the workflow passed check_db_quality.py a --json
 # flag" is not a call site, and reporting it as one made this check fail on its own changelog.
 INVOCATION = re.compile(r"/(" + "|".join(re.escape(n) for n in ACCEPTED) + r")(?=\s|$)")
@@ -161,7 +161,7 @@ def test_the_scanner_tells_an_invocation_from_a_mention() -> None:
         "a bare mention in prose is being read as an invocation"
     )
     for real in (
-        f'uv run {{baseDir}}/scripts/{script} "$DB_NAME" --format=json',
+        f'uv run {${CLAUDE_SKILL_DIR}}/scripts/{script} "$DB_NAME" --format=json',
         f'  uv run ${{SKILL_DIR}}/scripts/{script} "$DB_NAME" --format=json',
     ):
         assert INVOCATION.search(real), f"a real invocation is not being scanned: {real}"

@@ -65,7 +65,7 @@ if [ -z "$DB_NAME" ]; then
   # Command substitution, not `done < <(...)`: a process substitution discards the script's
   # exit status, so exit 2 ("codeql not on this shell's PATH") would arrive as an empty list
   # and be reported below as "No CodeQL database found".
-  if ! DB_LIST=$("{baseDir}/scripts/find_databases.sh" "${OUTPUT_DIR:-.}" .); then
+  if ! DB_LIST=$("${CLAUDE_SKILL_DIR}/scripts/find_databases.sh" "${OUTPUT_DIR:-.}" .); then
     echo "ERROR: database discovery failed — see the message above" >&2
     exit 1
   fi

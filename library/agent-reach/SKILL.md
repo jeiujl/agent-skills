@@ -16,6 +16,8 @@ metadata:
 
 # Agent Reach
 
+**Needs:** Install uv, then the pinned Agent Reach build in tools/SETUP.md. Do not use the unrelated PyPI package of that name. Reddit and X need the user to be signed in.
+
 One command for every platform: `agent-reach`. Read-only; prints one JSON object by default.
 
 ## First-time setup

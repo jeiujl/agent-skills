@@ -32,7 +32,7 @@ everything after it.
 ### Step 1: Detect the organization profile
 
 ```sh
-bash {baseDir}/scripts/detect_org.sh
+bash ${CLAUDE_SKILL_DIR}/scripts/detect_org.sh
 ```
 
 The script inspects git remotes and recent committer emails, and prints a
@@ -75,7 +75,7 @@ after publication:
 ### Step 3: Run the readiness check
 
 ```sh
-bash {baseDir}/scripts/check_readiness.sh
+bash ${CLAUDE_SKILL_DIR}/scripts/check_readiness.sh
 ```
 
 The script prints a checklist of presence indicators (README, LICENSE,
@@ -192,7 +192,7 @@ perspective:
 
 1. Clone into a clean directory and follow the README's build instructions
    verbatim — do they work with no tribal knowledge?
-2. Re-run `{baseDir}/scripts/check_readiness.sh` and confirm the remaining
+2. Re-run `${CLAUDE_SKILL_DIR}/scripts/check_readiness.sh` and confirm the remaining
    gaps are deliberate choices, stated to the user.
 3. Confirm the secrets audit (Step 2) actually happened; it is the one step
    that cannot be fixed after publication.

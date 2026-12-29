@@ -65,6 +65,8 @@ Skills listed as "installed from source" in the catalog have no licence that all
 
 ## Changes
 
+On 2026-12-29, `{baseDir}` in Trail of Bits skills was rewritten to `${CLAUDE_SKILL_DIR}`, which Claude Code fills in. Skills that need an account, key, MCP server, or local install now say so under the title. `seo-profound` and `seo-seranking` gained the public API calls, because those upstream skills name commands and ship no client. `qa` no longer creates a Browser Use account on its own. `computer-health-check` runs in Claude Code's own shell. The Needs banners are hand edits: copy them back after a rebuild, the same way as the other hand-kept skills.
+
 On 2026-12-24 these skills were repaired by `maintenance/repair.py`, because they relied on files outside their own folder that had not been copied with them. Every added file comes from the same project at the commit listed in `index.tsv`. File paths in the instructions were rewritten to match this library, and a line saying what the paths mean was added under the title of the skills that use them.
 
 Mistakes in the files themselves were corrected too. `maintenance/patches/` has one patch for each corrected file: its name is the file's path in `library/`, its first line says what was wrong, and the rest is the exact change.

@@ -17,6 +17,8 @@ metadata:
 
 # Firecrawl Extension for Claude SEO
 
+**Needs:** Scrape and search can use the Firecrawl MCP server with no account. Whole-site crawl needs a free Firecrawl sign-in.
+
 This skill's folder is `${CLAUDE_SKILL_DIR}`. If you see a variable there and not a path, your agent doesn't fill it in: use the full path of the folder this SKILL.md is in. Do the same for `CLAUDE_SKILL_DIR` in the reference files, where it is never filled in. The setup script asks for an account key, so the user runs it in their own terminal. Never ask for a key in chat.
 
 This skill requires the Firecrawl extension to be installed:

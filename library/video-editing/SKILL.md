@@ -7,6 +7,8 @@ metadata:
 
 # Video Editing
 
+**Needs:** FFmpeg. Node is needed for overlays. Voice and AI clips also need ElevenLabs or fal keys.
+
 AI-assisted editing for real footage. Not generation from prompts. Editing existing video fast.
 
 ## When to Activate

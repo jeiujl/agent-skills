@@ -5,6 +5,8 @@ description: "Save the current session into the user's central brain (an Obsidia
 
 # Save this session to the brain
 
+**Needs:** the CentralBrain notes vault. Windows: `.\install.ps1 -SetupCentralBrain`.
+
 ## Find the vault
 Use the first one that exists:
 1. The `CENTRALBRAIN_DIR` environment variable.

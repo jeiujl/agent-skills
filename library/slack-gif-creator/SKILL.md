@@ -6,6 +6,8 @@ license: Complete terms in LICENSE.txt
 
 # Slack GIF Creator
 
+**Needs:** `pip install pillow imageio numpy`. No Slack login.
+
 A toolkit providing utilities and knowledge for creating animated GIFs optimized for Slack.
 
 ## Slack Requirements

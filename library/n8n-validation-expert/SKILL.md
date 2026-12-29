@@ -5,6 +5,8 @@ description: Interpret validation errors and guide fixing them. Use when encount
 
 # n8n Validation Expert
 
+**Needs:** the n8n-mcp server (`npx n8n-mcp`). Checking a pasted workflow needs no key.
+
 Expert guide for interpreting and fixing n8n validation errors.
 
 ---

@@ -15,6 +15,8 @@ allowed-tools:
 
 # Generate Design
 
+**Needs:** the same Google Stitch account, key, and MCP server as `design-md`.
+
 Create new design screens from text descriptions, images, or mockups, edit
 existing screens with prompts and design system tokens, and generate design
 variants using Stitch MCP.

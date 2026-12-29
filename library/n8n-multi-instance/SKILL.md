@@ -5,6 +5,8 @@ description: Use when an n8n-mcp account targets more than one n8n instance — 
 
 # Working with multiple n8n instances over MCP
 
+**Needs:** n8n-mcp connected to two or more n8n servers.
+
 When the `n8n_instances` tool is available, the user has **multi-instance mode** on: one MCP
 connection can reach several n8n instances (e.g. `prod`, `staging`, or one per client/team).
 

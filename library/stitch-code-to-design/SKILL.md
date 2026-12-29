@@ -13,6 +13,8 @@ allowed-tools:
 
 # Code to Design
 
+**Needs:** the same Google Stitch setup as `design-md`, a project ID, Node, and Chrome.
+
 Transform your existing frontend code (React + Vite, Next.js, Angular, Vue, etc.) into a Stitch Design so you can iterate and improve it using Stitch.
 
 This skill orchestrates three other skills in sequence:
